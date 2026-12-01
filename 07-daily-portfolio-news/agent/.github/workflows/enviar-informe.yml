@@ -1,0 +1,27 @@
+name: Enviar informe por correo
+
+# La rutina de Claude publica cada mañana el PDF en informes/AAAA-MM/; este flujo lo manda por correo.
+on:
+  push:
+    branches: [main]
+    paths: ["informes/**/*.pdf"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enviar el último informe
+        env:
+          CORREO_DESTINO: mateubert1@gmail.com
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          # Alternativa sin Resend: Gmail con contraseña de aplicación.
+          GMAIL_USUARIO: mateubert1@gmail.com
+          GMAIL_CLAVE_APP: ${{ secrets.GMAIL_CLAVE_APP }}
+        run: python3 -m noticiario.correo

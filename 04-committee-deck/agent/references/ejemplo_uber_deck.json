@@ -1,0 +1,821 @@
+{
+  "empresa": "Uber Technologies",
+  "ticker": "UBER",
+  "valuation": "valuation.json",
+  "salida": "UBER_Tesis_Comite_v3.pptx",
+  "slides": [
+    {
+      "tipo": "portada",
+      "titulo": "Uber Technologies (UBER)",
+      "subtitulo": "Una máquina de USD 10,000M de caja que cotiza como si los robotaxis ya hubieran ganado",
+      "chips": [
+        [
+          "{{precio|usd2}}",
+          "Precio al {{fecha_precio|fecha}} · NYSE: UBER"
+        ],
+        [
+          "{{capitalizacion|musd0}}",
+          "Capitalización"
+        ],
+        [
+          "{{base.rentabilidad_implicita|pct1}}",
+          "TIR comprando hoy, caso base (exigida {{base.rentabilidad_exigida_excel|pct0}})"
+        ]
+      ],
+      "fecha": "15 de noviembre de 2026"
+    },
+    {
+      "tipo": "una_pagina_auto",
+      "titulo": "Tesis en una página: Uber crece 20% y genera USD 10,000M de caja, pero el mercado la valora como si los robotaxis ya hubieran ganado",
+      "tesis": "**La tesis.** El mercado valora Uber como si los robotaxis propios de Waymo y Tesla fueran a vaciar Mobility. Mientras tanto, las reservas crecen +22%, gana 4.9 centavos por dólar movido y genera USD 10,100M de caja libre.",
+      "por_que": [
+        "**Un motor que no se frena:** reservas sobre +18% en moneda constante ocho trimestres seguidos.",
+        "**Ventaja de escala:** 4.9 centavos de EBITDA por dólar movido, 50% más que sus pares.",
+        "**Caja real:** USD 10,100M de caja libre con capex de USD 300M y ROIC de 19%.",
+        "**Un equipo que cumple:** once de once trimestres dentro de su guía."
+      ],
+      "lectura": [
+        "**El precio descuenta un frenazo:** para rendir el hurdle de {{hurdle|pct0}} basta un FCF que crezca {{base.cagr_fcf_que_descuenta_precio|pct0}} al año; el caso base proyecta {{base.cagr_fcf_escenario|pct0}}.",
+        "**Los robotaxis son <0.5% de los viajes de Uber;** Waymo tiene 15-16% solo en tres ciudades.",
+        "**El 75% del beneficio de EE.UU.** está fuera de las 20 grandes ciudades."
+      ],
+      "riesgos": [
+        "**Desintermediación:** robotaxis con app propia en las grandes ciudades.",
+        "**Uber dueño de autos:** USD 10,000M en robotaxis sin retorno conocido.",
+        "**Asignación de capital:** Delivery Hero a 16.8x EBITDA."
+      ],
+      "vigilar": [
+        "Reservas de Mobility ≥ +15% en 2027.",
+        "Margen de Mobility ≥ 7.3% de las reservas.",
+        "Costo de los robotaxis publicado y bajo USD 500M al año."
+      ],
+      "fuente": "Fuente: comunicados y 10-K de Uber; modelo propio en Excel (Uber Tech Model VF); tesis de inversión del 1-nov-2026."
+    },
+    {
+      "tipo": "indice",
+      "titulo": "La tesis en cuatro partes",
+      "secciones": [
+        [
+          "01",
+          "La empresa",
+          "Dos negocios en una app que ganan un poco más por cada dólar que mueven"
+        ],
+        [
+          "02",
+          "Cinco pilares",
+          "Crecimiento, ventaja de escala, caja, equipo y lo que el mercado ve distinto"
+        ],
+        [
+          "03",
+          "Valorización",
+          "Cockpit de escenarios con TIR y sensibilidad de cada escenario"
+        ],
+        [
+          "04",
+          "Riesgos y seguimiento",
+          "Qué invalida la tesis y qué vigilamos cada trimestre"
+        ]
+      ]
+    },
+    {
+      "tipo": "separador",
+      "numero": "01",
+      "titulo": "La empresa",
+      "subtitulo": "Uber dejó de crecer a cualquier precio en 2017. Hoy es una plataforma rentable con dos negocios casi del mismo tamaño."
+    },
+    {
+      "tipo": "grafico_sowhat",
+      "titulo": "Uber triplicó sus reservas desde 2019 y duplicó sus viajes: hoy mueve USD 193,500M al año",
+      "titulo_grafico": "Reservas brutas (USD miles de millones)",
+      "grafico": {
+        "$ref": "graficos_empresa.json#reservas_viajes"
+      },
+      "conclusiones": [
+        "**Dos empresas en una.** La de 2019 perdía USD 8,600M operativos y emitía acciones; la de 2025 gana USD 5,600M GAAP y recompra.",
+        "**Crece más rápido de lo que se ve en reservas:** los ingresos subieron +26% al año, aunque el cambio de modelo en Reino Unido los distorsiona desde 2026.",
+        "**2020 fue la pandemia:** las reservas cayeron 11% y se recuperaron en un año."
+      ],
+      "fuente": "Fuente: comunicados de resultados (8-K) y 10-K de Uber, 2019-2025.",
+      "intro": "**La historia en breve.** Uber nació en San Francisco en 2009 como UberCab y durante una década creció a cualquier precio, peleando con reguladores y taxistas; salió a bolsa en 2019. En 2017 Travis Kalanick dejó la dirección y llegó Dara Khosrowshahi (ex-Expedia), que cerró los frentes que no podía ganar (China, Sudeste Asiático, Rusia, autos autónomos propios), convirtió Delivery en la mitad del negocio y llevó a la empresa a su primer año con beneficio GAAP (2023), al grado de inversión (2024) y a las recompras. En 2026 abre una tercera etapa: robotaxis y la compra de Delivery Hero."
+    },
+    {
+      "tipo": "grafico_doble",
+      "titulo": "Dos negocios casi del mismo tamaño: Delivery ya es el 47% de las reservas, pero Mobility deja el doble por dólar",
+      "izq": {
+        "titulo": "Reservas por segmento (USD miles de millones)",
+        "grafico": {
+          "$ref": "graficos_empresa.json#mezcla"
+        }
+      },
+      "der": {
+        "titulo": "De cada USD 100 de reservas, 2T26",
+        "grafico": {
+          "$ref": "graficos_empresa.json#cien_dolares",
+          "color_etiquetas": "marino"
+        }
+      },
+      "conclusion": "**Mobility es software sobre un activo ajeno** (7.6 centavos por dólar); **Delivery es logística con tres partes que cobran** (3.8 centavos), pero sube por publicidad, densidad y Uber One.",
+      "fuente": "Fuente: comunicados de resultados y 10-K de Uber. Reservas por segmento = suma de trimestres. Beneficio del segmento antes de 1.9 pp de costos corporativos."
+    },
+    {
+      "tipo": "grafico_doble",
+      "titulo": "Cada viaje deja más: de 43 a 55 centavos de beneficio en año y medio, y el EBITDA pasó de 3.1% a 4.9% de las reservas",
+      "izq": {
+        "titulo": "Beneficio operativo no GAAP por viaje (USD)",
+        "grafico": {
+          "$ref": "graficos_empresa.json#beneficio_viaje"
+        }
+      },
+      "der": {
+        "titulo": "Margen sobre reservas brutas (%)",
+        "grafico": {
+          "$ref": "graficos_empresa.json#margen_reservas_q"
+        }
+      },
+      "proporcion": 0.42,
+      "conclusion": "**Margen que sube y crecimiento que no baja.** El ritmo es prudente (10-15 pb por trimestre); desde 2026 Uber guía en EPS no GAAP, que descuenta la compensación en acciones.",
+      "fuente": "Fuente: comunicados de resultados de Uber (8-K, ex. 99.1). Por viaje: beneficio operativo no GAAP / viajes (cálculo de la tesis)."
+    },
+    {
+      "tipo": "separador",
+      "numero": "02",
+      "titulo": "Cinco pilares de la tesis",
+      "subtitulo": "Cuatro pilares describen el negocio. El quinto es donde nuestra lectura difiere de la del mercado."
+    },
+    {
+      "tipo": "navegador",
+      "titulo": "Cinco pilares sostienen la tesis; el quinto es donde el mercado y nosotros diferimos",
+      "pilares": [
+        [
+          "A",
+          "Un motor que no se frena",
+          "Reservas sobre **+18%** ocho trimestres seguidos, con motores fuera de las grandes ciudades"
+        ],
+        [
+          "B",
+          "Ventaja de escala",
+          "**4.9 centavos** por dólar movido, 50% más que sus pares"
+        ],
+        [
+          "C",
+          "Caja y disciplina",
+          "**USD 10,100M** de caja libre, capex casi nulo y ROIC de **19%**"
+        ],
+        [
+          "D",
+          "Un equipo que cumple",
+          "**22 de 29** compromisos cumplidos; el giro a las adquisiciones es la duda"
+        ],
+        [
+          "E",
+          "El mercado extrapola el miedo",
+          "Para rendir el hurdle basta un FCF que crezca **{{base.cagr_fcf_que_descuenta_precio|pct0}}** al año"
+        ]
+      ],
+      "fuente": "Fuente: comunicados de Uber; modelo propio en Excel."
+    },
+    {
+      "tipo": "grafico_doble",
+      "tag": "Pilar A · Crecimiento",
+      "titulo": "A · El crecimiento no se frenó: ocho trimestres con reservas sobre +18% y viajes sobre +17%",
+      "izq": {
+        "titulo": "Reservas brutas, % interanual en moneda constante",
+        "grafico": {
+          "$ref": "graficos_empresa.json#crec_reservas_q"
+        }
+      },
+      "der": {
+        "titulo": "Viajes, % interanual",
+        "grafico": {
+          "$ref": "graficos_empresa.json#crec_viajes_q"
+        }
+      },
+      "conclusion": "**Las caídas de la acción coinciden con noticias de robotaxis, no con resultados.** Las 20 mayores ciudades de EE.UU. son ~25% del beneficio de EE.UU.: el 75% está donde no hay robotaxis cerca.",
+      "fuente": "Fuente: comunicados de resultados de Uber (8-K). 3T25 incluye Trendyol Go (~1 punto). Guía 3T26: +18% a +22% en moneda constante."
+    },
+    {
+      "tipo": "grafico_sowhat",
+      "tag": "Pilar A · Crecimiento",
+      "titulo": "A · Uber acelera a +24% y crece más que Lyft, Grab o Instacart; solo DoorDash crece más, y con Deliveroo dentro",
+      "titulo_grafico": "Reservas brutas, % interanual (reportado)",
+      "grafico": {
+        "$ref": "graficos_pares.json#crecimiento_trimestral"
+      },
+      "conclusiones": [
+        "**Uber acelera:** del +14% del 1T25 al +24-25% de 2026 en reservas reportadas.",
+        "**DoorDash crece +36% con Deliveroo dentro;** sin Deliveroo, +23% en el 3T26.",
+        "**Delivery Hero llegó a decrecer en 2025** y hoy vuelve a +14%: es lo que Uber está comprando."
+      ],
+      "fuente": "Fuente: comunicados de cada empresa. Crecimiento reportado (Uber en moneda constante: +21-22%). Lyft con FreeNow desde ago-2025."
+    },
+    {
+      "tipo": "tabla_calor",
+      "tag": "Pilar B · Ventaja de escala",
+      "titulo": "B · La industria en una tabla: Uber es la que más gana por dólar movido y de las que menos diluye; por reservas es la más cara",
+      "datos": {
+        "$ref": "graficos_pares.json#tabla_industria"
+      },
+      "resaltar": "Uber",
+      "conclusion": "**Por beneficio Uber no es cara:** 13.7x EBITDA frente a 21.5x de DoorDash. **Por reservas sí** (0.64x): la prima la explica un margen 50% mayor.",
+      "fuente": "Fuente: stockanalysis.com (30-oct-2026) y comunicados. Reservas = Gross Bookings, GOV, GTV o GMV según empresa. Meituan: ingresos de comercio local (no publica GMV). Delivery Hero: EBITDA 1S26."
+    },
+    {
+      "tipo": "grafico_sowhat",
+      "tag": "Pilar B · Ventaja de escala",
+      "titulo": "B · El KPI del sector: Uber gana 4.9 centavos por dólar movido, 50% más que DoorDash, Instacart o Lyft, y sigue subiendo",
+      "titulo_grafico": "EBITDA ajustado / reservas brutas, % trimestral",
+      "grafico": {
+        "$ref": "graficos_pares.json#ebitda_reservas_trimestral",
+        "insignias": [
+          "Uber: 3.7% → 4.9% (+1.2 pp en nueve trimestres)"
+        ]
+      },
+      "conclusiones": [
+        "**Uber subió de 3.7% a 4.9% en nueve trimestres;** el resto se mueve entre 1.6% y 3.3%.",
+        "**Liquidez a escala global:** 208M de usuarios y 10.2M de conductores y repartidores en 70 países; más oferta baja la espera.",
+        "**Lo que no tiene:** la tecnología autónoma, un pasajero fiel y el liderazgo de delivery en EE.UU."
+      ],
+      "fuente": "Fuente: comunicados de cada empresa (EBITDA ajustado según su definición, excluye SBC). Delivery Hero: 1.7% en el 1S26. Meituan no publica GMV."
+    },
+    {
+      "tipo": "panel_cuatro",
+      "tag": "Pilar B · Ventaja de escala",
+      "titulo": "B · Cinco años frente a la industria: Uber pasó de perder 22% a ganar 12% operativo y paga en acciones la mitad que DoorDash",
+      "graficos": [
+        {
+          "titulo": "Margen operativo GAAP, %",
+          "grafico": {
+            "$ref": "graficos_pares.json#panel_rentabilidad.margen_operativo"
+          }
+        },
+        {
+          "titulo": "Caja libre / reservas, %",
+          "grafico": {
+            "$ref": "graficos_pares.json#panel_rentabilidad.fcf_reservas"
+          }
+        },
+        {
+          "titulo": "ROIC, %",
+          "grafico": {
+            "$ref": "graficos_pares.json#panel_rentabilidad.roic"
+          }
+        },
+        {
+          "titulo": "Compensación en acciones / ingresos, %",
+          "grafico": {
+            "$ref": "graficos_pares.json#panel_rentabilidad.sbc_ingresos"
+          }
+        }
+      ],
+      "conclusion": "**No es una foto, es una trayectoria:** margen, caja y ROIC suben cinco años seguidos mientras la compensación en acciones baja a 3.5% de los ingresos.",
+      "fuente": "Fuente: stockanalysis.com y comunicados. Azul: Uber; cian: Lyft (comparable directo); gris: DoorDash, Instacart, Grab, Delivery Hero y Meituan. Valores extremos fuera de escala."
+    },
+    {
+      "tipo": "grafico_sowhat",
+      "tag": "Pilar C · Caja y disciplina",
+      "titulo": "C · De quemar caja a generar USD 10,400M de flujo operativo con capex casi nulo; desde 2024 recompra y reduce acciones",
+      "titulo_grafico": "Flujo operativo, capex y recompras (USD mil M) y acciones (M, línea)",
+      "grafico": {
+        "$ref": "graficos_empresa.json#caja_recompras"
+      },
+      "conclusiones": [
+        "**El activo lo ponen los conductores:** capex de USD 300M al año; después de la compensación en acciones quedan USD 8,200M para el accionista.",
+        "**La caja supera al beneficio por unos años** (capital de trabajo negativo y pérdidas tributarias); la brecha se irá cerrando.",
+        "**Las recompras cayeron a USD 518M en el 2T26** porque destinó ~USD 4,000M a acciones de Delivery Hero."
+      ],
+      "fuente": "Fuente: comunicados de resultados y 10-K de Uber. Acciones diluidas promedio ponderado."
+    },
+    {
+      "tipo": "grafico_doble",
+      "tag": "Pilar C · Caja y disciplina",
+      "titulo": "C · El ROIC pasó de −19% a 19% y Uber devuelve caja: reduce 2% sus acciones al año mientras Grab y Delivery Hero diluyen",
+      "izq": {
+        "titulo": "ROIC (%) frente a un costo de capital de ~10%",
+        "grafico": {
+          "$ref": "graficos_empresa.json#roic"
+        }
+      },
+      "der": {
+        "titulo": "Reducción de acciones en 12 meses (%; negativo = dilución)",
+        "grafico": {
+          "$ref": "graficos_pares.json#acciones"
+        }
+      },
+      "conclusion": "**La ventaja es real mientras el activo no sea suyo:** si para competir con Waymo Uber tiene que comprar autos, el ROIC baja. Esa es la tensión de toda la tesis.",
+      "fuente": "Fuente: stockanalysis.com (ROIC y variación de acciones en circulación)."
+    },
+    {
+      "tipo": "tabla_sowhat",
+      "tag": "Pilar D · Equipo",
+      "titulo": "D · Un equipo que cumple lo que depende de él, pero que giró a las adquisiciones contra su propio discurso",
+      "titulo_tabla": "Promesas de la dirección frente a lo entregado (feb-2024 a ago-2026)",
+      "encabezados": [
+        "Promesa",
+        "Qué pasó",
+        "Nota"
+      ],
+      "filas": [
+        [
+          "Reservas “mid to high teens”",
+          "+21%, +20% y +21-22% cc",
+          "**Superada**"
+        ],
+        [
+          "Caja ≥ 90% del EBITDA",
+          "106%, 112%, ~96%",
+          "**Superada**"
+        ],
+        [
+          "Grado de inversión",
+          "Agosto de 2024",
+          "**Superada**"
+        ],
+        [
+          "Guía trimestral de reservas",
+          "11 de 11 dentro del rango",
+          "**Cumplida**"
+        ],
+        [
+          "Waymo como “dominant way forward”",
+          "Se va de Austin y Atlanta en 2028",
+          "~~Fallo~~"
+        ],
+        [
+          "“The best deal is no deal”",
+          "OPA sobre Delivery Hero por USD 14,800M",
+          "~~Contradicha~~"
+        ]
+      ],
+      "anchos": [
+        2.0,
+        2.2,
+        0.9
+      ],
+      "alinear": [
+        "l",
+        "l",
+        "l"
+      ],
+      "conclusiones": [
+        "**22 de 29 compromisos cumplidos (~76%):** lo que depende del negocio propio se cumple; lo que falla depende de terceros.",
+        "**Incentivos sin métrica de caja ni de retorno:** 45% beneficio operativo y 45% reservas; empujan a comprar crecimiento.",
+        "**Tres CFO en tres años** y un CEO con ~0.1% de la empresa: un gestor muy bueno, no un dueño."
+      ],
+      "fuente": "Fuente: transcripciones de conference calls 3T24-2T26 (FactSet); Investor Update feb-2024; proxy DEF 14A 2026."
+    },
+    {
+      "tipo": "grafico_sowhat",
+      "tag": "Pilar E · Lectura diferente",
+      "titulo": "E · El EPS crece +34% al año hasta 2027E y el P/E cae de 33x a 15x: el mercado paga menos por más",
+      "titulo_grafico": "EPS no GAAP (barras, USD) y P/E (línea, x)",
+      "grafico": {
+        "$ref": "graficos_empresa.json#eps_pe"
+      },
+      "conclusiones": [
+        "**Cuando el precio cae un tercio y el beneficio sube un tercio,** o el mercado ve algo que no vemos o está extrapolando un miedo.",
+        "**Para rendir el hurdle de {{hurdle|pct0}} con salida a {{base.multiplo_salida|x0}},** al precio de hoy basta que el FCF crezca {{base.cagr_fcf_que_descuenta_precio|pct0}} al año; el caso base proyecta {{base.cagr_fcf_escenario|pct0}}.",
+        "**El consenso de EPS 2027 (4.41) no incluye el costo de los robotaxis,** que la empresa todavía no cuantifica."
+      ],
+      "fuente": "Fuente: Uber (EPS no GAAP 2024-2025); consenso stockanalysis (2026E 3.36, 2027E 4.41). P/E con el precio de cierre de cada año y el precio del modelo para 2026E-2027E."
+    },
+    {
+      "tipo": "grafico_doble",
+      "tag": "Pilar E · Lectura diferente",
+      "titulo": "E · Por crecimiento Uber cotiza bajo la recta de sus pares, y el miedo se basa en tres ciudades donde Waymo tiene 15-16%",
+      "izq": {
+        "titulo": "EV / EBITDA ajustado (x) vs. crecimiento de reservas 2022-25 (%)",
+        "dispersion": {
+          "$ref": "graficos_pares.json#dispersion_crecimiento"
+        }
+      },
+      "der": {
+        "titulo": "Peso de los robotaxis (%)",
+        "grafico": {
+          "$ref": "graficos_empresa.json#robotaxis"
+        }
+      },
+      "proporcion": 0.55,
+      "conclusion": "**Para que el bajista acierte en 2030,** los robotaxis tendrían que pasar de ~0.1% a 15-20% de los viajes en los mercados de Uber en cuatro años; Nueva York, Boston y Chicago ni siquiera los permiten.",
+      "fuente": "Fuente: stockanalysis.com y comunicados (recta de los pares sin Uber, mínimos cuadrados); YipitData vía Business Insider (jun y ago-2026); Uber (call 2T26)."
+    },
+    {
+      "tipo": "scorecard",
+      "titulo": "Uber cumple siete de nueve criterios con holgura; asignación de capital y riesgos son los puntos débiles",
+      "filas": [
+        [
+          "Calidad del negocio",
+          3,
+          "Plataforma de dos lados con capex casi nulo; margen sobre reservas que sube diez trimestres seguidos"
+        ],
+        [
+          "Moat",
+          3,
+          "Liquidez global y Uber One; débil en tecnología autónoma y en fidelidad del pasajero"
+        ],
+        [
+          "Crecimiento",
+          4,
+          "Reservas +22% cc en el 2T26, con motores fuera de las grandes ciudades (delivery, supermercado, publicidad)"
+        ],
+        [
+          "Rentabilidad (ROIC)",
+          3,
+          "ROIC de 19% en doce meses; sobre su costo de capital desde 2024"
+        ],
+        [
+          "Balance",
+          3,
+          "Grado de inversión; Delivery Hero suma deuda (bonos por EUR 4,500M y crédito puente)"
+        ],
+        [
+          "Management y capital",
+          2,
+          "Cumple su guía, pero giró a adquisiciones y robotaxis sin cifra de retorno"
+        ],
+        [
+          "Valuación",
+          3,
+          "TIR implícita del caso base de {{base.rentabilidad_implicita|pct1}} frente al hurdle de {{hurdle|pct0}}"
+        ],
+        [
+          "Catalizadores",
+          3,
+          "Resultados del 3T26, cierre de la OPA de Delivery Hero y marco 2027-29 en febrero de 2027"
+        ],
+        [
+          "Riesgos",
+          2,
+          "Desintermediación por robotaxis propios, regulación laboral y litigios"
+        ]
+      ],
+      "conclusion": "**Escala:** 4 = criterio cumplido con holgura; 2 = cumplido con reservas (en rojo). Las dos debilidades son las que vigilamos trimestre a trimestre.",
+      "fuente": "Fuente: evaluación propia sobre la tesis del 1-nov-2026 y el modelo en Excel."
+    },
+    {
+      "tipo": "separador",
+      "numero": "03",
+      "titulo": "Valorización",
+      "subtitulo": "Modelo propio en Excel. El WACC del modelo es nuestra TIR exigida: con ella sale el valor por acción. La TIR comprando hoy es el WACC con el que el modelo vale exactamente el precio actual."
+    },
+    {
+      "tipo": "cockpit_auto",
+      "titulo": "Cockpit de escenarios: comprando hoy, el caso base rinde {{base.rentabilidad_implicita|pct1}} anual, sobre la TIR exigida de {{base.rentabilidad_exigida_excel|pct0}}; el bajista deja la acción en {{bajista.valor_por_accion_excel|usd0}}",
+      "filas": [
+        [
+          "Supuestos",
+          "TIR exigida (= WACC)",
+          "exigida",
+          "pct0"
+        ],
+        [
+          null,
+          "Múltiplo salida (FCF 2030)",
+          "multiplo",
+          "x0"
+        ],
+        [
+          null,
+          "Crec. reservas (anual)",
+          "sup:bookings growth",
+          "pct0"
+        ],
+        [
+          null,
+          "CAGR ingresos 2025-30",
+          "cagr_ingresos",
+          "pct1"
+        ],
+        [
+          null,
+          "Gastos op. (% ingresos)",
+          "sup_suma:as % (of )?revenues",
+          "pct0"
+        ],
+        [
+          null,
+          "Margen EBITDA 2030",
+          "margen_ebitda_final",
+          "pct0"
+        ],
+        [
+          "Resultado 2030",
+          "Ingresos 2030",
+          "ingresos_final",
+          "musd"
+        ],
+        [
+          null,
+          "FCF no apalancado 2030",
+          "fcf_final",
+          "musd"
+        ],
+        [
+          null,
+          "CAGR FCF 2025-30",
+          "cagr_fcf_escenario",
+          "pct1"
+        ],
+        [
+          null,
+          "EPS 2030 (USD)",
+          "eps_final",
+          "num2"
+        ]
+      ],
+      "conclusion": "**Ponderando escenarios, la TIR comprando hoy ({{ponderado.rentabilidad_implicita|pct1}}) queda bajo la exigida de {{base.rentabilidad_exigida_excel|pct0}},** pero sobre el hurdle de {{hurdle|pct0}}. El bajista es de márgenes, no de crecimiento.",
+      "fuente": "Fuente: modelo propio en Excel (Uber Tech Model VF), escenarios recalculados. TIR comprando hoy: WACC con el que el DCF del modelo iguala el precio de hoy. Exigida = WACC del modelo; hurdle del portafolio = {{hurdle|pct0}}."
+    },
+    {
+      "tipo": "sensibilidad_triple_auto",
+      "titulo": "Sensibilidad por escenario: exigiendo 17%, el caso base supera el precio desde 15x; el bajista no lo alcanza con ningún supuesto",
+      "tasas": [
+        0.1,
+        0.125,
+        0.15,
+        0.17,
+        0.2
+      ],
+      "conclusion": "**La decisión depende del escenario, no de la tasa ni del múltiplo:** dentro de cada escenario el rango de valores es estrecho; entre escenarios, el valor se multiplica por cinco.",
+      "fuente": "Fuente: modelo propio en Excel, escenarios recalculados. Valor terminal = FCF 2030 × múltiplo; flujos descontados desde 2026."
+    },
+    {
+      "tipo": "separador",
+      "numero": "04",
+      "titulo": "Riesgos y seguimiento",
+      "subtitulo": "Qué tendría que pasar para estar equivocados y qué vamos a vigilar cada trimestre."
+    },
+    {
+      "tipo": "tabla_sowhat",
+      "titulo": "El riesgo principal es la desintermediación en las grandes ciudades; el segundo, que Uber se vuelva dueño de autos",
+      "encabezados": [
+        "Riesgo",
+        "Mecanismo",
+        "Señal temprana"
+      ],
+      "filas": [
+        [
+          "**Desintermediación por robotaxis**",
+          "Waymo o Tesla venden directo ~20% más barato y se quedan 15-20% del mercado",
+          "Viajes de Uber en Phoenix tras la salida de Waymo"
+        ],
+        [
+          "**Uber dueño de autos**",
+          "Los USD 10,000M en robotaxis crecen y bajan el ROIC",
+          "Capex de flota sobre USD 2,000M al año"
+        ],
+        [
+          "**Delivery Hero**",
+          "16.8x EBITDA; sinergias que llegan tarde o remedios regulatorios",
+          "Aceptación de la OPA y remedios"
+        ],
+        [
+          "**Regulación laboral**",
+          "Directiva europea desde dic-2026; Reino Unido; Nueva York",
+          "Costo por viaje en Europa"
+        ],
+        [
+          "**Litigios**",
+          "Más de 3,000 casos de agresiones; juicio de la FTC en sep-2027",
+          "Provisiones y acuerdos"
+        ],
+        [
+          "**Transparencia**",
+          "Métricas que cambian o desaparecen",
+          "Costo de los robotaxis sin cuantificar"
+        ]
+      ],
+      "anchos": [
+        1.5,
+        2.3,
+        1.6
+      ],
+      "alinear": [
+        "l",
+        "l",
+        "l"
+      ],
+      "size": 10,
+      "conclusiones": [
+        "**El bajista del modelo ya incluye un deterioro de márgenes** de ~10 pp; un bajista de crecimiento (Mobility al 3-6% anual) sería adicional.",
+        "**Los dos riesgos que dependen de la dirección** (Delivery Hero y la compra de flota) nos preocupan más que los robotaxis en sí.",
+        "**La pregunta que decide la inversión:** en 2030, ¿qué parte de los viajes en auto de las ciudades de Uber harán robotaxis fuera de su app? Menos de 10%: la tesis funciona; un tercio: no."
+      ],
+      "fuente": "Fuente: tesis de inversión del 1-nov-2026; comunicados de Uber; prensa."
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Ocho indicadores trimestrales dirán si la tesis se confirma o se invalida",
+      "encabezados": [
+        "Indicador",
+        "Confirma",
+        "Invalida"
+      ],
+      "filas": [
+        [
+          "**Reservas de Mobility (cc)**",
+          "≥ +15% en 2027",
+          "< +10% dos trimestres seguidos"
+        ],
+        [
+          "**Viajes donde opera Waymo**",
+          "Cuota de categoría estable o al alza",
+          "Caída de viajes en Phoenix tras la salida de Waymo"
+        ],
+        [
+          "**Margen de Mobility sobre reservas**",
+          "≥ 7.3%",
+          "< 7.0% con el crecimiento a la baja"
+        ],
+        [
+          "**Margen de Delivery**",
+          "≥ 4.0% en 2027",
+          "Estancado bajo 3.8%"
+        ],
+        [
+          "**Costo de los robotaxis**",
+          "Publicado y menor a USD 500M al año",
+          "Mayor a USD 800M al año o compra masiva de flota"
+        ],
+        [
+          "**Recompras**",
+          "≥ USD 1,500M por trimestre desde el 4T26",
+          "Menos de USD 1,000M por nuevas compras"
+        ],
+        [
+          "**Delivery Hero**",
+          "Aceptación > 50% y sin remedios grandes",
+          "Remedios que vacían la compra u otra adquisición"
+        ],
+        [
+          "**Transparencia**",
+          "Costo de robotaxis cuantificado en feb-2027",
+          "Desaparece otra métrica clave"
+        ]
+      ],
+      "anchos": [
+        1.6,
+        2.0,
+        2.2
+      ],
+      "alinear": [
+        "l",
+        "l",
+        "l"
+      ],
+      "size": 11,
+      "fuente": "Fuente: tesis de inversión del 1-nov-2026 (secciones 15 y 18)."
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Anexo · Los números sin maquillaje: reservas +20% y ingresos +26% al año, y de quemar caja a generar USD 10,100M",
+      "encabezados": [
+        "USD miles de millones",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "12m 2T26",
+        "CAGR 19-25"
+      ],
+      "filas": [
+        [
+          "**Reservas brutas**",
+          "65.0",
+          "57.9",
+          "90.4",
+          "115.4",
+          "137.9",
+          "162.8",
+          "193.5",
+          "215.6",
+          "**+20%**"
+        ],
+        [
+          "Crecimiento (cc)",
+          "—",
+          "−9%",
+          "+53%",
+          "+33%",
+          "+20%",
+          "+21%",
+          "+20%",
+          "+22%",
+          "—"
+        ],
+        [
+          "**Ingresos**",
+          "13.0",
+          "11.1",
+          "17.5",
+          "31.9",
+          "37.3",
+          "44.0",
+          "52.0",
+          "55.2",
+          "**+26%**"
+        ],
+        [
+          "EBITDA ajustado",
+          "−2.7",
+          "−2.5",
+          "−0.8",
+          "1.7",
+          "4.1",
+          "6.5",
+          "8.7",
+          "10.0",
+          "—"
+        ],
+        [
+          "EBITDA / reservas",
+          "−4.2%",
+          "−4.4%",
+          "−0.9%",
+          "1.5%",
+          "2.9%",
+          "4.0%",
+          "4.5%",
+          "4.7%",
+          "—"
+        ],
+        [
+          "Beneficio operativo GAAP",
+          "−8.6",
+          "−4.9",
+          "−3.8",
+          "−1.8",
+          "1.1",
+          "2.8",
+          "5.6",
+          "6.7",
+          "—"
+        ],
+        [
+          "**Caja libre (FCF)**",
+          "−4.9",
+          "−3.4",
+          "−0.7",
+          "0.4",
+          "3.4",
+          "6.9",
+          "9.8",
+          "10.1",
+          "—"
+        ],
+        [
+          "FCF − SBC",
+          "−9.5",
+          "−4.2",
+          "−1.9",
+          "−1.4",
+          "1.4",
+          "5.1",
+          "7.9",
+          "8.2",
+          "—"
+        ],
+        [
+          "Recompras",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1.3",
+          "6.5",
+          "6.9",
+          "—"
+        ],
+        [
+          "Acciones diluidas (M)",
+          "1,248",
+          "1,753",
+          "1,896",
+          "1,975",
+          "2,092",
+          "2,151",
+          "2,120",
+          "2,050",
+          "**+9%**"
+        ]
+      ],
+      "anchos": [
+        2.2,
+        0.95,
+        0.95,
+        0.95,
+        0.95,
+        0.95,
+        0.95,
+        0.95,
+        1.05,
+        1.15
+      ],
+      "size": 10.5,
+      "fuente": "Fuente: comunicados de resultados y 10-K de Uber; stockanalysis.com (2021-12m); XBRL de la SEC (2019-2020)."
+    }
+  ]
+}

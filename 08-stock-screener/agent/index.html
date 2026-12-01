@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screener LXIA</title>
+<style>
+  /* =====================================================================
+     Estética tipo prensa financiera: fondo papel, titulares con serifa,
+     acento verde azulado, botones negros, tabla densa con números alineados.
+     ===================================================================== */
+  :root {
+    --papel: #FFF1E5;          /* fondo general */
+    --papel-2: #F2DFCE;        /* bandas y cabeceras de tabla */
+    --papel-3: #E9DECF;        /* bordes */
+    --tinta: #33302E;          /* texto */
+    --tinta-suave: #66605C;    /* texto secundario */
+    --acento: #0D7680;         /* enlaces y marcas */
+    --vino: #990F3D;           /* acento secundario */
+    --rojo: #CC0000;
+    --verde: #00805A;
+    --blanco: #FFFFFF;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--papel); color: var(--tinta); font: 14px/1.45 var(--sans); }
+  a { color: var(--acento); text-decoration: none; } a:hover { text-decoration: underline; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ---------- cabecera ---------- */
+  header { border-top: 4px solid #000; border-bottom: 1px solid var(--papel-3); background: var(--papel); }
+  .cab { max-width: 1480px; margin: 0 auto; padding: 14px 20px 10px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .cab h1 { font: 700 30px/1.1 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .cab h1 small { font: 400 15px var(--serif); color: var(--tinta-suave); margin-left: 10px; }
+  .cab .fecha { font-size: 12px; color: var(--tinta-suave); }
+  nav.secciones { max-width: 1480px; margin: 0 auto; padding: 0 20px; display: flex; gap: 22px; font-size: 13px; border-top: 1px solid var(--papel-3); }
+  nav.secciones span { padding: 8px 0; border-bottom: 3px solid transparent; color: var(--tinta-suave); }
+  nav.secciones span.activa { color: var(--tinta); border-bottom-color: var(--acento); font-weight: 600; }
+
+  /* ---------- disposición: criterios a la izquierda, resultados a la derecha ---------- */
+  .pagina { max-width: 1480px; margin: 0 auto; padding: 18px 20px 40px; display: grid; grid-template-columns: 330px 1fr; gap: 22px; }
+  @media (max-width: 980px) { .pagina { grid-template-columns: 1fr; } }
+
+  aside.criterios { border-right: 1px solid var(--papel-3); padding-right: 18px; }
+  @media (max-width: 980px) { aside.criterios { border-right: 0; padding-right: 0; } }
+  h2 { font: 700 20px/1.2 var(--serif); margin: 0 0 10px; }
+  h3 { font: 600 13px var(--sans); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-suave); }
+
+  .campo { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; font-size: 12px; color: var(--tinta-suave); }
+  select, input[type=number], input[type=search] {
+    font: inherit; color: var(--tinta); background: var(--blanco); border: 1px solid #B8ADA2; border-radius: 0; padding: 6px 8px; width: 100%;
+  }
+  select:focus, input:focus { outline: 2px solid var(--acento); outline-offset: -1px; }
+
+  /* desplegables con casillas (región, bolsa, sector, industria) */
+  details.multi { background: var(--blanco); border: 1px solid #B8ADA2; margin-bottom: 8px; }
+  details.multi summary { list-style: none; cursor: pointer; padding: 6px 8px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+  details.multi summary::-webkit-details-marker { display: none; }
+  details.multi summary::after { content: "▾"; color: var(--tinta-suave); }
+  details.multi summary .eti { color: var(--tinta-suave); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-right: auto; }
+  details.multi .busca { padding: 6px 8px; border-top: 1px solid var(--papel-3); }
+  details.multi .busca input { padding: 4px 6px; font-size: 12px; }
+  details.multi .lista { border-top: 1px solid var(--papel-3); max-height: 240px; overflow: auto; padding: 4px 0; }
+  details.multi .lista label { display: flex; gap: 8px; align-items: center; padding: 3px 8px; font-size: 13px; cursor: pointer; }
+  details.multi .lista label:hover { background: var(--papel-2); }
+  details.multi .lista .sub { padding: 7px 8px 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-suave); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; }
+  .chip { background: var(--papel-2); border: 1px solid var(--papel-3); font-size: 12px; padding: 2px 4px 2px 7px; }
+  .chip button { border: 0; background: none; color: var(--tinta-suave); padding: 0 2px 0 5px; font-size: 14px; line-height: 1; }
+  .chip button:hover { color: var(--rojo); }
+
+  /* acordeón de categorías */
+  details.cat { border-top: 1px solid var(--papel-3); }
+  details.cat:last-of-type { border-bottom: 1px solid var(--papel-3); }
+  details.cat summary { list-style: none; cursor: pointer; padding: 9px 0; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  details.cat summary::-webkit-details-marker { display: none; }
+  details.cat summary::after { content: "+"; color: var(--acento); font-size: 18px; line-height: 1; }
+  details.cat[open] summary::after { content: "−"; }
+  details.cat summary .n { font-weight: 400; font-size: 12px; color: var(--tinta-suave); margin-right: 8px; }
+  .items { padding: 0 0 8px; }
+  .item { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 5px 8px; color: var(--tinta); border-left: 2px solid transparent; }
+  .item:hover { background: var(--papel-2); }
+  .item.puesto { color: var(--tinta-suave); border-left-color: var(--acento); }
+  .item.puesto::before { content: "✓ "; color: var(--acento); }
+  .item.lento::after { content: " ·avanzado"; font-size: 11px; color: var(--vino); }
+  .predef { display: block; width: 100%; text-align: left; background: var(--blanco); border: 1px solid var(--papel-3); border-left: 3px solid var(--vino); padding: 7px 10px; margin-bottom: 5px; color: var(--tinta); }
+  .predef:hover { background: var(--papel-2); }
+
+  /* ---------- zona principal ---------- */
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .tarjeta { background: var(--blanco); border: 1px solid var(--papel-3); border-top: 3px solid var(--acento); padding: 10px 12px; position: relative; }
+  .tarjeta.calc { border-top-color: var(--vino); }
+  .tarjeta .grupo { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-suave); }
+  .tarjeta .titulo { font: 600 14px var(--sans); margin: 2px 0 8px; padding-right: 20px; }
+  .tarjeta .rango { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; }
+  .tarjeta .rango input { padding: 5px 6px; }
+  .tarjeta .u { font-size: 12px; color: var(--tinta-suave); min-width: 14px; }
+  .tarjeta .quitar { position: absolute; top: 6px; right: 6px; border: 0; background: none; color: var(--tinta-suave); font-size: 18px; line-height: 1; padding: 2px 6px; }
+  .tarjeta .quitar:hover { color: var(--rojo); }
+  .vacio { border: 1px dashed #B8ADA2; padding: 22px; text-align: center; color: var(--tinta-suave); font: italic 15px var(--serif); margin-bottom: 14px; }
+
+  .acciones { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .btn { background: #000; color: #fff; border: 1px solid #000; padding: 9px 20px; font-weight: 600; }
+  .btn:hover { background: var(--tinta); }
+  .btn:disabled { opacity: .45; cursor: wait; }
+  .btn.plano { background: transparent; color: var(--tinta); border-color: #B8ADA2; }
+  .btn.plano:hover { background: var(--papel-2); }
+  .estado { color: var(--tinta-suave); font-size: 13px; }
+  .estado.error { color: var(--rojo); }
+  .conmutador { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+  /* ---------- resultados ---------- */
+  .resumen { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--tinta); padding-bottom: 6px; margin-bottom: 0; }
+  .resumen .cifra { font: 700 26px/1 var(--serif); }
+  .resumen .cifra small { font: 400 13px var(--sans); color: var(--tinta-suave); margin-left: 8px; }
+  .pestanas { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--papel-3); }
+  .pestanas button { background: none; border: 0; padding: 9px 14px; color: var(--tinta-suave); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .pestanas button.activa { color: var(--tinta); border-bottom-color: var(--acento); font-weight: 600; }
+  .scroll { overflow: auto; max-height: 72vh; background: var(--papel); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--papel-3); }
+  th { position: sticky; top: 0; background: var(--papel-2); font-weight: 600; cursor: pointer; user-select: none; z-index: 1; }
+  th:hover { background: #E9D3BE; }
+  th.asc::after { content: " ▲"; font-size: 10px; } th.desc::after { content: " ▼"; font-size: 10px; }
+  th.izq, td.izq { text-align: left; }
+  td.nombre { font-family: var(--serif); font-size: 14px; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+  td.ticker a { font-weight: 600; }
+  td.neg { color: var(--rojo); } td.pos { color: var(--verde); }
+  td.sin { color: #B8ADA2; }
+  tr:hover td { background: rgba(255,255,255,.55); }
+  details.json { margin-top: 12px; font-size: 12px; color: var(--tinta-suave); }
+  pre { background: var(--blanco); border: 1px solid var(--papel-3); padding: 8px; overflow: auto; }
+  footer { max-width: 1480px; margin: 0 auto; padding: 10px 20px 30px; font-size: 12px; color: var(--tinta-suave); border-top: 1px solid var(--papel-3); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="cab">
+    <h1>Screener LXIA <small>Buscador de acciones</small></h1>
+    <span class="fecha" id="fecha"></span>
+  </div>
+  <nav class="secciones"><span class="activa">Acciones</span><span>Datos en vivo de Yahoo Finance</span></nav>
+</header>
+
+<div class="pagina">
+
+  <!-- ====================== COLUMNA IZQUIERDA: CRITERIOS ====================== -->
+  <aside class="criterios">
+    <h2>Criterios</h2>
+
+    <h3>Universo</h3>
+    <!-- Cada uno es un desplegable con casillas (se pueden marcar varios) -->
+    <div id="u-regiones"></div>
+    <div id="u-bolsas"></div>
+    <div id="u-sectores"></div>
+    <div id="u-industrias"></div>
+    <div id="chips" class="chips"></div>
+
+    <h3>Búsquedas predefinidas</h3>
+    <div id="predefinidas"></div>
+
+    <h3>Añadir criterio</h3>
+    <input type="search" id="buscador" placeholder="Buscar criterio (PER, ROIC, dividendo…)">
+    <div id="catalogo" style="margin-top:8px"></div>
+  </aside>
+
+  <!-- ====================== COLUMNA DERECHA: SELECCIÓN Y RESULTADOS ====================== -->
+  <main>
+    <h2>Criterios seleccionados</h2>
+    <div id="vacio" class="vacio">Añade criterios desde el panel de la izquierda. Sin criterios se listan las mayores empresas de la región elegida.</div>
+    <div id="tarjetas" class="tarjetas"></div>
+
+    <div class="acciones">
+      <button class="btn" id="buscar">Ver resultados</button>
+      <button class="btn plano" id="limpiar">Quitar todos</button>
+      <label class="conmutador"><input type="checkbox" id="avanzadas"> Métricas avanzadas (ROIC, crecimiento a 3 años; más lento)</label>
+      <label class="conmutador">Traer <select id="maximo" style="width:auto"><option>50</option><option selected>100</option><option>250</option><option>500</option></select> candidatas</label>
+      <span class="estado" id="estado"></span>
+    </div>
+
+    <section id="resultados" hidden>
+      <div class="resumen">
+        <div class="cifra"><span id="n-mostradas">0</span> empresas <small id="detalle"></small></div>
+        <button class="btn plano" id="csv">Descargar CSV</button>
+      </div>
+      <div class="pestanas" id="pestanas"></div>
+      <div class="scroll"><table id="tabla"><thead></thead><tbody></tbody></table></div>
+      <details class="json"><summary>Consulta enviada a Yahoo (JSON)</summary><pre id="consulta"></pre></details>
+    </section>
+  </main>
+</div>
+
+<footer>Los datos provienen de Yahoo Finance a través de yfinance y pueden contener errores o retrasos. Esto no es asesoramiento financiero.</footer>
+
+<script>
+// =============================================================================
+// Nombres legibles para códigos de Yahoo
+// =============================================================================
+const PAISES = { us:"Estados Unidos", es:"España", cl:"Chile", ar:"Argentina", br:"Brasil", mx:"México", co:"Colombia", pe:"Perú",
+  ca:"Canadá", gb:"Reino Unido", de:"Alemania", fr:"Francia", it:"Italia", nl:"Países Bajos", ch:"Suiza", be:"Bélgica", pt:"Portugal",
+  at:"Austria", ie:"Irlanda", se:"Suecia", dk:"Dinamarca", no:"Noruega", fi:"Finlandia", pl:"Polonia", gr:"Grecia", tr:"Turquía",
+  jp:"Japón", cn:"China", hk:"Hong Kong", tw:"Taiwán", kr:"Corea del Sur", in:"India", sg:"Singapur", au:"Australia", nz:"Nueva Zelanda",
+  za:"Sudáfrica", il:"Israel", sa:"Arabia Saudí", ae:"Emiratos Árabes", id:"Indonesia", my:"Malasia", th:"Tailandia", ph:"Filipinas", vn:"Vietnam" };
+const BOLSAS = { NMS:"Nasdaq", NGM:"Nasdaq Global Market", NCM:"Nasdaq Capital Market", NYQ:"NYSE", ASE:"NYSE American", PCX:"NYSE Arca",
+  PNK:"OTC Pink", OQX:"OTCQX", OQB:"OTCQB", MCE:"Bolsa de Madrid", MAD:"Madrid (antiguo)", SGO:"Santiago", BUE:"Buenos Aires",
+  SAO:"São Paulo", MEX:"México", TOR:"Toronto", LSE:"Londres", GER:"Xetra", FRA:"Fráncfort", PAR:"París", MIL:"Milán", AMS:"Ámsterdam",
+  EBS:"Zúrich (SIX)", JPX:"Tokio", HKG:"Hong Kong", SHH:"Shanghái", SHZ:"Shenzhen", KSC:"Corea (KOSPI)", NSI:"India (NSE)", ASX:"Australia" };
+
+// =============================================================================
+// Pestañas de resultados: cada una define sus columnas  [clave, cabecera, formato]
+//   formato: "txt" | "n" número | "%" porcentaje | "x" múltiplo | "M" millones
+//   Las claves marcadas en AVANZADAS solo aparecen si se marcó "métricas avanzadas".
+// =============================================================================
+const ID = [["ticker","Ticker","txt"], ["nombre","Empresa","txt"]];
+const PESTANAS = {
+  "Resumen":          [...ID, ["bolsa","Bolsa","txt"], ["precio","Precio","n"], ["moneda","Mon.","txt"], ["cap_m","Cap. (M USD)","M"], ["per","PER","x"], ["roe","ROE","%"], ["div_yield","Dividendo","%"], ["var_52s","52 sem.","%"], ["sector","Sector","txt"]],
+  "Valoración":       [...ID, ["cap_m","Cap. (M USD)","M"], ["per","PER","x"], ["per_fwd","PER fwd","x"], ["peg","PEG","x"], ["p_vl","P/VL","x"], ["p_ventas","P/Ventas","x"], ["ev_ventas","EV/Ventas","x"], ["ev_ebitda","EV/EBITDA","x"], ["p_fcf","P/FCF","x"], ["ev_fcf","EV/FCF","x"]],
+  "Rentabilidad":     [...ID, ["roe","ROE","%"], ["roa","ROA","%"], ["roic","ROIC","%"], ["margen_bruto","Margen bruto","%"], ["margen_op","Margen operativo","%"], ["margen_neto","Margen neto","%"]],
+  "Dividendo y caja": [...ID, ["div_yield","Rent. dividendo","%"], ["payout","Payout","%"], ["fcf_m","FCF (M)","M"], ["moneda_cuentas","Mon. cuentas","txt"], ["fcf_yield","FCF yield","%"], ["p_fcf","P/FCF","x"], ["ev_fcf","EV/FCF","x"]],
+  "Crecimiento":      [...ID, ["crec_ventas","Ventas 1a","%"], ["crec_bn","Beneficio 1a","%"], ["crec_ebit_1a","EBIT 1a","%"], ["cagr_ventas","Ventas 3a anual.","%"], ["cagr_ebit","EBIT 3a anual.","%"], ["cagr_fcf","FCF 3a anual.","%"]],
+  "Rango 52 semanas": [...ID, ["precio","Precio","n"], ["min_52s","Mín. 52 sem.","n"], ["max_52s","Máx. 52 sem.","n"], ["dist_min_52s","Sobre el mínimo","%"], ["dist_max_52s","Bajo el máximo","%"], ["pos_52s","Posición en rango","%"], ["var_52s","Var. 52 sem.","%"]],
+  "Deuda y riesgo":   [...ID, ["deuda_pn","Deuda/Patrimonio","%"], ["ratio_corr","Ratio corriente","x"], ["beta","Beta","n"], ["var_52s","52 sem.","%"], ["pais","País","txt"]],
+};
+const AVANZADAS = new Set(["roic", "cagr_ventas", "cagr_ebit", "cagr_fcf", "crec_ebit_1a"]);
+const SIN_COLOR = new Set(["div_yield", "payout", "deuda_pn", "dist_min_52s", "dist_max_52s", "pos_52s"]);   // % que no son "mejor cuanto más alto"
+
+// Búsquedas predefinidas: un clic rellena los criterios y busca
+const PREDEFINIDAS = {
+  // _maximo: cuántas candidatas traer. Las métricas de 52 semanas se comprueban en Python sobre las
+  // candidatas traídas (Yahoo no filtra por ellas), así que conviene traer muchas.
+  "Cerca de mínimos de 52 semanas": { _maximo: 500, dist_min_52s: { min: null, max: 10 }, cap: { min: 1000, max: null } },
+  "Valor clásico":                   { per: { min: 0, max: 15 }, p_vl: { min: null, max: 1.5 }, div_yield: { min: 2, max: null }, cap: { min: 1000, max: null } },
+  "Calidad y poca deuda":            { rotc: { min: 15, max: null }, margen_ebitda: { min: 20, max: null }, dn_ebitda: { min: null, max: 2 }, cap: { min: 1000, max: null } },
+};
+
+// =============================================================================
+// Estado de la página
+// =============================================================================
+let opciones;                                   // respuesta de /api/opciones
+let catalogo = {};                              // id -> definición del criterio (yahoo o calculado)
+let seleccion = {};                             // id -> {min, max}
+const universo = { regiones: new Set(), bolsas: new Set(), sectores: new Set(), industrias: new Set() };
+let filas = [], pestana = "Resumen", avanzadasUsadas = false;
+let orden = { clave: "cap_m", asc: false };
+const $ = id => document.getElementById(id);
+
+// =============================================================================
+// 1) Arranque: cargar catálogo y pintar el panel izquierdo
+// =============================================================================
+async function iniciar() {
+  $("fecha").textContent = new Date().toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+  if (location.protocol === "file:") {
+    aviso("Esta página no funciona abriéndola directamente. Haz doble clic en iniciar.bat y se abrirá sola en http://127.0.0.1:8000", true);
+    $("buscar").disabled = true;
+    return;
+  }
+  try {
+    opciones = await (await fetch("/api/opciones")).json();
+  } catch (e) {
+    aviso("No se pudo hablar con el servidor (app.py). ¿Está arrancado? " + e.message, true);
+    return;
+  }
+
+  // recuperar el universo guardado (listas) antes de pintar los desplegables
+  try {
+    const u = JSON.parse(localStorage.getItem("universo") || "{}");
+    for (const k in universo) (u[k] || []).forEach(v => universo[k].add(v));
+  } catch (e) {}
+  pintarUniverso();
+
+  for (const f of opciones.filtros_yahoo) catalogo[f.id] = { ...f, tipo: "y" };
+  for (const m of opciones.metricas_calculadas) catalogo[m.id] = { ...m, tipo: "c", grupo: "Métricas calculadas" };
+
+  $("predefinidas").innerHTML = Object.keys(PREDEFINIDAS).map(n => `<button class="predef">${n}</button>`).join("");
+  for (const b of $("predefinidas").querySelectorAll("button")) b.onclick = () => {
+    const { _maximo, ...criterios } = PREDEFINIDAS[b.textContent];
+    seleccion = JSON.parse(JSON.stringify(criterios));   // copia, para no tocar la plantilla
+    if (_maximo) $("maximo").value = _maximo;
+    pintarTarjetas(); pintarCatalogo(); buscar();
+  };
+
+  pintarCatalogo();
+  $("buscador").oninput = pintarCatalogo;
+  $("buscar").onclick = buscar;
+  $("limpiar").onclick = () => { seleccion = {}; for (const k in universo) universo[k].clear(); pintarUniverso(); pintarTarjetas(); pintarCatalogo(); };
+  $("csv").onclick = exportarCSV;
+
+  // recuperar la última selección guardada en este navegador
+  try { seleccion = JSON.parse(localStorage.getItem("seleccion") || "{}"); } catch (e) { seleccion = {}; }
+  for (const id in seleccion) if (!catalogo[id]) delete seleccion[id];
+  pintarTarjetas(); pintarCatalogo();
+}
+
+function aviso(texto, esError) { $("estado").textContent = texto; $("estado").className = "estado" + (esError ? " error" : ""); }
+
+// ---------- Universo: cuatro desplegables con casillas que dependen entre sí ----------
+const nombrePais = r => PAISES[r] || r.toUpperCase();
+const listaBolsas = regs => regs.flatMap(r => (opciones.bolsas[r] || []).map(b => [b, BOLSAS[b] || b, nombrePais(r)]));
+const listaIndustrias = secs => secs.flatMap(s => (opciones.industrias[s] || []).map(i => [i, i, s]));
+function guardarUniverso() {
+  try { localStorage.setItem("universo", JSON.stringify(Object.fromEntries(Object.entries(universo).map(([k, v]) => [k, [...v]])))); } catch (e) {}
+}
+
+function pintarUniverso() {
+  const regs = universo.regiones.size ? [...universo.regiones] : opciones.regiones;   // bolsas de los países marcados (o de todos)
+  const secs = universo.sectores.size ? [...universo.sectores] : opciones.sectores;  // industrias de los sectores marcados (o de todos)
+  pintarMulti("regiones", "Región", opciones.regiones.map(r => [r, nombrePais(r)]).sort((a, b) => a[1].localeCompare(b[1])));
+  pintarMulti("bolsas", "Bolsa", listaBolsas(regs));
+  pintarMulti("sectores", "Sector", opciones.sectores.map(s => [s, s]));
+  pintarMulti("industrias", "Industria", listaIndustrias(secs));
+  pintarChips();
+  guardarUniverso();
+}
+
+// opcionesLista = [[valor, texto, subtítulo opcional], ...]
+function pintarMulti(clave, titulo, opcionesLista) {
+  const cont = $("u-" + clave), sel = universo[clave];
+  for (const v of [...sel]) if (!opcionesLista.some(o => o[0] === v)) sel.delete(v);   // quitar lo que ya no aplica
+  const previo = cont.querySelector("details");
+  const abierto = previo ? previo.open : false;
+  const resumen = () => sel.size === 0 ? "Todas" : sel.size === 1 ? opcionesLista.find(o => o[0] === [...sel][0])[1] : `${sel.size} seleccionadas`;
+
+  let html = `<details class="multi" ${abierto ? "open" : ""}><summary><span class="eti">${titulo}</span><span class="res">${resumen()}</span></summary>`;
+  if (opcionesLista.length > 12) html += `<div class="busca"><input type="search" placeholder="Filtrar…"></div>`;
+  html += `<div class="lista">`;
+  let subAnt = null;
+  for (const [v, t, sub] of opcionesLista) {
+    if (sub && sub !== subAnt) { html += `<div class="sub">${sub}</div>`; subAnt = sub; }
+    html += `<label><input type="checkbox" value="${v}" ${sel.has(v) ? "checked" : ""}>${t}</label>`;
+  }
+  cont.innerHTML = html + `</div></details>`;
+
+  const busca = cont.querySelector(".busca input");
+  if (busca) busca.oninput = () => {                     // filtra ocultando filas, sin repintar (así no pierde el foco)
+    const q = busca.value.toLowerCase();
+    cont.querySelectorAll(".lista label").forEach(l => l.style.display = l.textContent.toLowerCase().includes(q) ? "" : "none");
+  };
+  cont.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => {
+    cb.checked ? sel.add(cb.value) : sel.delete(cb.value);
+    cont.querySelector(".res").textContent = resumen();
+    // repintar solo los dependientes, para no perder el scroll de la lista abierta
+    if (clave === "regiones") pintarMulti("bolsas", "Bolsa", listaBolsas(sel.size ? [...sel] : opciones.regiones));
+    if (clave === "sectores") pintarMulti("industrias", "Industria", listaIndustrias(sel.size ? [...sel] : opciones.sectores));
+    pintarChips();
+    guardarUniverso();
+  });
+}
+
+// Etiquetas con todo lo marcado en el universo, cada una con su aspa
+function pintarChips() {
+  const texto = { regiones: nombrePais, bolsas: b => BOLSAS[b] || b, sectores: s => s, industrias: i => i };
+  $("chips").innerHTML = Object.entries(universo).flatMap(([k, set]) => [...set].map(v =>
+    `<span class="chip">${texto[k](v)}<button data-k="${k}" data-v="${v}" title="Quitar">×</button></span>`)).join("");
+  $("chips").querySelectorAll("button").forEach(b => b.onclick = () => { universo[b.dataset.k].delete(b.dataset.v); pintarUniverso(); });
+}
+
+// Acordeón de categorías con sus criterios; el buscador filtra por nombre
+function pintarCatalogo() {
+  const texto = $("buscador").value.trim().toLowerCase();
+  const grupos = {};
+  for (const c of Object.values(catalogo)) {
+    if (texto && !c.etiqueta.toLowerCase().includes(texto)) continue;
+    if (!grupos[c.grupo]) grupos[c.grupo] = [];
+    grupos[c.grupo].push(c);
+  }
+  $("catalogo").innerHTML = Object.entries(grupos).map(([g, lista]) => `
+    <details class="cat" ${texto || lista.some(c => seleccion[c.id]) ? "open" : ""}>
+      <summary>${g}<span class="n">${lista.length}</span></summary>
+      <div class="items">${lista.map(c => `
+        <button class="item ${seleccion[c.id] ? "puesto" : ""} ${c.fuente === "estados" ? "lento" : ""}" data-id="${c.id}"
+                title="${c.campo || "calculado en app.py tras la búsqueda"}">${c.etiqueta}</button>`).join("")}
+      </div>
+    </details>`).join("");
+  for (const b of $("catalogo").querySelectorAll(".item")) b.onclick = () => alternar(b.dataset.id);
+}
+
+function alternar(id) {
+  if (seleccion[id]) delete seleccion[id]; else seleccion[id] = { min: null, max: null };
+  if (catalogo[id].fuente === "estados" && seleccion[id]) $("avanzadas").checked = true;
+  pintarTarjetas(); pintarCatalogo();
+}
+
+// Tarjetas de criterios seleccionados con sus cajas mín/máx
+function pintarTarjetas() {
+  const ids = Object.keys(seleccion);
+  $("vacio").hidden = ids.length > 0;
+  $("tarjetas").innerHTML = ids.map(id => { const c = catalogo[id], s = seleccion[id]; return `
+    <div class="tarjeta ${c.tipo === "c" ? "calc" : ""}">
+      <div class="grupo">${c.grupo}</div>
+      <div class="titulo">${c.etiqueta}</div>
+      <div class="rango">
+        <input type="number" step="any" placeholder="mín" data-id="${id}" data-lado="min" value="${s.min === null ? "" : s.min}">
+        <input type="number" step="any" placeholder="máx" data-id="${id}" data-lado="max" value="${s.max === null ? "" : s.max}">
+        <span class="u">${c.unidad === "n" ? "" : c.unidad}</span>
+      </div>
+      <button class="quitar" title="Quitar" data-id="${id}">×</button>
+    </div>`; }).join("");
+  for (const inp of $("tarjetas").querySelectorAll("input")) inp.oninput = () => {
+    seleccion[inp.dataset.id][inp.dataset.lado] = inp.value === "" ? null : Number(inp.value);
+    guardar();
+  };
+  for (const b of $("tarjetas").querySelectorAll(".quitar")) b.onclick = () => alternar(b.dataset.id);
+  guardar();
+}
+function guardar() { try { localStorage.setItem("seleccion", JSON.stringify(seleccion)); } catch (e) {} }
+
+// =============================================================================
+// 2) Buscar: montar la petición, llamar al backend, pintar resultados
+// =============================================================================
+async function buscar() {
+  const filtros = {}, calculadas = {};
+  for (const [id, r] of Object.entries(seleccion)) {
+    if (r.min === null && r.max === null) continue;          // tarjeta sin valores: se ignora
+    (catalogo[id].tipo === "y" ? filtros : calculadas)[id] = r;
+  }
+  const peticion = {
+    regiones: [...universo.regiones], bolsas: [...universo.bolsas],
+    sectores: [...universo.sectores], industrias: [...universo.industrias],
+    filtros, calculadas, avanzadas: $("avanzadas").checked, maximo: Number($("maximo").value),
+  };
+  $("buscar").disabled = true;
+  aviso("Consultando Yahoo y enriqueciendo cada acción… puede tardar un rato.");
+  try {
+    const resp = await fetch("/api/buscar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(peticion) });
+    const datos = await resp.json();
+    if (!resp.ok) throw new Error(datos.detail || resp.statusText);
+    filas = datos.filas; avanzadasUsadas = peticion.avanzadas;
+    $("n-mostradas").textContent = datos.mostradas.toLocaleString("es");
+    $("detalle").textContent = `de ${datos.total_yahoo.toLocaleString("es")} que cumplen en Yahoo · ${datos.traidas} analizadas · ${datos.segundos} s`;
+    $("consulta").textContent = JSON.stringify(datos.consulta, null, 2);
+    $("resultados").hidden = false;
+    aviso("");
+    pintarPestanas(); pintarTabla();
+  } catch (e) {
+    aviso("Error: " + e.message, true);
+  } finally {
+    $("buscar").disabled = false;
+  }
+}
+
+function pintarPestanas() {
+  $("pestanas").innerHTML = Object.keys(PESTANAS).map(p => `<button class="${p === pestana ? "activa" : ""}">${p}</button>`).join("");
+  for (const b of $("pestanas").querySelectorAll("button")) b.onclick = () => { pestana = b.textContent; pintarPestanas(); pintarTabla(); };
+}
+
+function columnasActuales() {
+  return PESTANAS[pestana].filter(([k]) => avanzadasUsadas || !AVANZADAS.has(k));
+}
+
+function formatear(v, fmt) {
+  if (v === null || v === undefined) return "–";
+  if (fmt === "txt") return v;
+  if (fmt === "M") return Math.round(v).toLocaleString("es");
+  return v.toLocaleString("es", { maximumFractionDigits: fmt === "%" ? 1 : 2 });
+}
+
+function pintarTabla() {
+  const columnas = columnasActuales();
+  const { clave, asc } = orden;
+  filas.sort((a, b) => {
+    const x = a[clave], y = b[clave];
+    if (x == null) return 1; if (y == null) return -1;
+    return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
+  });
+
+  $("tabla").tHead.innerHTML = "<tr>" + columnas.map(([k, cab, fmt]) =>
+    `<th data-clave="${k}" class="${fmt === "txt" ? "izq" : ""} ${k === clave ? (asc ? "asc" : "desc") : ""}">${cab}</th>`).join("") + "</tr>";
+  for (const th of $("tabla").tHead.querySelectorAll("th")) th.onclick = () => {
+    orden = { clave: th.dataset.clave, asc: th.dataset.clave === clave ? !asc : false };
+    pintarTabla();
+  };
+
+  $("tabla").tBodies[0].innerHTML = filas.map(f => "<tr>" + columnas.map(([k, , fmt]) => {
+    const v = f[k];
+    let clase = fmt === "txt" ? "izq" : "";
+    if (k === "nombre") clase += " nombre";
+    if (k === "ticker") clase += " ticker";
+    if (v == null) clase += " sin";
+    else if (fmt === "%" && !SIN_COLOR.has(k)) clase += v < 0 ? " neg" : " pos";
+    let contenido = formatear(v, fmt);
+    if (k === "ticker") contenido = `<a href="https://finance.yahoo.com/quote/${encodeURIComponent(v)}" target="_blank" rel="noopener">${v}</a>`;
+    const titulo = k === "nombre" ? ` title="${String(f.nombre).replace(/"/g, "&quot;")}${f.error ? " · sin datos extra: " + f.error : ""}"` : "";
+    return `<td class="${clase.trim()}"${titulo}>${contenido}</td>`;
+  }).join("") + "</tr>").join("");
+}
+
+// =============================================================================
+// 3) Exportar la pestaña visible a CSV (separador ; para Excel en español)
+// =============================================================================
+function exportarCSV() {
+  const columnas = columnasActuales();
+  const lineas = [columnas.map(c => c[1]).join(";")];
+  for (const f of filas) lineas.push(columnas.map(([k]) => {
+    const v = f[k];
+    return v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : `"${String(v).replace(/"/g, '""')}"`;
+  }).join(";"));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + lineas.join("\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = `screener-${pestana.toLowerCase().replace(/\s+/g, "-")}.csv`;
+  a.click();
+}
+
+iniciar();
+</script>
+</body>
+</html>

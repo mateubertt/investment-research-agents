@@ -1,0 +1,8 @@
+{
+  "_nota": "Mismas correcciones que la tesis (make_peer_charts.py): Delivery Hero publica semestral; EV de Uber usado en la tesis; P/E de Uber sobre EPS no GAAP 2026E de consenso (3.36) al precio de la tesis.",
+  "ebitda_reservas": {"Delivery Hero": 1.7},
+  "ebitda_ttm": {"Delivery Hero": 903.0},
+  "ev": {"Uber": 138021},
+  "pe_forward": {"Uber": 19.42},
+  "excluir_dispersion": ["Meituan"]
+}

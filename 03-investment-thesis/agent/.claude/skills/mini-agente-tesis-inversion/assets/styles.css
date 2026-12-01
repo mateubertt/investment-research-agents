@@ -1,0 +1,187 @@
+/* Mini agente de tesis de inversión — hoja de estilo del informe.
+   Estética: nota de research institucional (referencia visual tipo JP Morgan).
+   Pensada para impresión A4 vía Chrome headless --print-to-pdf. */
+
+:root{
+  --navy:#12284b;
+  --steel:#4a6b8a;
+  --gold:#a67c00;
+  --ink:#1c2530;
+  --muted:#5b6672;
+  --rule:#c3ccd6;
+  --rule-soft:#e3e8ee;
+  --band:#f2f5f8;
+  --pos:#2f6f4f;
+  --neg:#9b2d2d;
+  --page-w:186mm;
+}
+
+*{box-sizing:border-box}
+
+@page{
+  size:A4;
+  margin:16mm 12mm 18mm 12mm;
+}
+
+html{font-size:10px}
+body{
+  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  color:var(--ink);
+  line-height:1.42;
+  font-size:9.5px;
+  margin:0;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* --- Estructura de página ------------------------------------------------ */
+.page{
+  page-break-after:always;
+  position:relative;
+  padding-bottom:6mm;
+}
+.page:last-child{page-break-after:auto}
+.sec-break{page-break-before:always}
+
+/* Pie de página repetido */
+.running-foot{
+  position:fixed;
+  bottom:-12mm;
+  left:0;right:0;
+  font-size:7px;
+  color:var(--muted);
+  border-top:.5px solid var(--rule);
+  padding-top:2px;
+  display:flex;
+  justify-content:space-between;
+}
+
+/* --- Cabecera del documento ------------------------------------------- */
+.doc-head{
+  border-bottom:2px solid var(--navy);
+  padding-bottom:6px;
+  margin-bottom:10px;
+}
+.doc-head .row1{display:flex;justify-content:space-between;align-items:baseline}
+.doc-head h1{
+  font-size:18px;margin:0;color:var(--navy);font-weight:700;letter-spacing:-.2px;
+}
+.doc-head .ticker{font-size:11px;color:var(--muted);font-weight:600;margin-left:6px}
+.doc-head .meta{font-size:8px;color:var(--muted);text-align:right;line-height:1.5}
+.doc-head .subline{
+  display:flex;gap:14px;margin-top:4px;font-size:8.5px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.4px;
+}
+
+.confidential{
+  font-size:7px;text-transform:uppercase;letter-spacing:1px;color:var(--neg);
+  font-weight:700;
+}
+
+/* --- Titulares de sección --------------------------------------------- */
+h2.section{
+  font-size:12.5px;color:var(--navy);font-weight:700;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:3px;margin:16px 0 8px;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+h3.sub{
+  font-size:10px;color:var(--navy);font-weight:700;margin:9px 0 3px;
+}
+h4.sub2{
+  font-size:8.7px;color:var(--ink);font-weight:700;margin:6px 0 2px;
+  text-transform:uppercase;letter-spacing:.3px;
+}
+table.mdtable{width:100%;border-collapse:collapse;margin:5px 0 8px;font-size:8px}
+table.mdtable th{background:var(--band);color:var(--navy);text-align:left;
+  padding:3px 5px;border-bottom:1px solid var(--rule);font-size:7.5px}
+table.mdtable td{padding:3px 5px;border-bottom:.5px solid var(--rule-soft);vertical-align:top}
+p{margin:0 0 6px}
+.lead{font-size:10px;line-height:1.5}
+sup.cite{font-size:6.5px;color:var(--steel);font-weight:700;vertical-align:super;line-height:0}
+ul,ol{margin:2px 0 8px;padding-left:15px}
+li{margin:0 0 2px}
+.small{font-size:8px;color:var(--muted)}
+
+/* --- Layout de la primera página ------------------------------------- */
+.exec-grid{display:grid;grid-template-columns:1fr 168px;gap:12px}
+.exec-main{min-width:0}
+
+.rating-box{
+  border:1px solid var(--rule);border-top:3px solid var(--navy);
+  padding:8px;background:var(--band);
+}
+.rating-box .r-item{margin-bottom:7px}
+.rating-box .r-label{font-size:7px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.rating-box .r-value{font-size:15px;font-weight:700;color:var(--navy);line-height:1.1}
+.rating-box .r-value.small{font-size:11px}
+.rating-box .r-note{font-size:7.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+
+.snapshot{width:100%;border-collapse:collapse;margin:8px 0}
+.snapshot td{padding:2px 4px;border-bottom:.5px solid var(--rule-soft);font-size:8.5px}
+.snapshot td:first-child{color:var(--muted)}
+.snapshot td:last-child{text-align:right;font-weight:600}
+
+.callout{
+  border:1px solid var(--rule);padding:7px 9px;margin:8px 0;background:#fff;
+}
+.callout.warn{border-left:3px solid var(--gold);background:#fffdf5}
+.callout.break{border-left:3px solid var(--neg)}
+.callout h4{margin:0 0 3px;font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--navy)}
+
+.cols2{column-count:2;column-gap:14px}
+
+/* --- Tablas de datos -------------------------------------------------- */
+table.data{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:8px}
+table.data caption{
+  caption-side:top;text-align:left;font-size:8px;color:var(--muted);
+  margin-bottom:3px;font-style:italic;
+}
+table.data th{
+  background:var(--navy);color:#fff;font-weight:600;padding:3px 4px;
+  text-align:right;font-size:7.5px;
+}
+table.data th:first-child{text-align:left}
+table.data td{padding:2.5px 4px;text-align:right;border-bottom:.5px solid var(--rule-soft)}
+table.data td:first-child{text-align:left}
+table.data tr.hl td{background:var(--band);font-weight:700}
+table.data tr.total td{border-top:1px solid var(--rule);font-weight:700}
+table.data .pos{color:var(--pos)}
+table.data .neg{color:var(--neg)}
+table.data tbody tr:nth-child(even) td{background:#fafbfc}
+table.data tbody tr.hl:nth-child(even) td{background:var(--band)}
+
+/* Tabla de riesgos / KPIs */
+table.grid{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:8px}
+table.grid th{
+  background:var(--band);color:var(--navy);text-align:left;padding:4px 5px;
+  border-bottom:1px solid var(--rule);font-size:7.5px;text-transform:uppercase;letter-spacing:.3px;
+}
+table.grid td{padding:4px 5px;border-bottom:.5px solid var(--rule-soft);vertical-align:top}
+.badge{display:inline-block;padding:0 4px;border-radius:2px;font-size:7px;font-weight:700;color:#fff}
+.badge.h{background:var(--neg)}
+.badge.m{background:var(--gold)}
+.badge.l{background:var(--steel)}
+
+/* --- Gráficos ------------------------------------------------------- */
+.chart-wrap{margin:6px 0 12px;break-inside:avoid}
+svg.chart{width:100%;height:auto;display:block}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.chart-grid .chart-wrap{margin:4px 0}
+
+.assump{width:100%;border-collapse:collapse;font-size:8px;margin:6px 0}
+.assump td{padding:3px 5px;border-bottom:.5px solid var(--rule-soft);vertical-align:top}
+.assump td:first-child{font-weight:700;color:var(--navy);width:22%}
+.assump td:nth-child(2){width:16%;font-weight:600}
+
+/* --- Sources ------------------------------------------------------- */
+.sources{font-size:7.5px;color:var(--muted)}
+.sources table{width:100%;border-collapse:collapse}
+.sources td{padding:2px 5px;border-bottom:.5px solid var(--rule-soft);vertical-align:top}
+.sources td:first-child{font-weight:700;color:var(--navy);white-space:nowrap;width:34px}
+
+.footnote{font-size:7px;color:var(--muted);border-top:.5px solid var(--rule);padding-top:4px;margin-top:10px}
+
+/* Evitar cortes feos */
+h2.section,h3.sub{break-after:avoid}
+table,.callout,.rating-box,figure{break-inside:avoid}

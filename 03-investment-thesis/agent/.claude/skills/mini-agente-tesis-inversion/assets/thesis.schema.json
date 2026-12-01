@@ -1,0 +1,312 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "thesis.json — entrada del mini agente de tesis de inversión",
+  "type": "object",
+  "required": ["meta", "market_data", "rating", "valuation_summary", "financials", "narrative", "sources"],
+  "properties": {
+    "version": { "type": "string", "description": "Redundante con meta.version; opcional." },
+    "meta": {
+      "type": "object",
+      "required": ["company", "ticker", "report_date", "version", "reporting_currency", "valuation_currency"],
+      "properties": {
+        "company": { "type": "string" },
+        "ticker": { "type": "string" },
+        "exchange": { "type": "string" },
+        "sector": { "type": "string" },
+        "country": { "type": "string" },
+        "report_date": { "type": "string", "description": "AAAA-MM-DD" },
+        "version": { "type": "string", "description": "v1, v2, ..." },
+        "author": { "type": "string" },
+        "reporting_currency": { "type": "string" },
+        "valuation_currency": { "type": "string", "description": "Normalmente USD" },
+        "fx_rate": { "type": ["number", "null"] },
+        "fx_note": { "type": ["string", "null"] },
+        "previous_thesis_date": { "type": ["string", "null"] }
+      }
+    },
+    "market_data": {
+      "type": "object",
+      "description": "Inputs del gestor + derivados. price y shares_diluted_m son imprescindibles.",
+      "properties": {
+        "price": { "type": ["number", "null"] },
+        "price_date": { "type": ["string", "null"] },
+        "currency": { "type": ["string", "null"] },
+        "shares_diluted_m": { "type": ["number", "null"] },
+        "market_cap_m": { "type": ["number", "null"] },
+        "net_debt_m": { "type": ["number", "null"] },
+        "minorities_m": { "type": ["number", "null"] },
+        "pensions_net_m": { "type": ["number", "null"] },
+        "associates_m": { "type": ["number", "null"] },
+        "enterprise_value_m": { "type": ["number", "null"] }
+      }
+    },
+    "rating": {
+      "type": "object",
+      "required": ["quality", "conviction"],
+      "properties": {
+        "quality": { "enum": ["A", "B", "C", "D"] },
+        "quality_rationale": { "type": "string" },
+        "conviction": { "enum": ["Alta", "Media", "Baja"] },
+        "conviction_rationale": { "type": "string" }
+      }
+    },
+    "valuation_summary": {
+      "type": "object",
+      "properties": {
+        "central_value_ps": { "type": ["number", "null"] },
+        "bear_ps": { "type": ["number", "null"] },
+        "base_ps": { "type": ["number", "null"] },
+        "bull_ps": { "type": ["number", "null"] },
+        "margin_of_safety": { "type": ["number", "null"], "description": "Fracción: 0.30 = 30%" },
+        "methods": { "type": "array", "items": { "type": "string" } },
+        "reference_mos_band": { "type": "string" }
+      }
+    },
+    "key_figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "label": { "type": "string" }, "value": { "type": "string" } }
+      }
+    },
+    "financials": {
+      "type": "object",
+      "required": ["years", "rows"],
+      "description": "Serie de 5-10 años. row_header opcional (cabecera de la 1a columna).",
+      "properties": {
+        "years": { "type": "array", "items": { "type": ["integer", "string"] } },
+        "row_header": { "type": "string" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "values"],
+            "properties": {
+              "label": { "type": "string" },
+              "unit": { "type": "string" },
+              "values": { "type": "array", "items": { "type": ["number", "string", "null"] } },
+              "src": { "type": "array", "items": { "type": "string" }, "description": "ids de sources[] o 'calc'" },
+              "hl": { "type": "boolean" },
+              "total": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "kpis": { "$ref": "#/properties/financials" },
+    "capital_allocation": {
+      "type": "object",
+      "properties": {
+        "years": { "type": "array", "items": { "type": ["integer", "string"] } },
+        "segments": {
+          "type": "array",
+          "description": "Valores >= 0. Típico: Capex, Acquisitions, Buybacks, Dividends, Debt repayment.",
+          "items": {
+            "type": "object",
+            "required": ["label", "values"],
+            "properties": {
+              "label": { "type": "string" },
+              "values": { "type": "array", "items": { "type": ["number", "null"] } }
+            }
+          }
+        },
+        "src": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "peers": {
+      "type": "object",
+      "properties": {
+        "columns": { "type": "array", "items": { "type": "string" }, "description": "1a col = múltiplo principal para el gráfico" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "values"],
+            "properties": {
+              "name": { "type": "string" },
+              "values": { "type": "array", "items": { "type": ["string", "number", "null"] } },
+              "highlight": { "type": "boolean", "description": "true para 'Company (current)' y 'Peer median'" },
+              "src": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "multiples_valuation": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "method": { "type": "string" },
+              "metric_label": { "type": "string" },
+              "metric": { "type": ["number", "null"] },
+              "multiple": { "type": "string" },
+              "ev": { "type": ["number", "null"] },
+              "equity_ps": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "bridge_note": { "type": "string" }
+      }
+    },
+    "dcf": {
+      "type": "object",
+      "required": ["applicable"],
+      "properties": {
+        "applicable": { "type": "boolean" },
+        "reason": { "type": "string", "description": "Si applicable=false: por qué no se hace." },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "projection": {
+          "type": "object",
+          "properties": {
+            "years": { "type": "array", "items": { "type": ["integer", "string"] } },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": { "type": "string" },
+                  "unit": { "type": "string" },
+                  "values": { "type": "array", "items": { "type": ["number", "null"] } }
+                }
+              }
+            }
+          }
+        },
+        "fair_value_ps": { "type": ["number", "null"] },
+        "sensitivity": {
+          "type": "object",
+          "properties": {
+            "row_label": { "type": "string" },
+            "col_label": { "type": "string" },
+            "rows": { "type": "array", "items": { "type": "string" } },
+            "cols": { "type": "array", "items": { "type": "string" } },
+            "values": { "type": "array", "items": { "type": "array", "items": { "type": ["number", "null"] } } }
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value_ps"],
+            "properties": {
+              "name": { "enum": ["Bear", "Base", "Bull"] },
+              "assumptions": { "type": "string" },
+              "value_ps": { "type": ["number", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "football_field": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "low", "high"],
+            "properties": {
+              "label": { "type": "string" },
+              "low": { "type": "number" },
+              "high": { "type": "number" }
+            }
+          }
+        },
+        "marker": { "type": ["number", "null"], "description": "Precio actual" },
+        "marker_label": { "type": "string" }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "risk": { "type": "string" },
+          "prob": { "type": "string", "description": "H / M / L (Alta/Media/Baja)" },
+          "impact": { "type": "string" },
+          "mitigant": { "type": "string" },
+          "early_indicator": { "type": "string" }
+        }
+      }
+    },
+    "red_flags": { "type": "array", "items": { "type": "string" } },
+    "catalysts": { "type": "array", "items": { "type": "string" } },
+    "monitoring_kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kpi": { "type": "string" },
+          "current": { "type": "string" },
+          "confirms_if": { "type": "string" },
+          "concerns_if": { "type": "string" }
+        }
+      }
+    },
+    "thesis_breakers": { "type": "array", "items": { "type": "string" } },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "impact"],
+        "properties": {
+          "item": { "type": "string" },
+          "why_needed": { "type": "string" },
+          "impact": { "enum": ["valuation", "quality_rating", "context"] }
+        }
+      }
+    },
+    "analysis_notes": { "type": "array", "items": { "type": "string" }, "description": "Comprobaciones internas de coherencia. No se imprime." },
+    "narrative": {
+      "type": "object",
+      "description": "Texto en inglés. Markdown reducido: párrafos, '- ' listas, '### ' subtítulos, **negrita**, *cursiva*, citas [S#].",
+      "properties": {
+        "executive_summary": { "type": "string" },
+        "what_has_to_be_true": { "type": "array", "items": { "type": "string" } },
+        "what_breaks_it": { "type": "array", "items": { "type": "string" } },
+        "what_changed": { "type": ["string", "null"] },
+        "business_model": { "type": "string" },
+        "moat": { "type": "string" },
+        "industry": { "type": "string" },
+        "management_capital_allocation": { "type": "string" },
+        "governance": { "type": "string" },
+        "earnings_quality": { "type": "string" },
+        "valuation_discussion": { "type": "string" },
+        "risks_intro": { "type": "string" },
+        "catalysts_intro": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "doc", "page"],
+        "properties": {
+          "id": { "type": "string", "description": "S1, S2, ..." },
+          "doc": { "type": "string" },
+          "page": { "type": "string", "description": "p.45 / Sheet 'IS'!B12 / fecha si es input del gestor" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

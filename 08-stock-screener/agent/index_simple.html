@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screener LXIA</title>
+<style>
+  /* ---------- Estilos básicos ---------- */
+  :root { --borde: #d5d9e0; --fondo: #f6f7f9; --texto: #1d2330; --acento: #1f5fbf; --rojo: #b42318; --verde: #067647; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); background: var(--fondo); }
+  main { max-width: 1400px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #5b6472; margin: 0 0 16px; }
+  section { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+
+  /* desplegables de la primera fila */
+  .fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .fila label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5b6472; }
+  select, input[type=number] { padding: 6px 8px; border: 1px solid var(--borde); border-radius: 6px; font: inherit; background: #fff; }
+  select { min-width: 160px; }
+
+  /* rejilla de filtros numéricos: etiqueta | min | max | unidad */
+  .grupo { margin-top: 12px; }
+  .grupo h3 { font-size: 13px; margin: 0 0 6px; color: var(--acento); text-transform: uppercase; letter-spacing: .03em; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 6px 18px; }
+  .filtro { display: grid; grid-template-columns: 1fr 76px 76px 22px; gap: 6px; align-items: center; }
+  .filtro span { font-size: 13px; }
+  .filtro input { width: 100%; padding: 4px 6px; }
+  .filtro .u { color: #8a93a2; font-size: 12px; }
+  .filtro.lento span { color: #7a5a00; }        /* métricas que necesitan estados financieros */
+  .nota { font-size: 12px; color: #5b6472; margin: 6px 0 0; }
+
+  button { padding: 8px 16px; border: 0; border-radius: 6px; background: var(--acento); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  button.secundario { background: #e8ecf3; color: var(--texto); }
+  #estado { margin-left: 12px; color: #5b6472; }
+
+  /* tabla de resultados */
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; white-space: nowrap; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--borde); text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #f0f3f8; cursor: pointer; user-select: none; position: sticky; top: 0; }
+  th.orden-asc::after { content: " ▲"; } th.orden-desc::after { content: " ▼"; }
+  tr:hover td { background: #fafbfd; }
+  td.neg { color: var(--rojo); } td.pos { color: var(--verde); }
+  td.nombre { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+  details { margin-top: 10px; font-size: 12px; } pre { background: #f0f3f8; padding: 8px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Screener LXIA</h1>
+  <p class="sub">Busca acciones por criterios financieros con datos en vivo de Yahoo Finance. Deja en blanco lo que no quieras filtrar.</p>
+
+  <!-- ===================== 1. FORMULARIO ===================== -->
+  <section>
+    <h2>Universo</h2>
+    <div class="fila">
+      <label>Región <select id="region"><option value="">Todas</option></select></label>
+      <label>Bolsa <select id="bolsa"><option value="">Todas</option></select></label>
+      <label>Sector <select id="sector"><option value="">Todos</option></select></label>
+      <label>Industria <select id="industria"><option value="">Todas</option></select></label>
+      <label>Candidatas a traer de Yahoo
+        <select id="maximo"><option>50</option><option selected>100</option><option>250</option><option>500</option></select>
+      </label>
+      <label style="flex-direction:row;align-items:center;gap:6px;padding-bottom:8px">
+        <input type="checkbox" id="avanzadas"> Métricas avanzadas (ROIC, crecimiento a 3 años) — más lento
+      </label>
+    </div>
+
+    <div id="filtros"></div>   <!-- se rellena desde /api/opciones -->
+
+    <div class="grupo">
+      <button id="buscar">Buscar</button>
+      <button id="limpiar" class="secundario">Limpiar filtros</button>
+      <span id="estado"></span>
+    </div>
+  </section>
+
+  <!-- ===================== 2. RESULTADOS ===================== -->
+  <section id="resultados" hidden>
+    <h2>Resultados <span id="resumen" style="font-weight:normal;color:#5b6472"></span>
+      <button id="csv" class="secundario" style="float:right;padding:4px 10px">Exportar CSV</button></h2>
+    <div class="scroll"><table id="tabla"><thead></thead><tbody></tbody></table></div>
+    <details><summary>Consulta enviada a Yahoo (JSON)</summary><pre id="consulta"></pre></details>
+  </section>
+</main>
+
+<script>
+// =============================================================================
+// Nombres legibles (Yahoo usa códigos). Si falta alguno se muestra el código.
+// =============================================================================
+const PAISES = { us:"Estados Unidos", es:"España", cl:"Chile", ar:"Argentina", br:"Brasil", mx:"México", co:"Colombia", pe:"Perú",
+  ca:"Canadá", gb:"Reino Unido", de:"Alemania", fr:"Francia", it:"Italia", nl:"Países Bajos", ch:"Suiza", be:"Bélgica", pt:"Portugal",
+  at:"Austria", ie:"Irlanda", se:"Suecia", dk:"Dinamarca", no:"Noruega", fi:"Finlandia", pl:"Polonia", gr:"Grecia", tr:"Turquía",
+  jp:"Japón", cn:"China", hk:"Hong Kong", tw:"Taiwán", kr:"Corea del Sur", in:"India", sg:"Singapur", au:"Australia", nz:"Nueva Zelanda",
+  za:"Sudáfrica", il:"Israel", sa:"Arabia Saudí", ae:"Emiratos Árabes", id:"Indonesia", my:"Malasia", th:"Tailandia", ph:"Filipinas", vn:"Vietnam" };
+const BOLSAS = { NMS:"Nasdaq", NGM:"Nasdaq Global Market", NCM:"Nasdaq Capital Market", NYQ:"NYSE", ASE:"NYSE American", PCX:"NYSE Arca",
+  PNK:"OTC Pink (chicharros)", OQX:"OTCQX", OQB:"OTCQB", MCE:"Bolsa de Madrid", MAD:"Madrid (antiguo)", SGO:"Santiago", BUE:"Buenos Aires",
+  SAO:"São Paulo", MEX:"México", TOR:"Toronto", LSE:"Londres", GER:"Xetra", FRA:"Fráncfort", PAR:"París", MIL:"Milán", AMS:"Ámsterdam",
+  EBS:"Zúrich (SIX)", JPX:"Tokio", HKG:"Hong Kong", SHH:"Shanghái", SHZ:"Shenzhen", KSC:"Corea (KOSPI)", NSI:"India (NSE)", ASX:"Australia" };
+
+// Columnas de la tabla: [clave en la fila, cabecera, formato]
+//   formato: "txt" texto | "n" número | "%" porcentaje | "x" múltiplo | "M" millones
+const COLUMNAS_BASE = [
+  ["ticker","Ticker","txt"], ["nombre","Nombre","txt"], ["bolsa","Bolsa","txt"], ["precio","Precio","n"], ["moneda","Mon.","txt"],
+  ["cap_m","Cap. (M USD)","M"], ["per","PER","x"], ["per_fwd","PER fwd","x"], ["p_vl","P/VL","x"], ["ev_ebitda","EV/EBITDA","x"],
+  ["roe","ROE","%"], ["roa","ROA","%"], ["margen_op","Margen op.","%"], ["div_yield","Div.","%"], ["payout","Payout","%"],
+  ["fcf_yield","FCF yield","%"], ["p_fcf","P/FCF","x"], ["ev_fcf","EV/FCF","x"], ["crec_ventas","Crec. ventas 1a","%"],
+  ["var_52s","Var. 52 sem.","%"], ["deuda_pn","Deuda/PN","%"], ["sector","Sector","txt"],
+];
+const COLUMNAS_AVANZADAS = [
+  ["roic","ROIC","%"], ["cagr_ventas","Ventas 3a","%"], ["cagr_ebit","EBIT 3a","%"], ["crec_ebit_1a","EBIT 1a","%"], ["cagr_fcf","FCF 3a","%"],
+];
+
+let opciones;                 // respuesta de /api/opciones
+let filas = [];               // resultados actuales
+let columnas = COLUMNAS_BASE;
+let orden = { clave: "cap_m", asc: false };
+
+const $ = id => document.getElementById(id);
+
+// =============================================================================
+// 1) Cargar catálogo y construir el formulario
+// =============================================================================
+async function iniciar() {
+  // Si abres index.html con doble clic (file://) no hay servidor que responda
+  if (location.protocol === "file:") {
+    $("estado").innerHTML = "<b style='color:var(--rojo)'>Esta página no funciona abriéndola directamente.</b> " +
+      "Haz doble clic en <b>iniciar.bat</b> (o ejecuta <code>python app.py</code>) y se abrirá sola en http://127.0.0.1:8000";
+    $("buscar").disabled = true;
+    return;
+  }
+  try {
+    opciones = await (await fetch("/api/opciones")).json();
+  } catch (e) {
+    $("estado").textContent = "No se pudo hablar con el servidor (app.py). ¿Está arrancado? " + e.message;
+    return;
+  }
+
+  rellenarSelect($("region"), opciones.regiones.map(r => [r, PAISES[r] || r.toUpperCase()]));
+  rellenarSelect($("sector"), opciones.sectores.map(s => [s, s]));
+  $("region").onchange = () => rellenarSelect($("bolsa"), (opciones.bolsas[$("region").value] || []).map(b => [b, BOLSAS[b] || b]));
+  $("sector").onchange = () => rellenarSelect($("industria"), (opciones.industrias[$("sector").value] || []).map(i => [i, i]));
+
+  // Filtros de Yahoo, agrupados por "grupo"
+  const grupos = {};
+  for (const f of opciones.filtros_yahoo) (grupos[f.grupo] ||= []).push(f);
+  for (const [nombre, lista] of Object.entries(grupos)) pintarGrupo(nombre, lista, "y");
+
+  // Métricas calculadas por nuestro backend (se filtran después de preguntar a Yahoo)
+  pintarGrupo("Métricas calculadas (se aplican tras la búsqueda; las marrones necesitan 'avanzadas')",
+              opciones.metricas_calculadas, "c");
+
+  $("buscar").onclick = buscar;
+  $("limpiar").onclick = () => { document.querySelectorAll("#filtros input").forEach(i => i.value = ""); };
+  $("csv").onclick = exportarCSV;
+}
+
+function rellenarSelect(sel, pares) {
+  const primero = sel.options[0].text;
+  sel.innerHTML = `<option value="">${primero}</option>` + pares.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  sel.dispatchEvent(new Event("change"));
+}
+
+function pintarGrupo(titulo, lista, prefijo) {
+  const div = document.createElement("div");
+  div.className = "grupo";
+  div.innerHTML = `<h3>${titulo}</h3><div class="rejilla">` + lista.map(f => `
+    <div class="filtro ${f.fuente === "estados" ? "lento" : ""}">
+      <span title="${f.campo || "calculado por app.py"}">${f.etiqueta}</span>
+      <input type="number" step="any" placeholder="mín" data-tipo="${prefijo}" data-id="${f.id}" data-lado="min">
+      <input type="number" step="any" placeholder="máx" data-tipo="${prefijo}" data-id="${f.id}" data-lado="max">
+      <span class="u">${f.unidad === "n" ? "" : f.unidad}</span>
+    </div>`).join("") + "</div>";
+  $("filtros").appendChild(div);
+}
+
+// =============================================================================
+// 2) Recoger el formulario, llamar al backend y pintar la tabla
+// =============================================================================
+function leerRangos(tipo) {
+  const rangos = {};
+  for (const inp of document.querySelectorAll(`#filtros input[data-tipo=${tipo}]`)) {
+    if (inp.value === "") continue;
+    (rangos[inp.dataset.id] ||= {})[inp.dataset.lado] = Number(inp.value);
+  }
+  return rangos;
+}
+
+async function buscar() {
+  const peticion = {
+    region: $("region").value || null, bolsa: $("bolsa").value || null,
+    sector: $("sector").value || null, industria: $("industria").value || null,
+    filtros: leerRangos("y"), calculadas: leerRangos("c"),
+    avanzadas: $("avanzadas").checked, maximo: Number($("maximo").value),
+  };
+  $("buscar").disabled = true;
+  $("estado").textContent = "Preguntando a Yahoo… (cada acción se enriquece una a una, puede tardar un rato)";
+  try {
+    const resp = await fetch("/api/buscar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(peticion) });
+    const datos = await resp.json();
+    if (!resp.ok) throw new Error(datos.detail || resp.statusText);
+
+    filas = datos.filas;
+    columnas = peticion.avanzadas ? COLUMNAS_BASE.concat(COLUMNAS_AVANZADAS) : COLUMNAS_BASE;
+    $("resumen").textContent = `— ${datos.total_yahoo.toLocaleString("es")} cumplen en Yahoo · traídas ${datos.traidas} · mostradas ${datos.mostradas} · ${datos.segundos} s`;
+    $("consulta").textContent = JSON.stringify(datos.consulta, null, 2);
+    $("resultados").hidden = false;
+    $("estado").textContent = "";
+    pintarTabla();
+  } catch (e) {
+    $("estado").textContent = "Error: " + e.message;
+  } finally {
+    $("buscar").disabled = false;
+  }
+}
+
+function formatear(v, formato) {
+  if (v === null || v === undefined) return "–";
+  if (formato === "txt") return v;
+  if (formato === "M") return Math.round(v).toLocaleString("es");
+  return v.toLocaleString("es", { maximumFractionDigits: formato === "%" ? 1 : 2 });
+}
+
+function pintarTabla() {
+  // ordenar (los nulos siempre al final)
+  const { clave, asc } = orden;
+  filas.sort((a, b) => {
+    const x = a[clave], y = b[clave];
+    if (x == null) return 1; if (y == null) return -1;
+    return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
+  });
+
+  $("tabla").tHead.innerHTML = "<tr>" + columnas.map(([k, cab]) =>
+    `<th data-clave="${k}" class="${k === clave ? (asc ? "orden-asc" : "orden-desc") : ""}">${cab}</th>`).join("") + "</tr>";
+  for (const th of $("tabla").tHead.querySelectorAll("th")) th.onclick = () => {
+    orden = { clave: th.dataset.clave, asc: th.dataset.clave === clave ? !asc : false };
+    pintarTabla();
+  };
+
+  $("tabla").tBodies[0].innerHTML = filas.map(f => "<tr>" + columnas.map(([k, , fmt]) => {
+    const v = f[k];
+    let clase = k === "nombre" ? "nombre" : "";
+    if (fmt === "%" && typeof v === "number" && !["div_yield", "payout", "deuda_pn"].includes(k)) clase += v < 0 ? " neg" : " pos";
+    const titulo = k === "ticker" && f.error ? ` title="Sin datos extra: ${f.error}"` : (k === "nombre" ? ` title="${f.nombre}"` : "");
+    return `<td class="${clase}"${titulo}>${formatear(v, fmt)}</td>`;
+  }).join("") + "</tr>").join("");
+}
+
+// =============================================================================
+// 3) Exportar lo que hay en pantalla a CSV (separador ; para Excel en español)
+// =============================================================================
+function exportarCSV() {
+  const lineas = [columnas.map(c => c[1]).join(";")];
+  for (const f of filas) lineas.push(columnas.map(([k]) => {
+    const v = f[k];
+    return v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : `"${String(v).replace(/"/g, '""')}"`;
+  }).join(";"));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + lineas.join("\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = "screener.csv";
+  a.click();
+}
+
+iniciar();
+</script>
+</body>
+</html>

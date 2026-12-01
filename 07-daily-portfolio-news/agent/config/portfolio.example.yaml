@@ -1,0 +1,26 @@
+# Cartera del Noticiario LXIA y competidores fijos por posición.
+# Todas las posiciones pesan igual. Los competidores se revisan a mano cuando el usuario lo pida.
+#
+# ticker:   símbolo en su bolsa principal
+# sector:   etiqueta del sector para la cabecera del informe (solo posiciones)
+# exchange: bolsa donde se sigue el precio
+# yahoo:    símbolo para cotizaciones
+# aliases:  otros nombres con los que aparece en prensa (para buscar y filtrar noticias)
+# buscar:   sustituye nombre + aliases cuando el nombre es una palabra común (Block, Antofagasta…)
+# google:   consulta para Google News si el primer término es ambiguo (Google no distingue mayúsculas)
+# prensa_es: true → también Google News en español (Chile); solo empresas con vínculo con Chile
+
+# Example with one position. Copy to portfolio.yaml and add your own.
+positions:
+  - name: Uber Technologies
+    ticker: UBER
+    sector: Movilidad y reparto
+    exchange: NYSE
+    yahoo: UBER
+    aliases: [Uber, Uber Eats]
+    google: '"Uber"'
+    competitors:
+      - {name: Lyft, ticker: LYFT, exchange: NASDAQ, yahoo: LYFT}
+      - {name: DoorDash, ticker: DASH, exchange: NASDAQ, yahoo: DASH}
+      - {name: Grab Holdings, ticker: GRAB, exchange: NASDAQ, yahoo: GRAB, buscar: [Grab Holdings, "Grab's", GrabFood, GrabPay], google: '"Grab" (Singapore OR ride-hailing OR superapp OR shares OR GrabFood)'}
+

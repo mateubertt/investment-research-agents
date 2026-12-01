@@ -1,0 +1,332 @@
+# Base de datos de fuentes del Noticiario LXIA.
+# Verificada con pruebas reales el 2026-10-23. Las empresas y competidores están en portfolio.yaml.
+#
+# NIVELES (de más a menos fiable; el informe indica el nivel de cada noticia)
+#   1 regulador  Documentos oficiales ante el regulador o la bolsa: SEC, ASX, AFM, RNS de Londres.
+#   2 compañía   Notas de prensa de la propia empresa: web de inversores o agencia de difusión.
+#   3 prensa     Medios financieros generales, chilenos y sectoriales.
+#   4 agregador  Agregadores y análisis de inversión: Google News, Yahoo Finance, Seeking Alpha…
+#
+# ESTADO
+#   ok         API o RSS estable.
+#   fragil     Funciona, pero usa un endpoint no oficial o lee HTML: puede romperse sin aviso.
+#   bloqueado  Bloquea el acceso automático (captcha o 403). No se usa; se cubre con otra fuente.
+#
+# MURO DE PAGO
+#   true     Solo se obtiene titular y entradilla.
+#   parcial  Algunas noticias abiertas y otras de pago.
+#   Regla del informe: una noticia que no se pudo leer entera se marca como "muro de pago".
+#   Nunca se rellena con contenido inventado; mejor un hueco declarado que un informe falso.
+
+# ---------------------------------------------------------------------------
+# Nivel 1 y 2: reguladores, bolsas y agencias de difusión
+# ---------------------------------------------------------------------------
+reguladores:
+  sec_edgar:
+    nivel: 1
+    estado: ok
+    tipo: atom
+    url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=&dateb=&owner=include&count=100&output=atom
+    busqueda_texto: https://efts.sec.gov/LATEST/search-index?q={consulta}&startdt={desde}&enddt={hasta}
+    notas: >
+      Se usa el feed Atom por empresa: trae la hora de aceptación con zona horaria correcta (el JSON
+      de data.sec.gov la da desplazada varias horas) y los Items de cada 8-K.
+      API pública y gratuita. Exige un User-Agent identificable y un máximo de 10 peticiones por
+      segundo. Emisores domésticos: 8-K (hechos relevantes), 10-Q, 10-K y Form 4 (directivos).
+      Emisores extranjeros: 6-K (incluye sus notas de prensa), 20-F o 40-F. Los extranjeros no
+      presentan Form 4.
+  asx:
+    nivel: 1
+    estado: fragil
+    tipo: api
+    url: https://asx.api.markitdigital.com/asx-research/1.0/companies/{codigo}/announcements
+    notas: >
+      JSON no oficial que usa la propia web de la ASX. Incluye todos los anuncios, marca los que
+      mueven precio (isPriceSensitive) e incluye los Appendix 3Y (operaciones de directivos).
+      Los Appendix 3Y (operaciones de consejeros) se abren y se lee quién compra o vende, cuánto y a qué
+      precio; los 3X y 3Z (alta y baja de consejeros) se marcan como notificaciones.
+      Limitación: solo devuelve los 5 anuncios más recientes, sin paginación.
+  afm_directivos:
+    nivel: 1
+    estado: ok
+    tipo: xml
+    url: https://www.afm.nl/export.aspx?type=0ee836dc-5520-459d-bcf4-a4a689de6614&format=xml
+    registro: https://www.afm.nl/en/sector/registers/meldingenregisters/transacties-leidinggevenden-mar19-
+    notas: >
+      Registro MAR art. 19 de Países Bajos. Trae fecha de la operación, emisor, persona y cargo,
+      pero no importe ni sentido (compra/venta). La notificación llega días después de la operación,
+      así que se usa el registro de vistos para no repetir.
+  rns_investegate:
+    nivel: 1
+    estado: fragil
+    tipo: html
+    url: https://www.investegate.co.uk/company/{codigo}
+    notas: >
+      Espejo gratuito del RNS de la Bolsa de Londres (hechos relevantes y notificaciones PDMR de
+      directivos). Sin RSS: se lee el HTML de la página de cada empresa.
+  tmx_money:
+    nivel: 2
+    estado: fragil
+    tipo: api
+    url: https://app-money.tmx.com/graphql
+    notas: >
+      GraphQL no oficial de la web de la Bolsa de Toronto. Devuelve las notas de prensa difundidas
+      por agencias (GlobeNewswire, Canada Newswire, Business Wire…). Es lo que sustituye a
+      SEDAR+ para las empresas canadienses.
+  sedar_plus:
+    nivel: 1
+    estado: bloqueado
+    notas: Regulador canadiense. Captcha anti-bot (Radware). No se usa.
+  sedi:
+    nivel: 1
+    estado: bloqueado
+    notas: Operaciones de directivos en Canadá. Captcha anti-bot. Hueco declarado para Barrick y las canadienses.
+  euronext:
+    nivel: 2
+    estado: bloqueado
+    notas: Los comunicados se cargan con JavaScript y no aparecen en el HTML. Basic-Fit y Adyen se cubren con su web y la AFM.
+  globenewswire:
+    nivel: 2
+    estado: bloqueado
+    notas: La búsqueda por organización devuelve 403. Golar se cubre con sus 6-K de la SEC.
+
+# ---------------------------------------------------------------------------
+# Datos de mercado
+# ---------------------------------------------------------------------------
+datos_mercado:
+  yfinance:
+    estado: fragil
+    notas: >
+      Librería no oficial sobre Yahoo Finance. Para valores de EE.UU. ofrece precio, cambios de
+      analistas, operaciones de directivos y fecha de resultados. Fuera de EE.UU. (HCH.AX, BFIT.AS,
+      U-UN.TO, GYM.L…) solo da precio, y la última sesión puede venir vacía: usar el último cierre
+      válido.
+
+# ---------------------------------------------------------------------------
+# Nivel 3: prensa. Las fuentes generales se filtran por los nombres y alias de portfolio.yaml.
+# ---------------------------------------------------------------------------
+prensa:
+  general:
+    - {id: wsj_markets, nombre: Wall Street Journal (Mercados), url: "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", idioma: en, muro_pago: true, estado: ok}
+    - {id: wsj_business, nombre: Wall Street Journal (Empresas), url: "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness", idioma: en, muro_pago: true, estado: ok}
+    - {id: ft_companies, nombre: Financial Times (Empresas), url: "https://www.ft.com/companies?format=rss", idioma: en, muro_pago: true, estado: ok}
+    - {id: bloomberg_markets, nombre: Bloomberg (Mercados), url: "https://feeds.bloomberg.com/markets/news.rss", idioma: en, muro_pago: true, estado: ok}
+    - {id: cnbc_business, nombre: CNBC, url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147", idioma: en, muro_pago: false, estado: ok}
+    - {id: marketwatch, nombre: MarketWatch, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", idioma: en, muro_pago: parcial, estado: ok}
+    - {id: financial_post, nombre: Financial Post, url: "https://financialpost.com/feed", idioma: en, muro_pago: parcial, estado: ok}
+  chile_latam:
+    - {id: bloomberg_linea, nombre: Bloomberg Línea, url: "https://www.bloomberglinea.com/arc/outboundfeeds/rss/?outputType=xml", idioma: es, muro_pago: false, estado: ok}
+    - {id: df, nombre: Diario Financiero, url: "https://www.df.cl/noticias/site/list/port/rss.xml", idioma: es, muro_pago: parcial, estado: ok}
+    - {id: la_tercera_pulso, nombre: La Tercera Pulso, url: "https://www.latercera.com/arc/outboundfeeds/rss/category/pulso/?outputType=xml", idioma: es, muro_pago: parcial, estado: ok}
+    - {id: el_mercurio_inversiones, nombre: El Mercurio Inversiones, url: "https://www.elmercurio.com/inversiones/", tipo: html, idioma: es, muro_pago: parcial, estado: fragil,
+       notas: "Sin RSS. Se leen los enlaces /Inversiones/Noticias/…/AAAA/MM/DD/… de la portada."}
+    - {id: mineria_chilena, nombre: Minería Chilena, url: "https://www.mch.cl/feed/", idioma: es, muro_pago: false, estado: ok}
+  sectorial:
+    mineria:
+      - {id: mining_com, nombre: MINING.COM, url: "https://www.mining.com/feed/", idioma: en, muro_pago: false, estado: ok}
+      - {id: northern_miner, nombre: The Northern Miner, url: "https://www.northernminer.com/feed/", idioma: en, muro_pago: parcial, estado: ok}
+      - {id: stockhead_resources, nombre: Stockhead (recursos ASX), url: "https://stockhead.com.au/resources/feed/", idioma: en, muro_pago: false, estado: ok}
+    uranio:
+      - {id: world_nuclear_news, nombre: World Nuclear News, url: "https://www.world-nuclear-news.org/rss", idioma: en, muro_pago: false, estado: ok}
+    gnl:
+      - {id: lng_prime, nombre: LNG Prime, url: "https://lngprime.com/feed/", idioma: en, muro_pago: false, estado: ok}
+      - {id: splash247, nombre: Splash247, url: "https://splash247.com/feed/", idioma: en, muro_pago: false, estado: ok}
+    telecom_cable:
+      - {id: light_reading, nombre: Light Reading, url: "https://www.lightreading.com/rss.xml", idioma: en, muro_pago: false, estado: ok}
+      - {id: fierce_network, nombre: Fierce Network, url: "https://www.fierce-network.com/rss/xml", idioma: en, muro_pago: false, estado: fragil, notas: "Las entradas no traen fecha; se fechan al detectarlas."}
+    supermercados:
+      - {id: grocery_dive, nombre: Grocery Dive, url: "https://www.grocerydive.com/feeds/news/", idioma: en, muro_pago: false, estado: ok}
+      - {id: supermarket_news, nombre: Supermarket News, url: "https://www.supermarketnews.com/rss.xml", idioma: en, muro_pago: false, estado: ok}
+    calzado:
+      - {id: footwear_news, nombre: Footwear News, url: "https://footwearnews.com/feed/", idioma: en, muro_pago: false, estado: ok}
+    pagos:
+      - {id: payments_dive, nombre: Payments Dive, url: "https://www.paymentsdive.com/feeds/news/", idioma: en, muro_pago: false, estado: ok}
+      - {id: finextra, nombre: Finextra, url: "https://www.finextra.com/rss/headlines.aspx", idioma: en, muro_pago: false, estado: fragil, notas: "Algunas fechas vienen mal; filtrar por fecha de detección."}
+    fitness:
+      - {id: athletech_news, nombre: Athletech News, url: "https://athletechnews.com/feed/", idioma: en, muro_pago: false, estado: ok}
+    edtech:
+      - {id: edsurge, nombre: EdSurge, url: "https://www.edsurge.com/articles_rss", idioma: en, muro_pago: false, estado: ok}
+    tecnologia:
+      - {id: techcrunch, nombre: TechCrunch, url: "https://techcrunch.com/feed/", idioma: en, muro_pago: false, estado: ok}
+  descartadas:
+    - {nombre: Kitco, motivo: "RSS vacío o 404"}
+    - {nombre: Proactive Investors, motivo: "RSS vacío o 404"}
+    - {nombre: Reporte Minero, motivo: "RSS sin entradas; sus noticias llegan vía Google News"}
+    - {nombre: Emol Economía, motivo: "Error de conexión"}
+    - {nombre: IEX.nl, motivo: "RSS 404"}
+    - {nombre: Reuters, motivo: "Sin RSS público desde 2020; sus noticias llegan vía Google News"}
+
+# ---------------------------------------------------------------------------
+# Nivel 4: agregadores y análisis. Plantillas por empresa.
+# ---------------------------------------------------------------------------
+agregadores:
+  google_news:
+    estado: ok
+    url: https://news.google.com/rss/search?q={consulta}+when:{dias}d&hl={hl}&gl={gl}&ceid={ceid}
+    ediciones: [{hl: en-US, gl: US, ceid: "US:en"}, {hl: es-419, gl: CL, ceid: "CL:es-419"}]
+    notas: >
+      Cubre Reuters, Bloomberg y las agencias de difusión (Business Wire, PR Newswire…). Con
+      "site:" sirve de respaldo para las webs de inversores bloqueadas. Los enlaces son
+      redirecciones de Google que llevan al artículo original.
+    # Medio original (campo <source>) → muro de pago. Sirve para marcar las noticias de Google News.
+    medios_pago:
+      total: [The Wall Street Journal, WSJ, Financial Times, Bloomberg, Bloomberg.com, Barron's, The Information, The Economist, Het Financieele Dagblad, The Globe and Mail, The Australian Financial Review, AFR]
+      parcial: [Reuters, MarketWatch, Financial Post, Diario Financiero, df.cl, El Mercurio, Seeking Alpha, Business Insider, Forbes, The Telegraph]
+  yahoo_finance:
+    estado: ok
+    url: https://feeds.finance.yahoo.com/rss/2.0/headline?s={yahoo}&region=US&lang=en-US
+  seeking_alpha:
+    estado: ok
+    url: https://seekingalpha.com/api/sa/combined/{ticker}.xml
+    muro_pago: parcial
+    notas: Noticias y artículos de análisis. Solo valores de EE.UU.
+  nasdaq:
+    estado: ok
+    url: https://www.nasdaq.com/feed/rssoutbound?symbol={ticker}
+    notas: Mayormente artículos de Zacks y Motley Fool. Solo valores de EE.UU.
+
+# ---------------------------------------------------------------------------
+# Ruido: anuncios de bufetes que captan accionistas para demandas colectivas.
+# Inundan Business Wire, GlobeNewswire y Google News. No se descartan, porque puede haber una
+# demanda real: se agrupan en una sola línea por empresa ("N avisos de bufetes sobre demanda colectiva").
+# ---------------------------------------------------------------------------
+ruido:
+  bufetes_demandas:
+    patrones_titular:
+      - class action
+      - securities fraud
+      - shareholder alert
+      - investor alert
+      - investigation notice
+      - lead plaintiff
+      - investors who lost
+      - reminds investors
+      - deadline reminder
+    patrones_emisor: [Rosen Law, Pomerantz, Levi & Korsinsky, ClaimsFiler, Levin Law, Johnson Fistel, Bronstein, Faruqi, Robbins Geller, Bragar Eagel, Kessler Topaz, Glancy Prongay, Schall Law, Bernstein Liebhard, Gross Law, Kirby McInerney, Portnoy Law, Holzer]
+  # Medios que publican sobre todo contenido generado automáticamente (movimientos de fondos,
+  # cotizaciones). Sus noticias se marcan como "automatica" y no pasan a la selección.
+  medios_baja_calidad: [MarketBeat, ETF Daily News, Defense World, Ticker Report, The Lincolnian Online, American Banking News, Kalkine Media, Traders Union, legalbet.es, khorasantimes.com, AD HOC NEWS, Bybit, Moomoo, Stock Titan, Zolmax, Modern Readers, The Enterprise Leader, WKRB News, Dakota Financial News, ETF Trends, Best Stocks, Kalkine, kalkine.ca, NAI500, Stock Traders Daily]
+
+# ---------------------------------------------------------------------------
+# Fuentes por empresa (posiciones y competidores)
+#   sec:        CIK; emisor domestico (8-K, Form 4) o extranjero (6-K, sin Form 4)
+#   ir_rss:     feed de notas de prensa verificado
+#   ir_html:    página de noticias sin RSS (frágil)
+#   ir:         estado de la web cuando no hay feed usable
+#   directivos: de dónde salen las operaciones de directivos
+#   analistas:  yfinance (cotiza en EE.UU.) o solo prensa
+#   sectores:   qué prensa sectorial se consulta
+#   huecos:     lo que no se puede cubrir, para avisarlo en el informe
+# ---------------------------------------------------------------------------
+empresas:
+  # --- Posiciones en cartera ---
+  UBER:
+    sec: {cik: 1543151, emisor: domestico}
+    ir_rss: https://investor.uber.com/rss/PressRelease.aspx?LanguageId=1
+    directivos: sec_form4
+    analistas: yfinance
+    sectores: [tecnologia]
+  DUOL:
+    sec: {cik: 1562088, emisor: domestico}
+    ir: bloqueado (403); notas de prensa vía 8-K y Google News con site:businesswire.com
+    directivos: sec_form4
+    analistas: yfinance
+    sectores: [edtech, tecnologia]
+  CROX:
+    sec: {cik: 1334036, emisor: domestico}
+    ir_rss: https://investors.crocs.com/rss/pressrelease.aspx
+    directivos: sec_form4
+    analistas: yfinance
+    sectores: [calzado]
+  PYPL:
+    sec: {cik: 1633917, emisor: domestico}
+    ir_rss: https://investor.pypl.com/rss/PressRelease.aspx?LanguageId=1
+    directivos: sec_form4
+    analistas: yfinance
+    sectores: [pagos]
+  BFIT:
+    afm: Basic-Fit N.V.
+    ir_html: https://corporate.basic-fit.com/news
+    directivos: afm_directivos
+    analistas: prensa
+    sectores: [fitness]
+    huecos: [cambios de analistas solo si salen en prensa, calendario de eventos (yfinance no lo da fuera de EE.UU.)]
+  CHTR:
+    sec: {cik: 1091667, emisor: domestico}
+    ir: bloqueado (403); notas de prensa vía 8-K y Google News con site:businesswire.com
+    directivos: sec_form4
+    analistas: yfinance
+    sectores: [telecom_cable]
+  HCH:
+    asx: hch
+    tmx: HCH
+    directivos: asx (Appendix 3Y)
+    analistas: prensa
+    sectores: [mineria]
+    prensa_extra: [mineria_chilena, stockhead_resources]
+    huecos: [cambios de analistas solo si salen en prensa]
+  U.UN:
+    tmx: U.UN
+    ir: bloqueado (403, sprott.com)
+    directivos: no aplica (fondo)
+    analistas: prensa
+    sectores: [uranio]
+    huecos: [sin regulador accesible (SEDAR+ bloqueado); compras de uranio solo vía notas de prensa en TMX y Google News]
+  SFM:
+    sec: {cik: 1575515, emisor: domestico}
+    ir_rss: https://investors.sprouts.com/rss/PressRelease.aspx?LanguageId=1
+    directivos: sec_form4
+    analistas: yfinance
+    sectores: [supermercados]
+  B:
+    sec: {cik: 756894, emisor: extranjero}
+    tmx: ABX
+    ir_rss: https://www.barrick.com/rss/PressRelease.aspx?LanguageId=1
+    directivos: hueco
+    analistas: yfinance
+    sectores: [mineria]
+    huecos: [operaciones de directivos (SEDI bloqueado)]
+  GLNG:
+    sec: {cik: 1207179, emisor: extranjero}
+    ir_html: https://www.golarlng.com/investors/press-releases
+    directivos: hueco
+    analistas: yfinance
+    sectores: [gnl]
+    huecos: [operaciones de directivos (emisor extranjero, sin Form 4)]
+
+  # --- Competidores ---
+  LYFT:  {sec: {cik: 1759509, emisor: domestico}, ir_rss: "https://investor.lyft.com/rss-news-feed", directivos: sec_form4, analistas: yfinance, sectores: [tecnologia]}
+  DASH:  {sec: {cik: 1792789, emisor: domestico}, ir_rss: "https://ir.doordash.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [tecnologia]}
+  GRAB:  {sec: {cik: 1855612, emisor: extranjero}, ir_rss: "https://investors.grab.com/rss/PressRelease.aspx?LanguageId=1", directivos: hueco, analistas: yfinance, sectores: [tecnologia]}
+  COUR:  {sec: {cik: 1651562, emisor: domestico}, ir_rss: "https://investor.coursera.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [edtech]}
+  DAO:   {sec: {cik: 1781753, emisor: extranjero}, ir: "sin feed encontrado; notas de prensa vía 6-K", directivos: hueco, analistas: yfinance, sectores: [edtech]}
+  CHGG:  {sec: {cik: 1364954, emisor: domestico}, ir_rss: "https://investor.chegg.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [edtech]}
+  DECK:  {sec: {cik: 910521, emisor: domestico}, ir_rss: "https://ir.deckers.com/rss-news-feed", directivos: sec_form4, analistas: yfinance, sectores: [calzado]}
+  BIRK:  {sec: {cik: 1977102, emisor: extranjero}, ir: "error de conexión; notas de prensa vía 6-K", directivos: hueco, analistas: yfinance, sectores: [calzado]}
+  ONON:  {sec: {cik: 1858985, emisor: extranjero}, ir_rss: "https://investors.on-running.com/rss/PressRelease.aspx?LanguageId=1", directivos: hueco, analistas: yfinance, sectores: [calzado]}
+  XYZ:   {sec: {cik: 1512673, emisor: domestico}, ir_rss: "https://investors.block.xyz/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [pagos]}
+  ADYEN: {afm: Adyen N.V., ir: "web sin listado de noticias legible", directivos: afm_directivos, analistas: prensa, sectores: [pagos]}
+  AFRM:  {sec: {cik: 1820953, emisor: domestico}, ir: "bloqueado (403); vía 8-K y Google News", directivos: sec_form4, analistas: yfinance, sectores: [pagos]}
+  PLNT:  {sec: {cik: 1637207, emisor: domestico}, ir_rss: "https://investor.planetfitness.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [fitness]}
+  GYM:   {rns: GYM, directivos: rns, analistas: prensa, sectores: [fitness]}
+  LTH:   {sec: {cik: 1869198, emisor: domestico}, ir_rss: "https://ir.lifetime.life/rss-news-feed", directivos: sec_form4, analistas: yfinance, sectores: [fitness]}
+  CMCSA: {sec: {cik: 1166691, emisor: domestico}, ir: "bloqueado (403); vía 8-K y Google News", directivos: sec_form4, analistas: yfinance, sectores: [telecom_cable]}
+  TMUS:  {sec: {cik: 1283699, emisor: domestico}, ir: "bloqueado (403); vía 8-K y Google News", directivos: sec_form4, analistas: yfinance, sectores: [telecom_cable]}
+  OPTU:  {sec: {cik: 1702780, emisor: domestico}, ir_rss: "https://investors.optimum.com/news-events/press-releases/rss", directivos: sec_form4, analistas: yfinance, sectores: [telecom_cable]}
+  T:     {sec: {cik: 732717, emisor: domestico}, ir: "sin feed encontrado; vía 8-K y Google News", directivos: sec_form4, analistas: yfinance, sectores: [telecom_cable]}
+  MARI:  {asx: mc2, tmx: MARI, ir: "RSS de WordPress sin entradas", directivos: "asx (Appendix 3Y)", analistas: prensa, sectores: [mineria]}
+  CS:    {tmx: CS, ir_rss: "https://capstonecopper.com/feed/", directivos: hueco, analistas: prensa, sectores: [mineria]}
+  ANTO:  {rns: ANTO, directivos: rns, analistas: prensa, sectores: [mineria]}
+  YCA:   {rns: YCA, ir: "RSS con fechas no fiables; no se usa", directivos: rns, analistas: prensa, sectores: [uranio]}
+  CCJ:   {sec: {cik: 1009001, emisor: extranjero}, tmx: CCO, ir: "web sin fechas legibles; vía 6-K y TMX", directivos: hueco, analistas: yfinance, sectores: [uranio]}
+  KAP:   {rns: KAP, ir: "bloqueado (anti-bot)", directivos: rns, analistas: prensa, sectores: [uranio]}
+  NGVC:  {sec: {cik: 1547459, emisor: domestico}, ir: "sin feed encontrado; vía 8-K y Google News", directivos: sec_form4, analistas: yfinance, sectores: [supermercados]}
+  KR:    {sec: {cik: 56873, emisor: domestico}, ir_rss: "https://ir.kroger.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [supermercados]}
+  ACI:   {sec: {cik: 1646972, emisor: domestico}, ir_rss: "https://investor.albertsonscompanies.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [supermercados]}
+  COST:  {sec: {cik: 909832, emisor: domestico}, ir_rss: "https://investor.costco.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [supermercados]}
+  NEM:   {sec: {cik: 1164727, emisor: domestico}, ir_rss: "https://www.newmont.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [mineria]}
+  AEM:   {sec: {cik: 2809, emisor: extranjero}, tmx: AEM, ir_rss: "https://www.agnicoeagle.com/rss/PressRelease.aspx?LanguageId=1", directivos: hueco, analistas: yfinance, sectores: [mineria]}
+  AU:    {sec: {cik: 1973832, emisor: extranjero}, ir: "bloqueado (403); notas de prensa vía 6-K", directivos: hueco, analistas: yfinance, sectores: [mineria]}
+  EE:    {sec: {cik: 1888447, emisor: domestico}, ir_rss: "https://ir.excelerateenergy.com/rss/PressRelease.aspx?LanguageId=1", directivos: sec_form4, analistas: yfinance, sectores: [gnl]}
+  LNG:   {sec: {cik: 3570, emisor: domestico}, ir_rss: "https://lngir.cheniere.com/news-events/press-releases/rss", directivos: sec_form4, analistas: yfinance, sectores: [gnl]}
+  VG:    {sec: {cik: 2007855, emisor: domestico}, ir: "error de conexión; vía 8-K y Google News", directivos: sec_form4, analistas: yfinance, sectores: [gnl]}

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+data/_cache/
+data/*/transcripts/
+data/*/prices.csv
+outputs/**/*.html
+outputs/**/preview/
+inbox/**
+!inbox/LEEME.txt

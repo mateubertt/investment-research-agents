@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{COMPANY} ({TICKER}) - Industry &amp; Company Research</title>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1a1a1a; --muted: #5f6368; --line: #e3e5e8;
+      --accent: #0b3d91; --accent-soft: #e8eef9; --warn: #9a3412; --warn-soft: #fff1e6;
+      --good: #14532d; --good-soft: #e9f7ee; --card: #f7f8fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111418; --fg: #e8eaed; --muted: #9aa0a6; --line: #2a2f36;
+        --accent: #8ab4f8; --accent-soft: #1b2535; --warn: #f4a261; --warn-soft: #2d1f14;
+        --good: #81c995; --good-soft: #14281b; --card: #181c22;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111418; --fg: #e8eaed; --muted: #9aa0a6; --line: #2a2f36;
+      --accent: #8ab4f8; --accent-soft: #1b2535; --warn: #f4a261; --warn-soft: #2d1f14;
+      --good: #81c995; --good-soft: #14281b; --card: #181c22;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 Georgia, "Times New Roman", serif; }
+    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    header { padding-top: 48px; padding-bottom: 24px; border-bottom: 2px solid var(--accent); }
+    header .kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    header h1 { font-size: 34px; line-height: 1.15; margin: 10px 0 6px; }
+    header .meta { color: var(--muted); font: 14px system-ui, sans-serif; }
+    nav { font: 14px system-ui, sans-serif; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    main { padding-top: 24px; padding-bottom: 64px; }
+    section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    section:last-child { border-bottom: 0; }
+    h2 { font: 600 22px/1.3 system-ui, sans-serif; margin: 0 0 12px; }
+    h2 .num { color: var(--muted); font-weight: 400; margin-right: 8px; }
+    h3 { font: 600 16px/1.3 system-ui, sans-serif; margin: 22px 0 8px; }
+    p { margin: 0 0 12px; }
+    ul, ol { padding-left: 22px; margin: 0 0 12px; }
+    li { margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; font: 14px/1.4 system-ui, sans-serif; margin: 12px 0 18px; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--card); font-weight: 600; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+    .card .label { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .card .value { font: 600 22px/1.2 system-ui, sans-serif; margin-top: 6px; }
+    .card .note { font: 13px system-ui, sans-serif; color: var(--muted); margin-top: 4px; }
+    .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0 18px; }
+    .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+    .callout.good { border-color: var(--good); background: var(--good-soft); }
+    .scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+    .scenario { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--card); }
+    .scenario h4 { margin: 0 0 6px; font: 600 14px/1 system-ui, sans-serif; }
+    .sources { font: 13px/1.5 system-ui, sans-serif; color: var(--muted); }
+    .tag { display: inline-block; font: 600 11px/1 system-ui, sans-serif; padding: 4px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; }
+    footer { padding: 20px 16px 48px; color: var(--muted); font: 13px/1.5 system-ui, sans-serif; border-top: 1px solid var(--line); }
+    @media print { nav { display: none; } section { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">Industry &amp; Company Research</div>
+    <h1>{COMPANY} <span style="color:var(--muted);font-weight:400">({TICKER})</span></h1>
+    <div class="meta">{INDUSTRY} &middot; {GEOGRAPHY} &middot; Horizon {HORIZON} &middot; Prepared {DATE} &middot; Mode: {MODE}</div>
+    <nav>
+      <a href="#thesis">Thesis</a>
+      <a href="#market-sizing">1 Market sizing</a>
+      <a href="#market-share">2 Market share</a>
+      <a href="#value-chain">3 Value chain</a>
+      <a href="#competitive-landscape">4 Competitors &amp; moats</a>
+      <a href="#industry-structure">5 Industry structure</a>
+      <a href="#trends">6 Trends</a>
+      <a href="#company-positioning">7 Company positioning</a>
+      <a href="#industry-economics">8 Industry economics</a>
+      <a href="#risks">9 Risks</a>
+      <a href="#handoff">Handoff</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="thesis">
+      <h2>Investment thesis</h2>
+      <!-- Scorecard cards: fill from handoff figures. Keep 4-6 cards. -->
+      <div class="cards">
+        <div class="card"><div class="label">SAM</div><div class="value">{SAM_USD}</div><div class="note">{SAM_YEAR_SOURCE}</div></div>
+        <div class="card"><div class="label">Market CAGR (5y fwd)</div><div class="value">{CAGR_FWD}</div><div class="note">{CAGR_SOURCE}</div></div>
+        <div class="card"><div class="label">Company share</div><div class="value">{SHARE_NOW}</div><div class="note">vs {SHARE_5Y_AGO} five years ago</div></div>
+        <div class="card"><div class="label">Industry attractiveness</div><div class="value">{ATTRACTIVENESS}/10</div><div class="note">Porter composite</div></div>
+        <div class="card"><div class="label">Moat durability</div><div class="value">{MOAT}/5</div><div class="note">{MOAT_TYPE}</div></div>
+        <div class="card"><div class="label">Evidence confidence</div><div class="value">{CONFIDENCE}</div><div class="note">{CONFIDENCE_REASON}</div></div>
+      </div>
+      <div class="callout">{ONE_PAGE_INSIGHT}</div>
+      <!-- Executive summary, industry verdict, company verdict, key debates (from Prompt 10) -->
+      {THESIS_BODY}
+      <h3>Scenarios</h3>
+      <div class="scenarios">
+        <div class="scenario"><h4>Bull &middot; {BULL_PROB}</h4>{BULL_TEXT}</div>
+        <div class="scenario"><h4>Base &middot; {BASE_PROB}</h4>{BASE_TEXT}</div>
+        <div class="scenario"><h4>Bear &middot; {BEAR_PROB}</h4>{BEAR_TEXT}</div>
+      </div>
+      <h3>What to monitor</h3>
+      {MONITOR_LIST}
+    </section>
+
+    <section id="market-sizing"><h2><span class="num">1</span>Market sizing</h2>{ANALYSIS_01}</section>
+    <section id="market-share"><h2><span class="num">2</span>Market share &amp; concentration</h2>{ANALYSIS_02}</section>
+    <section id="value-chain"><h2><span class="num">3</span>Value chain &amp; profit pools</h2>{ANALYSIS_03}</section>
+    <section id="competitive-landscape"><h2><span class="num">4</span>Competitive landscape &amp; moats</h2>{ANALYSIS_04}</section>
+    <section id="industry-structure"><h2><span class="num">5</span>Industry structure</h2>{ANALYSIS_05}</section>
+    <section id="trends"><h2><span class="num">6</span>Structural trends</h2>{ANALYSIS_06}</section>
+    <section id="company-positioning"><h2><span class="num">7</span>Company positioning</h2>{ANALYSIS_07}</section>
+    <section id="industry-economics"><h2><span class="num">8</span>Industry economics</h2>{ANALYSIS_08}</section>
+    <section id="risks"><h2><span class="num">9</span>Risks &amp; scenarios</h2>{ANALYSIS_09}</section>
+
+    <section id="handoff">
+      <h2>Handoff to valuation</h2>
+      <div class="callout warn">This report stops before valuation. The block below is reproduced in <code>handoff.md</code> for the valuation agents.</div>
+      {HANDOFF_BODY}
+    </section>
+
+    <section id="data-gaps">
+      <h2>Data gaps &amp; method notes</h2>
+      {DATA_GAPS}
+      <p class="sources">Figures tagged [est.] are the analysts' estimates. All other figures carry a source and year inline. Market research press-release figures are cross-checks only.</p>
+    </section>
+  </main>
+
+  <footer>
+    Generated by the mckinsey-research skill on {DATE}. Analyses: {ANALYSES_RUN}. Not investment advice; no price target or rating is implied.
+  </footer>
+</body>
+</html>
