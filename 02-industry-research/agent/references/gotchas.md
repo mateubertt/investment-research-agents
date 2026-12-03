@@ -3,7 +3,8 @@
 ## Sub-agent Quality
 - Sub-agents go shallow when a prompt has too many objectives. Each prompt has one objective and a numbered deliverable list; do not merge prompts to save a spawn.
 - Sub-agents are isolated. Batch 2 and 3 only benefit from earlier work if the coordinator passes a tight summary ({BATCH1_SUMMARY}, {BATCH2_SUMMARY}). Pass figures and names, not prose.
-- Validate output: 800+ words and 5+ sources with year. A sub-agent that returns a template-like answer with no sources has failed; retry once with "previous attempt had no cited sources" added to the task.
+- Validate output with `scripts/build_report.py --check` and by eye: an action title with a number, a visual with real data, at most 3 bullets, a verdict, and evidence notes with 5+ sources with year. A sub-agent that returns a template-like answer with no sources has failed; retry once with "previous attempt had no cited sources" added to the task.
+- Sub-agents drift back to essays. Long prose in a section object is a failure, not extra value: move the facts to the .md and keep the section to the point.
 - Sub-agents sometimes produce a valuation or a rating anyway. Strip it from the report and note it in the log; the user's valuation agents own that step.
 
 ## Data Quality
@@ -16,9 +17,14 @@
 - Local-currency reporters: use USD with the FX date; a share or margin comparison across currencies is meaningless without it.
 
 ## Report Quality
+- The user rejected the v1 report (27,000 words, ten essays, no charts) as "dato tras dato aislado", and then the v2 report (11 pages, one chart and three bullets per section) as too thin ("ponle más ganas con más texto, análisis como si fuera un research de McKinsey, máximo 30 páginas"). The target is v3: ~10,500 words, every section a 2-3 page argument with narrative, tables and charts, 30 A4 pages at most. The test for every sentence is still: does it change what the investor thinks about the thesis?
+- Page budget: at print zoom 0.68 one A4 page holds ~1,500 CSS px of the web layout. Forced page breaks per section cost ~0.5 page each; `break-inside: avoid` on long tables cost more, so tables may break by row (header repeats) and only charts, KPI rows and callouts are kept whole.
+- A table cell that starts with a digit is right-aligned and non-wrapping only when it is short (≤ 18 characters); long prose cells starting with a number (">500 mil viajes…") used to be set `nowrap` and pushed the table off the page.
+- Chart labels collide when peers cluster (similar growth and margin). Fix with `anchor`, `dx`, `dy` on the point; never drop the label.
+- Keep numbers identical across sections: the thesis page, the KPI tiles and the sections must quote the same figure for the same metric and period.
 - The thesis (Prompt 10) tends to repeat the same insight in the executive summary, the verdicts and the debates. Deduplicate: each insight appears once, and other sections cross-reference it.
 - Contradictions between analyses are a feature, not a bug. The thesis must surface and resolve them explicitly; that is where investors find the edge.
-- Keep the executive summary to 3 paragraphs. If it needs more, the debates section is doing too little.
+- Keep the thesis lede to 3 sentences. If it needs more, the debates are doing too little.
 - The handoff file is for machines and analysts, not for reading pleasure: headings, figures, sources, questions. No narrative.
 
 ## User Input
@@ -30,5 +36,5 @@
 ## Execution
 - Running all 10 analyses on a trivial question wastes tokens. If the user only wants market share, answer directly with WebSearch instead of invoking the skill.
 - Web search rate limits hit when 4 sub-agents search simultaneously. Stagger Batch 1 by 5 seconds.
-- HTML assembly fails on unescaped characters (angle brackets, ampersands in company names). Escape all sub-agent output before inserting it into the template.
+- build_report.py escapes all text; only `**bold**` is interpreted. Do not put HTML in the JSON.
 - Log every run to data/reports.jsonl so repeated runs on the same company can be compared over time.

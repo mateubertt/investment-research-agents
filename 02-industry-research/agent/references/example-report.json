@@ -1,0 +1,4115 @@
+{
+ "meta": {
+  "lang": "es",
+  "kicker": "Market & industry research · complemento de la tesis de inversión",
+  "title": "Uber Technologies (NYSE: UBER): la industria, la posición competitiva y lo que significa para la tesis",
+  "subtitle": "3 de diciembre de 2026 · Datos al 3T26 (publicado el 4-nov-2026) · Cada sección cierra con lo que implica para la tesis de inversión del 1-nov-2026 · Sin valoración ni precio objetivo",
+  "max_words_section": 1500,
+  "max_words": 12000
+ },
+ "sections": [
+  {
+   "id": "market",
+   "kicker": "Market sizing",
+   "toc": "Tamaño de mercado",
+   "title": "El mercado servido es de ~USD 575 mil M, no de billones: Uber ya tiene 42% de Mobility y 26% de Delivery, y el espacio está en Delivery (+12%)",
+   "lede": "Unidad de cuenta: reservas brutas (gross bookings), no ingresos, porque el cambio contable de Reino Unido rompió la serie de ingresos en 2026. TAM = gasto global en la categoría tal como se vende hoy; SAM = TAM en los ~70 países de Uber; SOM = reservas de Uber.",
+   "body": [
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "grouped_hbar",
+       "title": "TAM, SAM y reservas de Uber, 2025",
+       "unit": "USD mil millones [est.]",
+       "label_width": 70,
+       "fmt": {
+        "dec": 0
+       },
+       "series": [
+        {
+         "name": "Mercado global (TAM)",
+         "color": "gray3"
+        },
+        {
+         "name": "Mercados de Uber (SAM)",
+         "color": "gray1"
+        },
+        {
+         "name": "Uber (SOM)",
+         "color": "focus"
+        }
+       ],
+       "groups": [
+        {
+         "label": "Mobility",
+         "values": [
+          320,
+          230,
+          97.5
+         ],
+         "notes": [
+          null,
+          null,
+          "42% del SAM"
+         ]
+        },
+        {
+         "label": "Delivery",
+         "values": [
+          580,
+          345,
+          90.9
+         ],
+         "notes": [
+          null,
+          null,
+          "26% del SAM"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "hbar",
+       "title": "Crecimiento anual: mercado frente a Uber",
+       "unit": "%",
+       "label_width": 165,
+       "fmt": {
+        "dec": 0,
+        "suffix": "%"
+       },
+       "items": [
+        {
+         "label": "SAM Mobility 2025-30e",
+         "value": 8,
+         "color": "gray1"
+        },
+        {
+         "label": "Uber Mobility (3T26, cc)",
+         "value": 17,
+         "color": "focus"
+        },
+        {
+         "label": "SAM Delivery 2025-30e",
+         "value": 12,
+         "color": "gray1"
+        },
+        {
+         "label": "Uber Delivery (3T26, cc)",
+         "value": 23,
+         "color": "focus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "1.1 Definición del mercado y por qué las cifras de terceros divergen tanto",
+     "paragraphs": [
+      "**Mobility** incluye los viajes pedidos por app (TNC, taxi despachado por app, moto y auto-rickshaw) más el taxi de calle en los ~70 países y 15,000 ciudades de Uber; el taxi entra porque Uber lo incorpora activamente (235 mil taxistas en 33 países). Quedan fuera China continental (DiDi), el Sudeste Asiático (vendido a Grab en 2018) y Rusia (Yandex), donde Uber no opera, y el auto propio y el transporte público, que solo cuentan en el 'gasto en movilidad personal' de largo plazo que cita la dirección. **Delivery** incluye la comida de restaurante y el supermercado y retail intermediados por apps de terceros; quedan fuera China, Corea, la entrega propia de las cadenas (pizza) y el e-grocery de los propios minoristas (Walmart, Amazon). **Freight** se trata aparte y de forma ligera.",
+      "Las estimaciones de terceros divergen hasta 2.5x, y la divergencia es casi toda **de definición, no de calidad del dato**. En Mobility, Statista (USD 189 mil M en 2026) queda por debajo de la suma de las reservas que publican las propias plataformas, porque excluye B2B, peajes y el taxi sin app: es un piso. Ken Research (USD 302 mil M en 2025, 61.5 mil M de viajes pagados) usa la definición más amplia y es la más cercana a nuestro TAM. En Delivery, Statista habla de USD 1.4 billones porque suma todo el e-grocery, incluido el canal propio de los minoristas; Euromonitor permite un ancla mejor: el delivery es el 22% de un gasto en foodservice de USD 3.36 billones (9% en 2019), es decir ~USD 740 mil M de comida entregada por cualquier canal."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Reconciliación de estimaciones de terceros",
+     "head": [
+      "Segmento",
+      "Fuente (año)",
+      "Cifra",
+      "Definición",
+      "Por qué difiere"
+     ],
+     "rows": [
+      [
+       "Mobility",
+       "Statista Mobility Outlook (2026)",
+       "USD 188.6 mil M (2026) → 230 (2030), +5.1%",
+       "Volumen B2C pedido por app",
+       "Excluye B2B, peajes y taxi sin app; es un piso"
+      ],
+      [
+       "Mobility",
+       "Ken Research (2026)",
+       "USD 302 mil M (2025) → 502 (2031), +8.9%",
+       "Servicios de taxi, app y calle",
+       "La más amplia; la más cercana a nuestro TAM"
+      ],
+      [
+       "Mobility",
+       "Goldman Sachs (2019, actualizado)",
+       "~USD 350 mil M en 2030 (5% de un mercado de transporte de USD 7 billones)",
+       "Parte del gasto total en transporte",
+       "Antigua, pero direccionalmente consistente"
+      ],
+      [
+       "Delivery",
+       "Statista (2025)",
+       "USD 1.40 billones (2025) → 2.02 (2030), +7.6%",
+       "Comida + todo el e-grocery, canal propio incluido",
+       "~2.5x nuestro TAM por el e-grocery de los minoristas"
+      ],
+      [
+       "Delivery",
+       "Euromonitor (abr-2026)",
+       "Foodservice USD 3.36 billones; delivery = 22% ≈ USD 740 mil M",
+       "Toda la comida entregada, cualquier canal",
+       "La mejor ancla de penetración"
+      ],
+      [
+       "Delivery",
+       "IMARC (2025)",
+       "USD 162 mil M (2025) → 357 (2034), +8.9%",
+       "Solo comida, base de ingresos",
+       "Demasiado estrecha: menor que DoorDash + Uber solos"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "1.2 Construcción de abajo hacia arriba: las plataformas suman ~USD 225 mil M en Mobility y ~390 mil M en Delivery",
+     "paragraphs": [
+      "La forma más honesta de dimensionar estos mercados es sumar las reservas que publican las plataformas y estimar el resto. En **Mobility**, Uber (USD 97.5 mil M), DiDi (64.5 mil M, de los cuales ~14.5 fuera de China), Lyft (18.5 mil M), Grab (7.9 mil M) y un residual de privadas (Bolt, inDrive, Yandex Go, Ola, Rapido, Kakao, Gojek, Cabify: ~35 mil M [est.]) dan ~USD 225 mil M de viajes por app en el mundo, unos 30 mil M de viajes. Sumando el taxi de calle y por teléfono (residual de Ken: ~95 mil M) se llega a un TAM global de ~USD 320 mil M. El SAM de Uber, quitando China (~70 mil M), el Sudeste Asiático (~12) y Rusia (~10), es ~USD 230 mil M; el sub-SAM de solo app es ~160 mil M, y sobre ese Uber tiene ~61%.",
+      "En **Delivery**, DoorDash (USD 102 mil M con Wolt y Deliveroo), Uber (90.9), Delivery Hero (~55.6), Instacart (37.2), Grab (14.2) y un residual de ~90 mil M (Just Eat Takeaway, Corea, India, iFood, Rappi) suman ~USD 390 mil M fuera de China. China agrega ~190 mil M (Meituan con >60% del GTV, no publicado desde 2021) para un TAM de ~USD 580 mil M, coherente con los ~740 mil M de Euromonitor. El SAM de Uber es ~USD 345 mil M sin China, Sudeste Asiático, Corea y Rusia.",
+      "**Freight** mueve USD 5.1 mil M de reservas, plano desde 2022: ~0.6% del transporte por carretera de EE.UU. (USD 906 mil M) y ~5% del truckload intermediado (~100 mil M). Es una opción de bajo margen sobre la digitalización del brokerage, no un motor de la tesis."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "TAM / SAM / SOM, 2025 base y proyección 2030 [est.]",
+     "head": [
+      "Segmento",
+      "TAM 2025",
+      "SAM 2025",
+      "Uber 2025",
+      "Cuota del SAM",
+      "SAM 2030e (TACC)",
+      "Uber 2030e (TACC)",
+      "Cuota 2030e"
+     ],
+     "rows": [
+      [
+       "Mobility",
+       "~320",
+       "~230 (solo app ~160)",
+       "97.5",
+       "42% (61% de solo app)",
+       "338 (+8%)",
+       "180 (+13%)",
+       "53%"
+      ],
+      [
+       "Delivery",
+       "~580",
+       "~345",
+       "90.9",
+       "26%",
+       "608 (+12%)",
+       "175 (+14%)",
+       "29%"
+      ],
+      [
+       "Freight",
+       "~100 (TL intermediado EE.UU.)",
+       "igual",
+       "5.1",
+       "~5%",
+       "—",
+       "—",
+       "—"
+      ],
+      [
+       "**Total sin Freight**",
+       "**~900**",
+       "**~575**",
+       "**188.4**",
+       "**33%**",
+       "**~946**",
+       "**~355**",
+       "**38%**"
+      ]
+     ],
+     "highlight_rows": [
+      3
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "1.3 Crecimiento: Uber crece al doble que sus mercados, y el ritmo del 3T26 sigue adelantado al plan",
+     "paragraphs": [
+      "Las reservas de Mobility crecieron 11.6% anual entre 2019 y 2025 (29.8% desde la base deprimida de 2020); las de Delivery, 36.4% desde 2019. Proyectamos 13% y 14% anual hasta 2030, contra 8% y 12% de sus respectivos SAM: Uber sigue ganando cuota en los dos segmentos, pero en Mobility ese recorrido se agota antes porque ya tiene la mayoría del segmento por app. El run-rate del 3T26 (USD 59.8 mil M, +20% cc; guía del 4T de 63.25-65.25 mil M) sitúa 2026 en ~USD 236 mil M, por delante de la trayectoria de 13-14% anual.",
+      "**Tres motores.** (1) Penetración: menos del 5% de los consumidores usa la plataforma cada mes en el conjunto de los mercados, frente a 18-20% en los maduros (EE.UU., Reino Unido, Brasil, México); los usuarios activos subieron 14% a 215 M en el 3T26 y los viajes por usuario, 2%. (2) Supermercado, retail y membresía: el delivery pasó del 9% al 22% del gasto en foodservice en seis años, y el supermercado y retail de Uber ya mueve USD 15 mil M anualizados creciendo ~40%. (3) Oferta autónoma: un menor costo por milla amplía el volumen direccionable, aunque el reparto de ese volumen es justamente el debate D1.",
+      "**Dos frenos.** (1) Regulación y clasificación: el modelo de agente en Reino Unido (IVA), la Directiva europea (diciembre de 2026) y los pisos de pago de Nueva York y Seattle suben el precio y bajan la comisión. (2) Subsidios y desintermediación: la guerra de precios china llevó a Meituan a perder RMB 23.4 mil M en 2025, y Keeta replica el libreto en Brasil y el Golfo; Waymo y Tesla con app propia pueden saltarse el marketplace."
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "1.4 Sensibilidad y contraste con la narrativa de la dirección",
+     "paragraphs": [
+      "El supuesto que más mueve la cifra es la **parte de la comida y el supermercado entregados que pasa por plataformas de terceros**, porque fija el TAM de Delivery, el mayor y el menos observable. Si es un 20% menor (las cadenas retienen su canal, China pesa menos), el TAM de Delivery cae de ~580 a ~465 mil M y el total de ~900 a ~785 mil M (−13%), y la cuota implícita de Uber sube a ~33%: menos espacio, no más. La segunda sensibilidad es una tarifa media 20% menor por deflación autónoma sin compensación en volumen: el TAM de Mobility bajaría a ~255 mil M.",
+      "La dirección cita TAM de USD 5.7 billones (movilidad personal, S-1 2019) y ~16 billones (comida y supermercado), y desde 2025 añade la autonomía como 'otra oportunidad de más de un billón'. Son bolsas de gasto total: el ride-hailing es ~3% del gasto en movilidad y las plataformas intermedian <4% de la comida y el supermercado. **Como TAM de planificación a 3-5 años están inflados 15-20x**, aunque la narrativa de penetración (<5% mensual, aeropuertos <10%, brechas de USD 11-13 mil M en India y EE.UU.) es creíble. El sell-side de corto plazo (Goldman ~350 mil M de ride-hailing en 2030, Morgan Stanley ~20% de penetración en EE.UU.) coincide con nuestras cifras."
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "La bolsa direccionable a corto plazo es un SAM de ~USD 575 mil M, no billones; Uber ya tiene ~42% de Mobility (~61% del segmento por app) y ~26% de Delivery, así que el crecimiento futuro es crecimiento de categoría más ganancia de cuota en Delivery, no espacio en blanco.",
+      "Delivery es la bolsa mayor y la que más crece (SAM ~345 → ~608 mil M en 2030); el supermercado y retail es el factor de giro y la principal sensibilidad.",
+      "El SAM de Mobility crece ~8% anual; el 13% de Uber implica seguir ganando cuota vía taxis, India, aeropuertos y oferta autónoma.",
+      "Las comisiones reportadas están distorsionadas por el modelo de agente de Reino Unido (Mobility de 30.5% en 2025 a 25.4% en el 2T26); hay que usar reservas para cuota y vigilar nuevas conversiones a agente impulsadas por regulación.",
+      "Los TAM de USD 5.7 y 16 billones de la dirección son direccionales; el caso alcista creíble descansa en la penetración y en el costo por milla autónomo, ambos no probados a escala."
+     ]
+    }
+   ],
+   "verdict": "nuances",
+   "so_what": "El caso base de la tesis (Mobility +11-16% anual en 2027-30) supone seguir ganando cuota en un mercado que crece 8%, lo que es consistente con el historial pero no automático. En Delivery el techo es amplio y el riesgo no es el tamaño del mercado sino quién se lo queda. Brechas de datos: Uber no desglosa viajes ni reservas por segmento-geografía; ~USD 125 mil M del bottom-up (Bolt, inDrive, Corea, India, LatAm) son estimados; el GTV de Meituan no se publica.",
+   "sources": [
+    "análisis 01 (oct-2026): Uber 10-K 2025 y 8-K 3T26; DiDi, Lyft, Grab, DoorDash, Delivery Hero, Instacart, Meituan FY2025; Statista 2025-26; Ken Research 2026; Euromonitor abr-2026; Goldman Sachs; IMARC 2025; Uber Investor Update feb-2024 y S-1 2019"
+   ]
+  },
+  {
+   "id": "share",
+   "kicker": "Market share & concentration",
+   "toc": "Cuota y concentración",
+   "title": "Uber domina Mobility con 61% (igual que en 2020, Lyft perdió 5 pp) y es un #2 estable en Delivery con 23%; con Delivery Hero pasa a ~34%",
+   "lede": "Cuotas en valor (reservas / GMV) de 2025. Los totales no publicados por las empresas son [est.], construidos de abajo hacia arriba. Cuando las fuentes discrepan se muestra el rango.",
+   "body": [
+    {
+     "type": "stacked100",
+     "title": "Cuota de las reservas, 2025",
+     "unit": "% del mercado servido",
+     "label_width": 132,
+     "note": "Mobility: viajes por app en los mercados de Uber (~USD 160 mil M). Delivery: comida y supermercado sin China (~USD 390 mil M). Pro forma: Uber + Delivery Hero sin los 14 mercados que se venden a SSW Partners. [est.]",
+     "rows": [
+      {
+       "label": "Mobility",
+       "segments": [
+        {
+         "name": "Uber",
+         "value": 61,
+         "color": "focus"
+        },
+        {
+         "name": "Lyft",
+         "value": 11.6,
+         "color": "gray1"
+        },
+        {
+         "name": "Bolt",
+         "value": 8.8,
+         "color": "gray2"
+        },
+        {
+         "name": "DiDi (intl.)",
+         "short": "DiDi",
+         "value": 7.5,
+         "color": "gray1"
+        },
+        {
+         "name": "inDrive",
+         "value": 4.0,
+         "color": "gray2"
+        },
+        {
+         "name": "Otros",
+         "value": 7.1,
+         "color": "gray3"
+        }
+       ]
+      },
+      {
+       "label": "Delivery",
+       "segments": [
+        {
+         "name": "Uber",
+         "value": 23.2,
+         "color": "focus"
+        },
+        {
+         "name": "DoorDash",
+         "value": 26.0,
+         "color": "rival"
+        },
+        {
+         "name": "Delivery Hero",
+         "short": "DH",
+         "value": 13.5,
+         "color": "third"
+        },
+        {
+         "name": "Instacart",
+         "value": 9.6,
+         "color": "gray1"
+        },
+        {
+         "name": "Just Eat Takeaway",
+         "short": "JET",
+         "value": 5.6,
+         "color": "gray2"
+        },
+        {
+         "name": "Otros",
+         "value": 22.1,
+         "color": "gray3"
+        }
+       ]
+      },
+      {
+       "label": "Delivery pro forma",
+       "segments": [
+        {
+         "name": "Uber + DH",
+         "value": 34,
+         "color": "focus"
+        },
+        {
+         "name": "DoorDash",
+         "value": 26.0,
+         "color": "rival"
+        },
+        {
+         "name": "Instacart",
+         "value": 9.6,
+         "color": "gray1"
+        },
+        {
+         "name": "Just Eat Takeaway",
+         "short": "JET",
+         "value": 5.6,
+         "color": "gray2"
+        },
+        {
+         "name": "Otros",
+         "value": 24.8,
+         "color": "gray3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "2.1 Mobility: un líder con 61% que no ha perdido cuota en seis años",
+     "paragraphs": [
+      "Sobre una base de ~USD 160 mil M de viajes por app en los mercados servidos (sin China, Sudeste Asiático ni Rusia), Uber mueve USD 97.5 mil M: **61%**. Le siguen Lyft con 11.6% (USD 18.5 mil M, FreeNow incluido desde julio de 2025), Bolt con 8.8% (~14 mil M [est.]), la operación internacional de DiDi (99 en Brasil y México) con 7.5%, inDrive con 4.0% (6.4 mil M) y una cola de Ola, Rapido, Cabify, Gett y regionales. Waymo, con ~500 mil viajes pagados por semana a ~USD 20, es todavía ~0.2% del total. Incluyendo China, Sudeste Asiático y Rusia (~USD 250 mil M por app), la cuota global de Uber es ~39% [est.], DiDi ~25%, Lyft ~7% y Bolt ~6%.",
+      "La trayectoria desde 2020 importa más que la foto. Uber pasó de 62% a 61%: mantuvo. **Lyft perdió 5 pp** (16.5% → 11.6%) por su huella solo estadounidense, un producto más estrecho (sin profundidad en premium ni aeropuertos) y menos oferta; FreeNow compensa solo en parte. **Bolt ganó 5 pp** (3.5% → 8.8%) con comisiones de 15-20% frente a ~25% de Uber en más de 50 países, sobre todo Reino Unido y África. **inDrive ganó 3 pp** con su modelo de regateo de tarifa en LatAm, CIS y África, y 99 ganó 1.5 pp con motos en Brasil y liderazgo de precio en México. Es decir, Uber ganó frente a Lyft en EE.UU. y cedió frente a los retadores de bajo precio en EMEA y LatAm, con saldo neto cero."
+     ]
+    },
+    {
+     "type": "dumbbell",
+     "title": "Quién ganó y quién perdió cuota, 2020 → 2025",
+     "unit": "% del mercado servido",
+     "label_width": 150,
+     "from_label": "2020",
+     "to_label": "2025",
+     "min": 0,
+     "max": 70,
+     "rows": [
+      {
+       "label": "Uber · Mobility",
+       "from": 62,
+       "to": 61,
+       "color": "focus"
+      },
+      {
+       "label": "Lyft · Mobility",
+       "from": 16.5,
+       "to": 11.6
+      },
+      {
+       "label": "Bolt · Mobility",
+       "from": 3.5,
+       "to": 8.8
+      },
+      {
+       "label": "inDrive · Mobility",
+       "from": 1.2,
+       "to": 4.0
+      },
+      {
+       "label": "Uber · Delivery",
+       "from": 19.8,
+       "to": 23.2,
+       "color": "focus"
+      },
+      {
+       "label": "DoorDash · Delivery",
+       "from": 16.2,
+       "to": 26.0,
+       "color": "rival"
+      },
+      {
+       "label": "Delivery Hero · Delivery",
+       "from": 9.3,
+       "to": 13.5,
+       "color": "third"
+      },
+      {
+       "label": "Instacart · Delivery",
+       "from": 13.1,
+       "to": 9.6
+      },
+      {
+       "label": "Just Eat Takeaway · Delivery",
+       "from": 9.6,
+       "to": 5.6
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "2.2 Delivery: DoorDash ganó 10 pp, Uber ganó 3 y la consolidación cambia el tablero",
+     "paragraphs": [
+      "Sobre ~USD 390 mil M fuera de China, DoorDash es #1 con 26.0% (USD 102 mil M, con Wolt y Deliveroo desde octubre de 2025) y Uber #2 con 23.2% (26% sobre el SAM de 345 mil M que excluye casi todo el supermercado). Delivery Hero tiene 13.5%, Instacart 9.6%, Just Eat Takeaway 5.6%, y la cola (Eternal, Grab, iFood, Swiggy, Coupang Eats, Rappi) suma ~25%. Con China, la cuota global de Uber es ~16%.",
+      "Desde 2020, **DoorDash ganó 10 pp** por densidad suburbana en EE.UU., DashPass, y las compras de Wolt (2022) y Deliveroo (2025). **Uber ganó 3 pp** con Postmates, Careem, la venta cruzada de Uber One y el supermercado, pese al bloqueo de Foodpanda en Taiwán. Delivery Hero ganó 4 pp (Woowa, Glovo). Perdieron Instacart (normalización post-COVID y entrada de Walmart, DoorDash y Uber en supermercado), Just Eat Takeaway (competencia en Reino Unido y Alemania; vendió Grubhub a Wonder por USD 650 M) y Grubhub.",
+      "**Pro forma con Delivery Hero**, cuya OPA Uber ya tiene asegurada al 87.1% (cierre previsto en el 2S27, sujeto a reguladores) y descontando los 14 mercados solapados que se venden a SSW Partners (Glovo en España, Portugal, Polonia y Rumanía; Yemeksepeti; efood; foodora; Foody; ~USD 9 mil M de GMV), Uber pasa a ~USD 135 mil M y **~34% fuera de China, por delante de DoorDash**. La propia compañía cifra el GMV combinado, Mobility incluido, en USD 236 mil M."
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "columns",
+       "title": "Concentración (HHI): los mercados de Uber se concentran",
+       "unit": "Índice Herfindahl, ~2020 → 2025-26",
+       "height": 230,
+       "x": [
+        "Ride-hail EE.UU.",
+        "Delivery EE.UU.",
+        "Mobility ex China",
+        "Delivery ex China",
+        "Delivery ex China + DH"
+       ],
+       "fmt": {
+        "dec": 0
+       },
+       "labels": "all",
+       "series": [
+        {
+         "name": "~2020",
+         "color": "gray2",
+         "values": [
+          5800,
+          3400,
+          4200,
+          1100,
+          null
+         ]
+        },
+        {
+         "name": "2025-26",
+         "color": "focus",
+         "values": [
+          6200,
+          4700,
+          4000,
+          1570,
+          2100
+         ]
+        }
+       ],
+       "note": "DOJ/FTC 2023: >1,800 = altamente concentrado. Delivery EE.UU. 2025-26 = punto medio de 4,400-5,000. Pro forma con Delivery Hero el delivery fuera de China cruza a 'altamente concentrado', lo que anticipa una revisión larga de la CE."
+      },
+      {
+       "type": "hbar",
+       "title": "Waymo dentro de su zona de servicio: cuota del gasto en ride-hailing",
+       "unit": "%",
+       "label_width": 170,
+       "fmt": {
+        "dec": 0,
+        "suffix": "%"
+       },
+       "items": [
+        {
+         "label": "San Francisco · ene-2025 (Earnest)",
+         "value": 14,
+         "color": "rival"
+        },
+        {
+         "label": "San Francisco · jun-2025 (Yipit)",
+         "value": 20,
+         "color": "rival"
+        },
+        {
+         "label": "San Francisco · jun-2026 (Yipit)",
+         "value": 15,
+         "color": "rival"
+        },
+        {
+         "label": "Phoenix · jun-2026",
+         "value": 16,
+         "color": "rival"
+        },
+        {
+         "label": "Los Ángeles · jun-2026",
+         "value": 15,
+         "color": "rival"
+        },
+        {
+         "label": "Uber en SF · fin de 2023",
+         "value": 63,
+         "color": "focus"
+        },
+        {
+         "label": "Uber en SF · 2026 [est.]",
+         "value": 57.5,
+         "color": "focus",
+         "note": "55-60%"
+        }
+       ],
+       "note": "La cuota de Waymo bajó de 20% a 15% en SF porque su zona se amplió ~5x (Península, San José) mientras sus viajes subían ~50%: el mercado creció y la zona se diluyó. En toda la ciudad, Waymo pesa ~5-8% [est.]."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "2.3 Cuota por corte: dónde Uber manda y dónde no",
+     "paragraphs": [
+      "La cuota agregada esconde un mapa desigual. En EE.UU. Uber tiene 75-76% del gasto en ride-hailing (Lyft 23-24%, Waymo ~1%) y ~69% en Nueva York. En **San Francisco** bajó de 63% a fines de 2023 a 55-60% hoy: Waymo tomó ~15 pp del gasto del núcleo de la ciudad desde 2023, la mayor parte de Lyft (de 35% a 25-31%) y una parte de Uber; la pérdida se estabilizó en 2026 pero no se revirtió. La afirmación de la dirección de que 'la cuota de categoría en LA, SF y Phoenix es mayor que hace un año' es cierta ajustada por zona, porque la zona de Waymo se amplió, no porque Waymo retrocediera en términos absolutos. En **Phoenix** el acuerdo Uber-Waymo terminó en junio de 2026, y los viajes autónomos que antes se reservaban en Uber pasan a ser viajes directos de Waymo: eso aparecerá como pérdida de cuota de Uber en los paneles de 2027. Uber no ha publicado el dato.",
+      "Fuera de EE.UU., Uber es #1 en Reino Unido (~65-70%; Bolt ~25%), Brasil (~65%; 99 ~35% y ganando en motos), Australia (~80% de los viajes) e India por valor (~45% en cuatro ruedas, pero Rapido tiene 52% de los usuarios activos y Uber es #2 por viajes). Es **#2 en México** (DiDi ~56%, +7 pp desde 2020). En Delivery es #2 en EE.UU. (23-26% frente a 61-67% de DoorDash; empate en el #1 en NYC y LA con 38-42%), #2 en Reino Unido (29% frente a 35% de Just Eat y 28% de Deliveroo), sub-escala en Brasil (iFood ~80%; Uber se integró en la app de iFood en 2025) y marginal en supermercado en EE.UU. (3-5%; Walmart 51%, Instacart 25%).",
+      "**La cuota en valor supera a la cuota en viajes.** En EE.UU. el 76% de gasto de Uber equivale a ~72-73% de los viajes, por la mezcla (Black, Comfort, Reserve, aeropuertos, Uber for Business); Lyft iguala precios y se concentra en viajes urbanos cortos. Waymo cobra ~30% más que UberX en viajes comparables, así que su ~15% de gasto son ~11-12% de los viajes de su zona. El método de Yipit excluye los viajes a aeropuertos, lo que subestima la cuota en valor de Uber en SF."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Cuota de Uber por mercado y rivales (2025-26)",
+     "head": [
+      "Corte",
+      "Uber",
+      "Rivales",
+      "Posición",
+      "Fuente"
+     ],
+     "rows": [
+      [
+       "EE.UU. ride-hail nacional",
+       "75-76% del gasto",
+       "Lyft 23-24%, Waymo ~1%",
+       "#1",
+       "Second Measure, Earnest"
+      ],
+      [
+       "San Francisco (zona Waymo)",
+       "55-60% [est.]",
+       "Waymo 15-20%, Lyft 25-31%",
+       "#1, desde 63% en 2023",
+       "Earnest 2025, YipitData 2026"
+      ],
+      [
+       "Phoenix, Los Ángeles (zona Waymo)",
+       "Mayoría",
+       "Waymo 'mid-teens' en zona; ~5-8% en toda la ciudad [est.]",
+       "#1",
+       "YipitData 2026"
+      ],
+      [
+       "Austin",
+       "Mayoría; Waymo solo vía Uber hasta ene-2028",
+       "Tesla Robotaxi (cientos de vehículos [est.])",
+       "#1",
+       "Uber, Waymo 2026"
+      ],
+      [
+       "EE.UU. delivery",
+       "23-26%",
+       "DoorDash 61-67%, Grubhub 6-8%",
+       "#2",
+       "Earnest 2024, industria 2026"
+      ],
+      [
+       "NYC / LA delivery",
+       "38% / 42%",
+       "DoorDash 38% / 42%, Grubhub 18% / 11%",
+       "Empate #1",
+       "Earnest 2024"
+      ],
+      [
+       "Reino Unido ride-hail",
+       "~65-70% [est.]",
+       "Bolt ~25%, FreeNow / Addison Lee ~10%",
+       "#1",
+       "Similarweb, City AM 2025"
+      ],
+      [
+       "Reino Unido delivery",
+       "~29%",
+       "Just Eat 35%, Deliveroo (DoorDash) 28%",
+       "#2",
+       "proceso CMA 2024"
+      ],
+      [
+       "Brasil ride-hail",
+       "~65%",
+       "99 (DiDi) ~35%, ganando en motos",
+       "#1",
+       "industria 2025"
+      ],
+      [
+       "México ride-hail",
+       "~40% [est.]",
+       "DiDi ~56% (+7 pp desde 2020), inDrive",
+       "#2",
+       "Latinometrics 2022"
+      ],
+      [
+       "India ride-hail",
+       "4 ruedas ~45%; 28% de usuarios",
+       "Rapido 52% de usuarios, Ola 20-30%",
+       "#1 por valor, #2 por viajes",
+       "Sensor Tower 2026"
+      ],
+      [
+       "Australia ride-hail",
+       "~80% de los viajes",
+       "DiDi 15-20%; Ola, Bolt, inDrive salieron",
+       "#1",
+       "IBISWorld 2026, ACCC"
+      ],
+      [
+       "EE.UU. supermercado",
+       "~3-5% [est.]",
+       "Walmart 51%, Instacart 25%",
+       "Sub-escala",
+       "YipitData 2026"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "2.4 Lo que dicen los reguladores sobre definición de mercado y cuotas",
+     "paragraphs": [
+      "Las decisiones antimonopolio son la mejor fuente gratuita de cuotas. La CMA británica encontró que Uber y Autocab sumaban >25% de la tecnología de reservas de taxi (2021) y citó en 2024 las cuotas de delivery de Reino Unido (Just Eat ~35%, Uber Eats ~29%, Deliveroo ~28%). La autoridad de Taiwán bloqueó Uber Eats-Foodpanda en diciembre de 2024 por una cuota combinada >90%, el precedente que más pesa para la revisión de Delivery Hero. La Comisión Europea multó a Delivery Hero y Glovo con EUR 329 M (2025) por reparto de mercados y no captación de empleados, y tiene pendiente la revisión de Uber-Delivery Hero con 14 mercados ya pre-vendidos; Jefferies la describe como 'una marcha larga y lenta'. En EE.UU. la FTC autorizó Uber-Postmates (2020) sin segunda solicitud, y su demanda de 2025 trata de la facturación de Uber One, no de poder de mercado. India (CCI/NCLAT) desestimó dominancia de Uber y de Ola; la ACCC australiana reporta que >90% de los usuarios de ride-share usaron Uber."
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "Uber es #1 con ~61% de los viajes por app en sus mercados (~39% global) y mantuvo esa cuota cinco años mientras Lyft se encogía: la cuota no es el riesgo; el precio y la mezcla autónoma sí.",
+      "La toma de Waymo en SF es real (~15-20% del gasto en zona desde ~1% en 2023) pero se estabilizó ajustada por zona; la separación en Phoenix y la app propia de 2028 en Austin y Atlanta son las próximas pruebas.",
+      "El delivery de EE.UU. es un oligopolio liderado por DoorDash (HHI 4,400-5,000 y subiendo); Uber Eats es un #2 estable con 23-26%, empatado en NYC y LA, sin ganar a nivel nacional.",
+      "Delivery Hero convierte a Uber en #1 fuera de China (~34% pro forma) y empuja el HHI por encima de 1,800: hay que esperar 12-18 meses de revisión de la CE y posibles remedios adicionales.",
+      "Fuera de EE.UU. Uber es #1 en Reino Unido, Brasil, Australia e India por valor, pero #2 en México frente a DiDi y sub-escala en delivery de Brasil y supermercado de EE.UU."
+     ]
+    }
+   ],
+   "verdict": "supports",
+   "so_what": "La tesis descansa en que la cuota de Mobility aguante: seis años de datos, con Waymo ya en la calle, dicen que aguanta. Los matices son dos. En EE.UU. el líder de Delivery se agranda (DoorDash + Deliveroo + Instacart) y la apuesta de Uber en ese segmento está fuera de EE.UU. Y el primer experimento natural de la tesis, Phoenix después de la salida de Waymo, no tiene dato publicado. Brechas: no hay panel nacional Uber/Lyft de 2026; las cuotas de Waymo en toda la ciudad no se publican; los GMV de Bolt, inDrive y la mayoría de los pares de 2020 son estimaciones.",
+   "sources": [
+    "análisis 02 (oct-2026): Uber, Lyft, DoorDash, Delivery Hero, Grab, DiDi, Instacart FY2025; YipitData jun-2025 y jun-2026; Earnest Analytics 2024-25; Second Measure; Sensor Tower 2026; CMA 2021 y 2024; TFTC dic-2024; CE jun-2025; CADE; ACCC",
+    "Uber, resultado de la OPA (27-nov-2026)"
+   ]
+  },
+  {
+   "id": "chain",
+   "kicker": "Value chain & profit pools",
+   "toc": "Cadena de valor y profit pools",
+   "title": "La plataforma se queda con 20-25% de cada viaje pero 70-80% del beneficio; el conductor (57% del pago) gana cero, y es el eslabón que sustituye el robotaxi",
+   "lede": "Siete eslabones en Mobility, seis en Delivery. Las cifras son de Uber (10-K 2025, 10-Q 2T26 y 3T26), DoorDash, Gridwise, AM Best y NRA; los desgloses de un viaje tipo son [est.] triangulados desde esas fuentes.",
+   "body": [
+    {
+     "type": "table",
+     "title": "Mapa de la cadena de valor",
+     "head": [
+      "#",
+      "Eslabón",
+      "Qué pasa",
+      "Actores representativos",
+      "Rol de Uber"
+     ],
+     "rows": [
+      [
+       "M1",
+       "Vehículo y financiación",
+       "Venta OEM, renta o leasing al conductor (<10% de los conductores de Uber rentan)",
+       "Toyota, Hyundai/Kia, Tesla; Hertz (Oro), Avis, Moove",
+       "Externalizado; en AV compra >20,000 Lucid Gravity y hasta 10,000 Rivian R2"
+      ],
+      [
+       "M2",
+       "Conductores (trabajo)",
+       "Contratistas independientes ponen tiempo y auto; ~10 M de personas ganan en Uber",
+       "Individuos fragmentados; flotas con empleados (Oro) en piloto",
+       "Externalizado"
+      ],
+      [
+       "M3",
+       "Seguro",
+       "Cobertura comercial TNC con mínimos por estado",
+       "Progressive, Allstate, James River, cautiva de Uber (reservas USD 13.3 mil M)",
+       "Parcialmente internalizado vía cautiva"
+      ],
+      [
+       "M4",
+       "Plataforma",
+       "Matching, precios, pagos, seguridad, soporte",
+       "Uber, Lyft, DiDi, Grab, Bolt, inDrive",
+       "**Propio: el núcleo**"
+      ],
+      [
+       "M5",
+       "Canales de demanda",
+       "App de consumo, Uber for Business, Uber One (50 M, ~50% de las reservas)",
+       "Uber, Lyft, agencias corporativas, superapps",
+       "**Propio**"
+      ],
+      [
+       "M6",
+       "Pasajeros",
+       "215 M de usuarios activos al mes (3T26)",
+       "Consumidores, empresas, salud y transporte público",
+       "—"
+      ],
+      [
+       "M7",
+       "Capa autónoma (emergente)",
+       "Software de conducción; operación de flota (carga, limpieza, depósitos); asistencia remota",
+       "Waymo, Tesla, Zoox, Baidu, WeRide, Pony, Nuro/Lucid, Wayve, May; ops: Avomo (Uber 30%), Oro/Hertz, Avis",
+       "Vendió ATG a Aurora (2020); hoy distribuidor y operador de flota con >USD 10 mil M comprometidos"
+      ],
+      [
+       "D1",
+       "Comercios",
+       "Restaurantes, supermercados, retail; pagan comisiones de 15-30%",
+       "McDonald's, Chipotle, Walmart, Costco, independientes",
+       "—"
+      ],
+      [
+       "D2",
+       "Repartidores",
+       "Trabajo gig; mediana ~USD 8 por entrega más propina",
+       "Individuos; robots de acera y drones (Serve, Coco, Starship)",
+       "Externalizado"
+      ],
+      [
+       "D3",
+       "Marketplace",
+       "Descubrimiento, despacho, pagos, soporte",
+       "Uber Eats, DoorDash, Instacart, Delivery Hero, JET, Meituan",
+       "**Propio**"
+      ],
+      [
+       "D4",
+       "Publicidad y membresía",
+       "Listados patrocinados, medios para CPG; Uber One / DashPass",
+       "Uber Ads (>USD 2.5 mil M), DoorDash Ads, Instacart Ads (USD 1.07 mil M)",
+       "**Propio; el dólar más rentable**"
+      ],
+      [
+       "D5",
+       "Marca blanca / logística 1P",
+       "La plataforma entrega pedidos del canal propio del comercio",
+       "Uber Direct, DoorDash Drive, Instacart Platform",
+       "Propio; margen no publicado"
+      ]
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "waterfall",
+       "title": "A dónde va un viaje de USD 20 en EE.UU.",
+       "unit": "USD por viaje [est.]",
+       "fmt": {
+        "dec": 2,
+        "prefix": "$",
+        "decimal_comma": false
+       },
+       "steps": [
+        {
+         "label": "Paga el\npasajero",
+         "value": 20,
+         "kind": "total",
+         "color": "gray1"
+        },
+        {
+         "label": "Conductor\n(con vehículo)",
+         "value": -11.5
+        },
+        {
+         "label": "Seguro",
+         "value": -2.2
+        },
+        {
+         "label": "Impuestos\ny tasas",
+         "value": -1.3
+        },
+        {
+         "label": "Ingreso neto\nde Uber",
+         "value": 5.0,
+         "kind": "total",
+         "color": "focus"
+        },
+        {
+         "label": "Pagos, soporte\ny marketing",
+         "value": -3.4
+        },
+        {
+         "label": "EBITDA del\nsegmento",
+         "value": 1.6,
+         "kind": "total",
+         "color": "focus"
+        }
+       ]
+      },
+      {
+       "type": "waterfall",
+       "title": "A dónde va un pedido de USD 30 de Delivery",
+       "unit": "USD por pedido [est.]",
+       "fmt": {
+        "dec": 2,
+        "prefix": "$",
+        "decimal_comma": false
+       },
+       "steps": [
+        {
+         "label": "Paga el\ncliente",
+         "value": 30,
+         "kind": "total",
+         "color": "gray1"
+        },
+        {
+         "label": "Comercio\n(neto de comisión)",
+         "value": -18.5
+        },
+        {
+         "label": "Repartidor\ncon propina",
+         "value": -6.0
+        },
+        {
+         "label": "Impuestos\ny tasas",
+         "value": -1.5
+        },
+        {
+         "label": "Ingreso neto\nde Uber",
+         "value": 4.0,
+         "kind": "total",
+         "color": "focus"
+        },
+        {
+         "label": "Pagos, soporte,\nseguro, marketing",
+         "value": -2.8
+        },
+        {
+         "label": "EBITDA del\nsegmento",
+         "value": 1.2,
+         "kind": "total",
+         "color": "focus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "3.1 Economía de cada eslabón: quién gana y quién solo cobra",
+     "paragraphs": [
+      "De un viaje de USD 20, el conductor se lleva USD 11.50 (57%), el seguro comercial USD 2.20 (11%; hasta un tercio de la tarifa en California y Nueva Jersey), impuestos y tasas USD 1.30, y Uber retiene USD 5.00 de ingreso neto (25%). Tras pagos, soporte y marketing quedan **USD 1.60 de EBITDA del segmento, el 8%**. En un pedido de USD 30, el comercio retiene USD 18.50 neto de comisión (62%), el repartidor USD 6.00 (20%), Uber ingresa USD 4.00 (13%) y le quedan USD 1.20 (4%). Las cifras cuadran con lo publicado: Mobility 8.0% y Delivery 3.7% de margen operativo no GAAP sobre reservas en el 3T26, DoorDash 2.7% de EBITDA y 4.7% de beneficio de contribución sobre GOV, los Dashers con ~20% del GOV.",
+      "El reparto de **beneficio** es muy distinto al de **ingresos**. Los conductores y repartidores son ~57% / 20% del pago pero ~0-5% del beneficio económico: fragmentados, sin costo de cambio, con el precio fijado por algoritmo (la paga bruta mediana en EE.UU. subió 4.1% en 2025 mientras las tarifas subían 9.6%). El seguro de auto comercial es ~10-12% de la tarifa y gana ~0: ratios combinados de 105-110% (AM Best). Vehículo y financiación son 15-20% del ingreso y 10-15% del beneficio, con alta intensidad de capital y riesgo de valor residual (Hertz y sus EV en 2024). Los comercios de Delivery retienen 60-65% del pedido con márgenes antes de impuestos de 3-10%: una base grande de beneficio fino, con poder de negociación solo en las cadenas. La publicidad tiene ~80-90% de margen bruto y la captura íntegramente la plataforma. Los desarrolladores de AV tienen hoy ingreso casi nulo y pérdidas profundas: Waymo facturó ~USD 1.57 mil M en 2025 con USD 7.5 mil M de pérdida operativa en Other Bets y levantó USD 16 mil M en febrero de 2026."
+     ]
+    },
+    {
+     "type": "stacked100",
+     "title": "Ingresos de la cadena frente a beneficio de la cadena: quién se queda qué",
+     "unit": "% del total [est.]",
+     "label_width": 150,
+     "rows": [
+      {
+       "label": "Mobility · ingresos",
+       "segments": [
+        {
+         "name": "Plataforma (Uber)",
+         "short": "Uber",
+         "value": 25,
+         "color": "focus"
+        },
+        {
+         "name": "Conductor / repartidor",
+         "short": "Conductor",
+         "value": 57,
+         "color": "gray1"
+        },
+        {
+         "name": "Seguro / comercio",
+         "short": "Seguro",
+         "value": 11,
+         "color": "gray2"
+        },
+        {
+         "name": "Impuestos y tasas",
+         "short": "Imp.",
+         "value": 7,
+         "color": "gray3"
+        }
+       ]
+      },
+      {
+       "label": "Mobility · beneficio",
+       "segments": [
+        {
+         "name": "Plataforma (Uber)",
+         "short": "Uber",
+         "value": 75,
+         "color": "focus"
+        },
+        {
+         "name": "Conductor / repartidor",
+         "short": "Vehículo y financiación",
+         "value": 25,
+         "color": "gray1"
+        }
+       ]
+      },
+      {
+       "label": "Delivery · ingresos",
+       "segments": [
+        {
+         "name": "Plataforma (Uber)",
+         "short": "Uber",
+         "value": 13,
+         "color": "focus"
+        },
+        {
+         "name": "Conductor / repartidor",
+         "short": "Repartidor",
+         "value": 20,
+         "color": "gray1"
+        },
+        {
+         "name": "Seguro / comercio",
+         "short": "Comercio",
+         "value": 62,
+         "color": "gray2"
+        },
+        {
+         "name": "Impuestos y tasas",
+         "short": "Imp.",
+         "value": 5,
+         "color": "gray3"
+        }
+       ]
+      },
+      {
+       "label": "Delivery · beneficio",
+       "segments": [
+        {
+         "name": "Plataforma (Uber)",
+         "short": "Uber",
+         "value": 50,
+         "color": "focus"
+        },
+        {
+         "name": "Conductor / repartidor",
+         "short": "Rep.",
+         "value": 5,
+         "color": "gray1"
+        },
+        {
+         "name": "Seguro / comercio",
+         "short": "Comercio",
+         "value": 45,
+         "color": "gray2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "3.2 Por qué la plataforma captura tanto: cuatro razones y tres cuellos de botella",
+     "paragraphs": [
+      "La plataforma captura un beneficio muy superior a su parte del ingreso porque (i) la liquidez a escala reduce la espera y las millas vacías, (ii) el costo de cambio sube con el empaquetado de Uber One / DashPass, (iii) los algoritmos de precio arbitran una oferta de trabajo fragmentada, y (iv) la regulación (licencias TNC, mínimos de seguro) encarece la entrada de redes nuevas. Es un negocio de software sobre un activo ajeno, y por eso el capex de Uber es 0.6% de las ventas y el FCF supera al beneficio.",
+      "Pero hay tres cuellos de botella que Uber no controla. **El seguro** en EE.UU. es la mayor línea de costo no laboral: subió USD 851 M en 2025 y en California y Nueva Jersey se lleva ~33% de la tarifa; SB 371 bajó el costo por viaje ~21% en la región Oeste en el 1T26 y la dirección habla de 'viento a favor', pero el poder de precio lo tienen los legisladores y los tribunales, no Uber ni las aseguradoras. **La oferta de conductores** es elástica en tiempos normales, pero los pisos salariales (Minnesota, Massachusetts, NYC, Seattle) y la Directiva europea convierten un costo variable en uno regulado. **La propiedad de la tecnología autónoma**: Waymo (~3,500 vehículos, ~500 mil viajes pagados por semana, meta de 1 M a fin de 2026) es el único desarrollador a escala y ha avisado que irá directo en Austin y Atlanta desde enero de 2028. Quien tiene un software de conducción que funciona tiene poder de precio sobre la capa de distribución hasta que un segundo y un tercer proveedor alcancen la paridad; de ahí el portafolio de más de 30 socios de Uber. Y un cuarto, nuevo: **el capital para las flotas**. Una flota de 100 mil vehículos a ~USD 90 mil todo incluido son ~USD 9 mil M de activos, un cuello que favorece a OEM, rentadoras y financistas con balance, no a plataformas sin activos."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Economía por eslabón",
+     "head": [
+      "Eslabón",
+      "Bolsa de ingresos",
+      "Margen EBIT",
+      "Intensidad de capital",
+      "Concentración",
+      "Poder de negociación"
+     ],
+     "rows": [
+      [
+       "Vehículo y financiación",
+       "15-20% de la tarifa (~USD 15-20 mil M sobre las reservas de Uber)",
+       "OEM 5-10%; renta −5% a +8% en el ciclo",
+       "Alta (rotación de activos ~0.5x)",
+       "Moderada",
+       "Bajo frente a la plataforma"
+      ],
+      [
+       "Conductores",
+       "55-60% de la tarifa (~USD 55 mil M); Dashers >USD 20 mil M = 20% del GOV",
+       "~0 beneficio económico",
+       "Vehículo propio",
+       "Fragmentada",
+       "Bajo; sube solo vía regulación"
+      ],
+      [
+       "Seguro",
+       "10-12% de la tarifa en EE.UU.; ~33% en CA/NJ",
+       "Ratio combinado 105-110% → EBIT ≤0-3%",
+       "Capital regulatorio alto",
+       "Moderada",
+       "Alto en traspaso de costos"
+      ],
+      [
+       "Plataforma + demanda",
+       "Mobility 25%; Delivery 13% (neto)",
+       "Mobility 8.0%, Delivery 3.7% de las reservas (3T26); Lyft 2.9%, DoorDash 2.7%, DH 1.8%",
+       "Muy baja (capex <1% de las reservas)",
+       "Duopolio / oligopolio por mercado",
+       "Alto frente a conductores, comercios y pasajeros; disputado frente a los desarrolladores AV"
+      ],
+      [
+       "Comercios (Delivery)",
+       "60-65% del pedido",
+       "3-10% antes de impuestos",
+       "Media",
+       "Fragmentada (cadenas concentradas)",
+       "Bajo (independientes), medio (cadenas)"
+      ],
+      [
+       "Publicidad y membresía",
+       "Uber Ads >USD 2.5 mil M; Instacart 2.9% del GTV",
+       "60-80% incremental [est.]",
+       "Despreciable",
+       "Capturada por la plataforma",
+       "La plataforma la retiene"
+      ],
+      [
+       "Desarrolladores AV",
+       "Waymo ~USD 0.7-0.8 mil M de viajes en 2026e",
+       "Profundamente negativo",
+       "Muy alta (~USD 40 mil de hardware y ~46 mil de opex por auto al año [est.])",
+       "Concentrada (Waymo, Tesla, Baidu)",
+       "Creciente"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "3.3 Cómo se movió el valor y hacia dónde va",
+     "paragraphs": [
+      "**Últimos diez años.** El beneficio pasó de pasajeros y conductores (subsidios; EBITDA ajustado de −USD 2.7 mil M en 2019 con una comisión de Mobility de 21%) a la plataforma (+USD 8.7 mil M en 2025, comisión de 25-30%), mientras el seguro y los pisos salariales se llevaban una porción mayor de la tarifa (el costo de seguro por viaje en EE.UU. subió 50% en los tres años hasta 2024). La comisión de Delivery pasó de 9.5% (2019) a ~19% a medida que escalaban la publicidad y las tarifas al consumidor.",
+      "**Próximos cinco años, tres fuerzas.** (1) La **autonomía** es la mayor: elimina la porción laboral de 57%, y quien controle la utilización decidirá cómo se reparte ese excedente entre el dueño del AV (vehículo y software), el operador de flota y el agregador de demanda. Caso base: AV <5% de los viajes de Uber en 2028, concentrado en ~30 metrópolis de EE.UU. (2) La **regulación** mueve 2-5 puntos de la tarifa entre conductores, aseguradoras y plataforma; SB 371 demuestra que también puede recortar costos. (3) **Publicidad y membresía** (>USD 2.5 mil M con ~80% de margen bruto; Uber One con la mitad de las reservas) son los dólares incrementales más rentables y empujan a Delivery hacia márgenes parecidos a los de Mobility.",
+      "**Lectura estructural.** Uber está ventajosamente colocada en la cadena con conductor humano (escala, paquete, publicidad) y **expuesta** en la cadena autónoma. Si los dueños del vehículo y del software van directos, las capas de trabajo y vehículo (~75% de la tarifa) se convierten en un proveedor integrado con poder de precio, y la comisión de Uber se comprime a una tarifa de agregación de demanda, salvo que aporte utilización y operación de flota que los dueños de AV no puedan replicar. Ganan si la cadena se mueve así: los dueños de software con escala (Waymo, quizá Tesla), los dueños de activos y operadores (Hertz/Oro, Avis, Lucid, Rivian) y las plataformas que empaqueten demanda entre Mobility, Delivery y publicidad. Pierden: los conductores en metrópolis AV, las plataformas de un solo segmento tipo Lyft, las aseguradoras con cartera TNC y los comercios si las comisiones suben."
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "El eslabón de la plataforma tiene 20-25% del ingreso de la cadena pero 70-80% del EBIT de Mobility y ~50% del de Delivery; los márgenes de Uber (8.0% / 3.7%) lideran a todos los pares cotizados.",
+      "El seguro (10-12% de la tarifa en EE.UU., un tercio en CA/NJ) y la paga regulada de los conductores son las únicas líneas de costo que Uber no puede fijar; el viento a favor de 2026 por SB 371 es cíclico, no estructural.",
+      "La autonomía es la única fuerza capaz de invertir el profit pool: Waymo yendo directo en 2028 es la plantilla. La respuesta de Uber (30+ socios y >USD 10 mil M en compromisos) empieza a meter intensidad de capital en un modelo sin activos.",
+      "Publicidad (>USD 2.5 mil M) y Uber One (mitad de las reservas) son los dólares incrementales de mayor margen y la palanca principal para que Delivery supere el 5%.",
+      "Las comisiones reportadas cambian con la contabilidad (Reino Unido: −USD 1.1 mil M de ingresos por trimestre, cero efecto en EBITDA); la monetización se juzga por EBITDA / reservas (5.0% en el 3T26)."
+     ]
+    }
+   ],
+   "verdict": "nuances",
+   "so_what": "El robotaxi reemplaza al conductor, y su dueño va a pedir parte de los USD 5.00 de Uber. Para que Uber capture más de la bolsa debe (a) asegurar oferta autónoma de varios proveedores para que ninguno replique la salida de Waymo, (b) controlar la operación de flota y los datos de utilización (Avomo, Oro, compras a Lucid y Rivian), (c) seguir empujando publicidad y membresía para llevar Delivery por encima del 5%, y (d) usar Uber Direct para amarrar la logística de los comercios antes que DoorDash Drive. Brechas: Uber no publica el gasto total en seguros, la parte del conductor en las reservas, las reservas de Uber Direct, los viajes AV ni el reparto de ingresos con Waymo.",
+   "sources": [
+    "análisis 03 (oct-2026): Uber 10-K 2025, 10-Q 2T26, 8-K 3T26; DoorDash 10-K 2025; Gridwise 2025-26; AM Best 2023-24; NRA 2025; Ridester 2025; Sacra 2026; Alphabet 10-K 2025 (Other Bets)"
+   ]
+  },
+  {
+   "id": "moats",
+   "kicker": "Competitive landscape & moats",
+   "toc": "Competencia y fosos",
+   "title": "Uber es la plataforma más amplia y rentable (5.0% de EBITDA por dólar movido frente a 1.7-3.3%) y el foso es 4/5; los rivales que importan ya son flotas",
+   "lede": "Diez competidores directos, seis perfiles, mapa de posicionamiento, matriz cara a cara y fosos. Datos al 3T26 para Uber, DoorDash, Instacart y Delivery Hero; 2T26 para Lyft y Grab; FY2025 para DiDi y Meituan.",
+   "body": [
+    {
+     "type": "scatter",
+     "title": "Crecimiento frente a rentabilidad (el tamaño de la burbuja = reservas de 12 meses)",
+     "height": 300,
+     "x_name": "Crecimiento",
+     "y_name": "EBITDA / reservas",
+     "size_name": "Reservas 12m",
+     "x_title": "Crecimiento de las reservas a/a, último trimestre (%)",
+     "y_title": "EBITDA ajustado / reservas (%)",
+     "fmt_x": {
+      "dec": 0,
+      "suffix": "%"
+     },
+     "fmt_y": {
+      "dec": 1,
+      "suffix": "%"
+     },
+     "x_min": 12,
+     "x_max": 26,
+     "y_min": 1,
+     "y_max": 5.5,
+     "x_ticks": 7,
+     "y_ticks": 5,
+     "points": [
+      {
+       "label": "Uber",
+       "x": 20,
+       "y": 4.95,
+       "size": 226,
+       "size_label": "USD 226 mil M",
+       "color": "focus"
+      },
+      {
+       "label": "DoorDash*",
+       "x": 23,
+       "y": 3.1,
+       "size": 128,
+       "size_label": "USD 128 mil M",
+       "color": "rival",
+       "anchor": "start",
+       "dy": 22,
+       "dx": 6
+      },
+      {
+       "label": "Lyft",
+       "x": 23.6,
+       "y": 3.25,
+       "size": 20,
+       "size_label": "USD 20 mil M",
+       "anchor": "start",
+       "dy": -12
+      },
+      {
+       "label": "Instacart",
+       "x": 15,
+       "y": 3.25,
+       "size": 41,
+       "size_label": "USD 41 mil M"
+      },
+      {
+       "label": "Grab",
+       "x": 21.5,
+       "y": 2.6,
+       "size": 25,
+       "size_label": "USD 25 mil M",
+       "anchor": "end",
+       "dy": 14
+      },
+      {
+       "label": "Delivery Hero",
+       "x": 14,
+       "y": 1.7,
+       "size": 59,
+       "size_label": "USD ~59 mil M",
+       "color": "third"
+      }
+     ],
+     "note": "*DoorDash sin Deliveroo (+36% reportado). Lyft incluye FreeNow. Meituan no publica GMV y tiene EBITDA negativo (fuera del gráfico)."
+    },
+    {
+     "type": "table",
+     "title": "Los diez competidores directos",
+     "head": [
+      "#",
+      "Empresa",
+      "Ticker",
+      "Últimas reservas / ingresos (USD)",
+      "Modelo",
+      "Geografías",
+      "Dónde se cruza con Uber"
+     ],
+     "rows": [
+      [
+       "1",
+       "DoorDash",
+       "DASH",
+       "GOV 102 mil M (2025); 3T26 +36% (+23% sin Deliveroo); ingresos 13.7 mil M",
+       "Marketplace 3P sin activos; Wolt, Deliveroo",
+       "EE.UU. (#1), Canadá, Europa",
+       "Delivery, publicidad, membresía"
+      ],
+      [
+       "2",
+       "Lyft",
+       "LYFT",
+       "Reservas 18.5 mil M (2025); 2T26 +23% con FreeNow",
+       "Ride-hail sin activos; FreeNow, Gett",
+       "EE.UU., Canadá, 9 países de Europa",
+       "Mobility (#2 EE.UU., ~24% del gasto)"
+      ],
+      [
+       "3",
+       "DiDi",
+       "DIDIY (OTC)",
+       "GTV 62.6 mil M; internacional 14.6 mil M (+28%); ingresos 31.5 mil M",
+       "Ride-hail + superapp 99",
+       "China (dominante), LatAm",
+       "Mobility en LatAm; 99Food. **Uber tiene una participación**"
+      ],
+      [
+       "4",
+       "Grab",
+       "GRAB",
+       "GMV on-demand 22.1 mil M; 2T26 +21%; ingresos 3.4 mil M",
+       "Superapp: movilidad, delivery, fintech",
+       "8 países del Sudeste Asiático",
+       "Mobility + Delivery. **Uber tiene ~13.5%**"
+      ],
+      [
+       "5",
+       "Delivery Hero",
+       "DHER → Uber 87%",
+       "GMV EUR 49.2 mil M (~USD 56 mil M); 3T26 +14%",
+       "Delivery + quick commerce (Dmarts)",
+       "MENA, Europa, LatAm, Corea, Asia",
+       "Delivery; OPA a EUR 41.50, cierre 2S27"
+      ],
+      [
+       "6",
+       "Meituan",
+       "3690.HK",
+       "Ingresos RMB 365 mil M (~USD 51 mil M); pérdida neta RMB 23.4 mil M",
+       "Comercio local integrado; Keeta fuera de China",
+       "China; HK, Golfo, Brasil",
+       "Delivery (Keeta en Golfo y Brasil)"
+      ],
+      [
+       "7",
+       "Instacart",
+       "CART",
+       "GTV ~41 mil M (12m); 3T26 +15%; publicidad ~USD 1.1 mil M",
+       "Marketplace de supermercado + retail media",
+       "EE.UU., Canadá",
+       "Supermercado, publicidad; DoorDash la compra (oct-2026)"
+      ],
+      [
+       "8",
+       "Bolt",
+       "Privada",
+       "Ingresos EUR 2.27 mil M (+14%), primer año en beneficio; ~USD 6.8 mil M de valoración",
+       "Ride-hail (81%), comida, rentas",
+       "50+ países, Europa y África",
+       "Mobility: retador de precio"
+      ],
+      [
+       "9",
+       "inDrive",
+       "Privada",
+       "Reservas 6.4 mil M; ingresos USD 602 M (+31%)",
+       "Tarifa negociada, comisión baja",
+       "LatAm (>50%), CIS, África, Asia",
+       "Mobility en emergentes"
+      ],
+      [
+       "10",
+       "Just Eat Takeaway",
+       "Prosus",
+       "GTV EUR 26.3 mil M (2024, último público)",
+       "Marketplace híbrido / logística",
+       "Reino Unido, Alemania, Países Bajos, Canadá",
+       "Delivery en Europa y Canadá"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "4.1 Perfiles: qué hace cada rival mejor que Uber y qué le falta",
+     "paragraphs": [
+      "**DoorDash** quiere ser el 'sistema operativo del comercio local': restaurantes primero, luego supermercado y retail, publicidad, SevenRooms (reservas y CRM) y Deliveroo (cerrada en octubre de 2025 por ~USD 3.9 mil M); el 29 de octubre de 2026 anunció la compra de Instacart. Fortalezas: liderazgo de categoría en EE.UU., margen neto de ingresos de 13.4% estable mientras el GOV crece 27%, cohortes de DashPass que mejoran con la edad. Debilidades: el beneficio GAAP cayó 30% en el 2T26 por integración y robótica, SBC de 6.6% de los ingresos y capex de 4.4%, y Europa sub-escala frente a Uber + Delivery Hero. Es el único par con una economía de Delivery comparable, y ahora compite en Europa.",
+      "**Lyft** es el #2 de EE.UU. con ~24% del gasto y 30.5 M de usuarios activos récord, FCF de USD 1.1 mil M y sin la distracción de Delivery, pero con un margen EBITDA de solo 2.9% de las reservas y ROIC negativo, porque carga el mismo seguro estadounidense que Uber sobre una quinta parte del volumen y no tiene un volante de membresía ni publicidad. Su respuesta a la autonomía es ser el segundo canal de los desarrolladores: Waymo en Nashville vía Flexdrive, May Mobility en Atlanta, Baidu en Londres. El mercado la trata como una empresa sin futuro frente a los robotaxis y por eso cotiza barata en todo.",
+      "**DiDi** cosecha la movilidad china (GTV RMB 334 mil M, +11%) y reinvierte en 99 (Brasil y México, +28%), con >50 M de usuarios brasileños y 1.5 M de conductores; volvió a pérdidas trimestrales en 2026 por el relanzamiento de 99Food contra Keeta e iFood. **Grab** es la superapp del Sudeste Asiático: primer beneficio neto anual en 2025 (USD 200 M), EBITDA ajustado +54% en el 2T26, fintech creciendo 59%, pero con ARPU limitado por el nivel de ingresos de sus mercados y emisión neta de acciones. **Delivery Hero** es #1 en la mayoría de MENA, Corea y Turquía, con suscripciones en 47% del GMV y EBITDA ajustado de ~EUR 950 M, pero FCF fino (EUR 250 M), GMV creciendo 9-14%, deuda neta de 18x su EBITDA estatutario y Keeta ya #2 en Arabia Saudita. **Meituan** defiende China en una guerra de subsidios contra Alibaba y JD (tres trimestres seguidos en pérdidas) y exporta Keeta: #1 en Hong Kong en un año, Brasil desde diciembre de 2025 con R$5.6 mil M comprometidos a cinco años, y expansión a EAU, Catar y Kuwait."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Entrantes adyacentes y potenciales",
+     "head": [
+      "Entrante",
+      "Posición actual",
+      "Qué dispararía una entrada directa o un cambio de estructura"
+     ],
+     "rows": [
+      [
+       "**Waymo (Alphabet)**",
+       ">500 mil viajes pagados por semana, 14 ciudades, meta de 1 M por semana a fin de 2026; terminó con Uber en Phoenix (jun-2026); app propia en Austin y Atlanta desde ene-2028",
+       "Costo por milla bajo el del conductor humano en una metrópoli; victorias regulatorias para redes autónomas puras (no híbridas)"
+      ],
+      [
+       "**Tesla**",
+       "Robotaxi sin supervisión en Austin, Dallas y Houston; Cybercab sin volante en Austin desde sep-2026; 362 Model Y y 449 Cybercab autorizados en Texas; viajes no publicados",
+       "Flota por encima de los pocos miles y activación de la red de autos de dueños; aprobación de FSD fuera de Texas y Florida"
+      ],
+      [
+       "Amazon (Zoox + supermercado)",
+       "Zoox con ~50 robotaxis en Las Vegas y SF, planta de 10 mil al año, distribución vía Uber en Las Vegas; perecederos el mismo día en 2,300 ciudades; Amazon Now en 30 minutos",
+       "Empaquetar el robotaxi en Prime; incorporar restaurantes a Amazon Now"
+      ],
+      [
+       "Baidu Apollo Go",
+       "22 ciudades, 17 M de viajes acumulados; app propia sin conductor en Dubái (50 → 1,000 vehículos); pilotos en Londres con Uber y Lyft",
+       "Que le permitan operar su app en Europa y el Golfo sin pasar por agregadores"
+      ],
+      [
+       "Walmart y logística propia del retail",
+       "Red de conductores Spark; usa DoorDash para parte del mismo día",
+       "Internalizar la última milla y quitar a Uber y DoorDash como socios de cumplimiento"
+      ]
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "matrix",
+       "title": "Mapa de posicionamiento: amplitud frente a integración de la oferta",
+       "height": 320,
+       "x_range": [
+        0,
+        10
+       ],
+       "y_range": [
+        0,
+        10
+       ],
+       "x_mid": 5,
+       "y_mid": 5,
+       "x_axis": {
+        "title": "Amplitud geográfica y de categorías",
+        "low": "1 país, 1 categoría",
+        "high": "Global, multicategoría"
+       },
+       "y_axis": {
+        "title": "Modelo de oferta",
+        "high": "Integrado (flota propia)",
+        "low": "Agregador sin activos"
+       },
+       "quadrants": {
+        "tl": "Flotas con app propia",
+        "tr": "Integrados globales",
+        "bl": "Agregadores locales",
+        "br": "Agregadores globales"
+       },
+       "legend": [
+        [
+         "Uber",
+         "focus"
+        ],
+        [
+         "Amenaza AV",
+         "rival"
+        ],
+        [
+         "Plataformas",
+         "gray1"
+        ]
+       ],
+       "points": [
+        {
+         "label": "Waymo",
+         "x": 1.0,
+         "y": 8.3,
+         "color": "rival",
+         "tip": "Flota y software propios; app propia en 8 de 10 metrópolis"
+        },
+        {
+         "label": "Tesla",
+         "x": 2.4,
+         "y": 7.7,
+         "color": "rival",
+         "tip": "Fabrica el auto, el software y opera la app"
+        },
+        {
+         "label": "Zoox",
+         "x": 1.2,
+         "y": 7.0,
+         "color": "rival",
+         "tip": "Robotaxi propio; distribución vía Uber en Las Vegas",
+         "dy": 14
+        },
+        {
+         "label": "Meituan / Keeta",
+         "x": 6.5,
+         "y": 7.2,
+         "tip": "Repartidores propios; Keeta exporta el modelo"
+        },
+        {
+         "label": "Delivery Hero",
+         "x": 7.8,
+         "y": 6.4,
+         "color": "third",
+         "tip": "Dmarts con inventario propio; 70 mercados"
+        },
+        {
+         "label": "Grab",
+         "x": 4.2,
+         "y": 6.0,
+         "tip": "Superapp con banco y programas de flota"
+        },
+        {
+         "label": "DoorDash",
+         "x": 6.2,
+         "y": 4.6,
+         "color": "rival",
+         "tip": "Robots Dot; solo delivery; EE.UU. + Europa",
+         "anchor": "end"
+        },
+        {
+         "label": "Uber",
+         "x": 9.0,
+         "y": 4.8,
+         "color": "focus",
+         "r": 11,
+         "tip": "70+ países; viajes, comida, supermercado, freight; comprando AV (Lucid, Rivian)",
+         "anchor": "end",
+         "dy": -12
+        },
+        {
+         "label": "Instacart",
+         "x": 2.0,
+         "y": 3.6,
+         "tip": "Supermercado EE.UU. y Canadá"
+        },
+        {
+         "label": "Lyft",
+         "x": 2.8,
+         "y": 2.6,
+         "tip": "EE.UU. + 9 países; Flexdrive"
+        },
+        {
+         "label": "Bolt",
+         "x": 5.0,
+         "y": 1.8,
+         "tip": "50+ países, ride-hail y comida"
+        },
+        {
+         "label": "DiDi",
+         "x": 6.0,
+         "y": 2.4,
+         "tip": "China + LatAm; 99Food"
+        },
+        {
+         "label": "inDrive",
+         "x": 3.6,
+         "y": 1.0,
+         "tip": "Tarifa negociada, emergentes"
+        }
+       ],
+       "note": "Uber está en el extremo derecho y sube: compra AV y consolida Delivery Hero. DoorDash es el único par con amplitud comparable en Delivery, sin pata de Mobility."
+      },
+      {
+       "type": "moats",
+       "title": "Fosos de Uber: fuerza (0-5) y tendencia",
+       "rows": [
+        {
+         "label": "Agregación de demanda",
+         "score": 5,
+         "trend": "up",
+         "note": "215 M de usuarios al mes en 15,000 ciudades; Uber One con 50 M de miembros y ~50% de las reservas; un usuario de dos productos reserva ~3x"
+        },
+        {
+         "label": "Liquidez local (red de dos lados)",
+         "score": 4,
+         "trend": "down",
+         "note": "40 M de viajes al día; la espera más corta en hora punta. Es la capa que atacan los robotaxis en las ciudades densas"
+        },
+        {
+         "label": "Escala en costos y datos",
+         "score": 4,
+         "trend": "flat",
+         "note": "Gastos operativos de 26% a 18% de los ingresos (2022-25); USD 13.3 mil M en reservas de seguro; 15 años de datos de precio"
+        },
+        {
+         "label": "Distribución para desarrolladores AV",
+         "score": 3,
+         "trend": "flat",
+         "note": ">20 socios y ~700 vehículos sin conductor a fin de 2026; pero el mayor socio se va"
+        },
+        {
+         "label": "Tecnología autónoma propia",
+         "score": 1,
+         "trend": "down",
+         "note": "Vendió ATG a Aurora en 2020 (participación con pérdida latente de USD 802 M en 2025)"
+        },
+        {
+         "label": "Costo de cambio del usuario",
+         "score": 1,
+         "trend": "flat",
+         "note": "Tener Uber, Lyft y Waymo en el teléfono no cuesta nada; Lyft cotiza ~14% por debajo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "4.2 El foso es local, y por eso la autonomía lo ataca donde más duele",
+     "paragraphs": [
+      "La liquidez del ride-hailing es estrictamente **de ciudad**: un pasajero en Austin no gana nada con la densidad de Uber en São Paulo. La capa 'global' es más débil pero real: marca, viajes transfronterizos (aeropuertos), tecnología compartida y la capacidad de empaquetar Delivery y membresía. Por eso sobreviven los campeones locales (DiDi, Grab, Bolt, inDrive) y por eso Uber salió de China, el Sudeste Asiático y Rusia a cambio de participaciones.",
+      "La implicancia para los AV es directa. Si las flotas sustituyen a los conductores independientes, el lado de la oferta de la red local se concentra en pocas contrapartes que pueden integrarse hacia adelante; la salida de Waymo de Phoenix y su aviso para 2028 lo demuestran. La liquidez de conductores de Uber en cada ciudad pasa a importar menos; lo que importa es (a) la agregación de demanda (215 M de usuarios, Uber One), (b) la utilización híbrida (robotaxis en la carga base, humanos en los picos y en las geografías que los AV no sirven; un lunes en Austin tiene el 45% de la demanda de un sábado), que Uber está presionando para convertir en el estándar regulatorio, y (c) ser dueña de flota (Lucid/Nuro, Rivian, >USD 10 mil M). **La durabilidad del foso pasa de 5 (la liquidez de conductores es difícil de replicar) a 3-4** salvo que Uber mantenga suficiente oferta autónoma no exclusiva para no depender de ningún desarrollador.",
+      "**Espacio en blanco:** agregación de oferta AV fuera de EE.UU. (Golfo con WeRide y Baidu; Londres), supermercado y retail en Europa, LatAm y MENA donde DoorDash no está, el delivery suburbano y de ciudades pequeñas en EE.UU. donde la ventaja de DoorDash es menor, y la logística B2B (Uber Direct). **Saturación que destruye retornos:** el delivery en Brasil (iFood ~70-80%, Keeta y 99Food quemando caja y encareciendo a los repartidores en moto; toda la desaceleración de 2 puntos en viajes del 2T26 se atribuyó a Brasil), el comercio local chino, el delivery saudí, y los robotaxis en EE.UU., donde Waymo, Tesla y Zoox construyen flotas paralelas en Austin, Dallas, Houston, Miami y Las Vegas con utilización sub-escala."
+     ]
+    },
+    {
+     "type": "heatmap",
+     "title": "Cara a cara: 1 = débil, 5 = fuerte",
+     "unit": "puntuación propia sobre datos publicados",
+     "label_width": 170,
+     "min": 1,
+     "max": 5,
+     "rows": [
+      "Liquidez y densidad",
+      "Alcance geográfico",
+      "Amplitud de categorías",
+      "Comisión y poder de precio",
+      "Rentabilidad",
+      "Balance",
+      "Alianzas AV",
+      "Programa de membresía",
+      "Negocio de publicidad",
+      "Exposición regulatoria (5 = baja)"
+     ],
+     "cols": [
+      "Uber",
+      "DoorDash",
+      "Lyft",
+      "DiDi",
+      "Grab",
+      "Delivery Hero"
+     ],
+     "values": [
+      [
+       5,
+       5,
+       3,
+       5,
+       4,
+       4
+      ],
+      [
+       5,
+       3,
+       2,
+       3,
+       2,
+       4
+      ],
+      [
+       5,
+       3,
+       1,
+       3,
+       4,
+       3
+      ],
+      [
+       4,
+       4,
+       3,
+       3,
+       4,
+       3
+      ],
+      [
+       5,
+       4,
+       2,
+       2,
+       3,
+       2
+      ],
+      [
+       3,
+       4,
+       3,
+       4,
+       4,
+       2
+      ],
+      [
+       5,
+       3,
+       3,
+       3,
+       3,
+       1
+      ],
+      [
+       5,
+       4,
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       4,
+       4,
+       1,
+       2,
+       3,
+       3
+      ],
+      [
+       2,
+       3,
+       2,
+       2,
+       3,
+       3
+      ]
+     ],
+     "scale_label": "Balance de Uber: 3 por el puente de EUR 14.2 mil M para Delivery Hero; publicidad de DoorDash: duplicó anunciantes; DH: suscripciones en 47% del GMV."
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "Uber tiene la red más amplia y rentable y está consolidando: Delivery Hero eleva los mercados con dos productos de 34 a 58 y las reservas pro forma a USD 236 mil M, pero añade ~EUR 14 mil M de deuda puente contra USD 10 mil M de caja.",
+      "Los AV son a la vez foso de distribución y principal riesgo de largo plazo: >20 socios hacen de Uber la capa de demanda por defecto, pero la salida de Waymo de Phoenix y su app de 2028 muestran que el mayor proveedor quiere desintermediar.",
+      "La comisión es estable donde Uber es #1 y está bajo presión donde no lo es: Brasil muestra que una guerra de subsidios puede resetear el costo de la oferta en moto en dos trimestres.",
+      "DoorDash es el único par con economía de Delivery comparable y ahora compite en Europa vía Deliveroo y Wolt; Instacart y Amazon hacen del supermercado en EE.UU. el subsegmento más disputado.",
+      "La regulación es un catalizador 2026-27, no una cola: la Directiva europea, Massachusetts y las reglas de redes AV híbridas frente a puras moverán el costo de la oferta en porcentajes de dos dígitos bajos en los mercados afectados."
+     ]
+    }
+   ],
+   "verdict": "supports",
+   "so_what": "La ventaja por dólar movido es grande y lleva diez trimestres ampliándose (de 3.7% a 5.0%), y ningún par combina escala y margen. El matiz es que el foso que importa para 2030 no es el de hoy (liquidez de conductores) sino el de mañana (agregación de demanda para flotas que no tienen marca), y en las metrópolis de EE.UU. donde Waymo o Tesla operen con app propia la durabilidad baja de 4 a 3. Brechas: Uber no publica el conteo actualizado de Uber One más allá de 50 M ni la publicidad por segmento; las flotas y la economía unitaria de Waymo, Tesla y Zoox salen de prensa y rastreadores, no de cuentas auditadas.",
+   "sources": [
+    "análisis 04 (oct-2026): Uber 8-K y 10-Q 2T26 y 3T26, 10-K 2025, 8-K de la OPA (16-jul-2026); Lyft, DoorDash, Instacart 8-K; Grab 6-K; Delivery Hero H1 y 3T26; DiDi y Meituan FY2025; Prosus; Bloomberg Law; Electrek; Electrive; SCMP; Reuters (Bolt); peers_kpi.json y peers_fin.json"
+   ]
+  },
+  {
+   "id": "structure",
+   "kicker": "Industry structure",
+   "toc": "Estructura de la industria",
+   "title": "Mobility es más atractiva que Delivery (7 frente a 5 sobre 10): duopolios que subieron tarifas 7-10% anual; la variable es el poder del proveedor autónomo",
+   "lede": "Cinco fuerzas de Porter (1 = presión débil sobre el beneficio de la industria, 10 = la más fuerte), ciclo de vida, consolidación, poder de precio, ciclicidad y regulación, para el ride-hailing y el delivery por plataforma fuera de China.",
+   "body": [
+    {
+     "type": "heatmap",
+     "title": "Cinco fuerzas de Porter: presión sobre la plataforma",
+     "unit": "1 = baja · 10 = alta",
+     "label_width": 190,
+     "min": 1,
+     "max": 10,
+     "rows": [
+      "Poder de los proveedores",
+      "Poder de los compradores",
+      "Rivalidad",
+      "Sustitutos",
+      "Nuevos entrantes"
+     ],
+     "cols": [
+      "Mobility hoy",
+      "Mobility con oferta AV concentrada",
+      "Delivery"
+     ],
+     "values": [
+      [
+       6,
+       8,
+       5
+      ],
+      [
+       5,
+       5,
+       7
+      ],
+      [
+       5,
+       6,
+       7
+      ],
+      [
+       5,
+       5,
+       6
+      ],
+      [
+       4,
+       7,
+       6
+      ]
+     ],
+     "scale_label": "Atractivo total: Mobility 7/10 · Delivery 5/10. La columna del medio es un escenario [est.]: 2-3 desarrolladores con la mayor parte de las flotas listas."
+    },
+    {
+     "type": "text",
+     "heading": "5.1 Las cinco fuerzas, con evidencia",
+     "paragraphs": [
+      "**Proveedores (Mobility 6, subiendo a 8; Delivery 5).** Los conductores son elásticos y multi-app: la paga bruta mediana en EE.UU. subió solo 4.1% en 2025 mientras las tarifas subían 9.6% (Gridwise, 500 mil conductores), ~50% de los conductores de Uber y >55% de los de Lyft usan varias apps, y Uber reporta oferta récord. Pero los pisos regulados quitan elasticidad en ciudades clave: NYC USD 1.283 por milla + 0.681 por minuto desde marzo de 2026, repartidores USD 22.13 por hora desde abril, Massachusetts USD 32.50 por hora; convierten el trabajo en un costo cuasi indexado en ~10-15% de las reservas de EE.UU. Las aseguradoras de auto comercial son concentradas, deficitarias e inflacionarias (ratios combinados de 105-110%; reservas de Uber +27% en 2025), aunque el traspaso ha funcionado y en 2026 el seguro es viento a favor. **El proveedor nuevo de alto poder es el desarrollador de AV**: Waymo hace >500 mil viajes pagados por semana con su propia app en todas partes salvo Austin y Atlanta, y en 2028 también ahí. Un solo proveedor con ventaja de costo puede saltarse al agregador: 8-9 si Waymo y Tesla escalan directo al consumidor, 3-4 si los >USD 10 mil M en financiación de flota y los >20 socios de Uber mantienen a los desarrolladores dependientes de su demanda y su operación.",
+      "**Compradores (Mobility 5; Delivery 7).** El 60% de los pasajeros encuestados dice que redujo su uso por precio en 2025 (+17 pp), Lyft cotiza ~14% por debajo en viajes comparables, y aun así Uber creció Mobility 20% cc en el 2T26: el costo de cambio es una descarga y la membresía es el candado. En Delivery el multi-homing es mayor (DoorDash, Uber Eats e Instacart en el mismo teléfono), las promociones son la herramienta de retención y el EBITDA es solo 3.7% de las reservas: el comprador captura la mayor parte del excedente. Los comercios tienen topes permanentes a las comisiones de 15% en NYC y San Francisco y márgenes de 3-10%, así que no pueden absorber más comisión.",
+      "**Rivalidad (Mobility 5; Delivery 7).** En EE.UU. Mobility es un duopolio disciplinado desde 2022: Uber ~75% / Lyft ~25%, ambos han subido precios por encima del IPC tres años seguidos y Lyft creció 23% en el 2T26 sin guerra de cuota. En Europa el mercado está fragmentado pero es racional (Bolt, FreeNow, licencias de TfL). En Delivery la rivalidad es intensa donde hay un tercer jugador con financiación: en Brasil iFood tiene ~80% y Keeta y 99Food ofrecen cupones de hasta R$250 y comisión cero a los comercios; Keeta tomó 10% de Arabia Saudita en cinco meses. En EE.UU. DoorDash ~65% / Uber Eats ~25% con promociones elevadas pero márgenes en expansión para ambos: 'competitiva pero racional'.",
+      "**Sustitutos (5; 6).** El auto propio y el transporte público limitan el precio en el margen (el transporte público de EE.UU. está en 85-90% de 2019). **El sustituto estructural es la app de robotaxi directa al consumidor**: Waymo tiene 15-16% de las reservas de ride-hailing de SF a través de su propia app. Si los AV llegan a 8-12% de los viajes de EE.UU. en 2030 y la mayoría es directa, los agregadores pierden ~5-10% de las reservas de Mobility de EE.UU. En Delivery, el pedido directo (Domino's, Chipotle), el retiro en tienda y la entrega del propio minorista (Walmart, Amazon Fresh) son creíbles. **Entrantes (4 humano / 7 AV; 6).** El capital y las licencias son barreras reales (TfL, tope de vehículos de la TLC de Nueva York congelado desde 2018, USD 12.5 mil M de reservas de seguro); los intentos de entrada con conductor fracasaron en los mercados desarrollados. La entrada AV es distinta: Tesla, Waymo y Zoox entran como operadores integrados. En Delivery, las plataformas chinas con caja (Keeta, 99Food) ganaron cuota rápido en Brasil y el Golfo; la respuesta de Uber es M&A (Delivery Hero), no precio."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ciclo de vida por segmento y región",
+     "head": [
+      "Segmento / región",
+      "Etapa",
+      "Evidencia"
+     ],
+     "rows": [
+      [
+       "Mobility EE.UU., Reino Unido, UE, Australia",
+       "**Crecimiento tardío → madurez temprana**",
+       "Reservas +17-20% frente a PIB nominal ~5%; márgenes al alza (8.0%); capex ligero; M&A complementario (FreeNow EUR 175 M)"
+      ],
+      [
+       "Mobility LatAm e India",
+       "**Crecimiento**",
+       "Viajes >20%; inDrive y 99 ganando; penetración baja; falta de conductores fuera de EE.UU. citada en el 3T26"
+      ],
+      [
+       "Delivery EE.UU. y Reino Unido",
+       "**Crecimiento, consolidándose**",
+       "GOV +23-36%; márgenes 2.7-4%; M&A grande (Deliveroo USD 3.7 mil M, Instacart, Delivery Hero 14.8 mil M)"
+      ],
+      [
+       "Delivery UE",
+       "**Maduro / consolidándose**",
+       "GTV orgánico de JET plano 2023-25; Delivery Hero vende 14 mercados; multa de la CE de EUR 329 M"
+      ],
+      [
+       "Delivery Brasil y Golfo",
+       "**Re-entrando en crecimiento vía subsidios**",
+       "Keeta y 99Food desde 2025-26; iFood (~80%) bajo ataque"
+      ],
+      [
+       "Ride-hail autónomo",
+       "**Emergente**",
+       ">500 mil viajes por semana de Waymo frente a ~4,000 M de viajes por trimestre de Uber; escenarios 2030 de 4-6% / 8-12% / 18-25%"
+      ]
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "columns",
+       "title": "Poder de precio: tarifa de ride-hailing en EE.UU. frente al IPC",
+       "unit": "variación anual, %",
+       "height": 220,
+       "x": [
+        "2023",
+        "2024",
+        "2025"
+       ],
+       "fmt": {
+        "dec": 1,
+        "suffix": "%"
+       },
+       "labels": "all",
+       "series": [
+        {
+         "name": "Tarifa de ride-hailing (Gridwise)",
+         "color": "focus",
+         "values": [
+          7.6,
+          7.2,
+          9.6
+         ]
+        },
+        {
+         "name": "IPC de EE.UU. (BLS)",
+         "color": "gray1",
+         "values": [
+          4.1,
+          2.9,
+          2.9
+         ]
+        },
+        {
+         "name": "Paga bruta del conductor por viaje",
+         "color": "gray2",
+         "values": [
+          null,
+          null,
+          3.6
+         ]
+        }
+       ],
+       "note": "Las plataformas traspasaron íntegros el seguro y los mínimos de pago; la comisión de Mobility subió ~10 pp en cinco años (económica ~20-22%)."
+      },
+      {
+       "type": "table",
+       "title": "Consolidación: la regulación ya es la restricción",
+       "head": [
+        "Año",
+        "Operación",
+        "Valor",
+        "Resultado"
+       ],
+       "rows": [
+        [
+         "2019-21",
+         "Uber / Careem, Postmates, Drizly",
+         "USD 3.1 / 2.65 / 1.1 mil M",
+         "Aprobadas; Drizly cerrada en 2024"
+        ],
+        [
+         "2022",
+         "DoorDash / Wolt",
+         "~EUR 7 mil M",
+         "Aprobada"
+        ],
+        [
+         "2024",
+         "Uber / Foodpanda Taiwán",
+         "USD 950 M",
+         "**Bloqueada** (TFTC, >90% combinado)"
+        ],
+        [
+         "2025",
+         "Prosus / Just Eat Takeaway",
+         "EUR 4.1 mil M",
+         "Aprobada con condición"
+        ],
+        [
+         "2025",
+         "DoorDash / Deliveroo",
+         "USD 3.7 mil M",
+         "Cerrada (2-oct-2025)"
+        ],
+        [
+         "2025",
+         "Grab / Trans-cab",
+         "~SGD 100 M",
+         "**Abandonada** (CCCS)"
+        ],
+        [
+         "oct-2026",
+         "DoorDash / Instacart",
+         "USD 65 por acción",
+         "Anunciada"
+        ],
+        [
+         "nov-2026",
+         "**Uber / Delivery Hero**",
+         "EUR 41.50, USD 14.8 mil M",
+         "**87.1% aceptado**; 14 mercados pre-vendidos; cierre 2S27"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "5.2 Consolidación, precio, ciclo y regulación",
+     "paragraphs": [
+      "**La concentración sube en Delivery y es estable en Mobility.** En EE.UU. el delivery queda con dos jugadores a escala, y Europa pasa de cinco a tres (DoorDash/Wolt/Deliveroo, Prosus/JET, Uber/Delivery Hero). Los márgenes siguieron: el EBITDA de Delivery pasó de negativo (2020-21) a 2.7-4% del GOV (2025-26), y los precios de los viajes en EE.UU. superaron al IPC tres años seguidos. Los reguladores son ahora la restricción vinculante: TFTC, CCCS y la CE han bloqueado o condicionado una operación cada uno desde 2024, y un cierre en el 2S27 para Delivery Hero señala una revisión de Fase II.",
+      "**Poder de precio.** Las plataformas fijan el precio (tarifas algorítmicas por adelantado), con Uber como líder de precio en EE.UU. y Lyft ~14% por debajo. La comisión de Mobility subió ~10 pp en cinco años (de ~20% en 2021 a 30.5% reportada en 2025, ~20-22% económica sin el seguro traspasado); en Delivery se estancó (~19% Uber, 13.5% DoorDash plano) y la monetización crece por publicidad (>USD 2.5 mil M) y membresía. **La expansión de comisión en Mobility está en buena medida hecha**; la que viene es por mezcla y servicios adyacentes.",
+      "**Ciclicidad.** En el COVID las reservas de Mobility cayeron ~75% a/a en el 2T20 mientras Delivery más que duplicó: los dos segmentos se cubren frente a shocks de movilidad, no frente a shocks de ingreso. En la inflación de 2022-23 el delivery europeo desaceleró a un dígito mientras DoorDash seguía >20%: el hábito persiste en las cohortes de mayores ingresos. Mobility tiene una beta de ~1.2-1.5x al PIB en viajes y Delivery ~0.8x en pedidos; los márgenes son más cíclicos que los ingresos porque las promociones suben y las comisiones bajan cuando la demanda afloja.",
+      "**Regulación.** Converge en 'pisos de pago indexados + estatus de contratista' (Prop 22 confirmada en California, Massachusetts, Washington, NYC, Seattle): sube costos pero elimina el riesgo de cola de la reclasificación y atrinchera a los incumbentes con escala. La excepción es la Directiva europea 2024/2831 (transposición el 2 de diciembre de 2026; presunción refutable de empleo), que podría subir el costo laboral 15-30% en los estados que la apliquen de forma amplia (precedente de la Ley Rider española). El permiso a los AV (CPUC/DMV en California, SB 2807 en Texas, Arizona permisivo, Nueva York y Boston sin marco) determina dónde puede escalar el robotaxi directo al consumidor."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Atractivo de la industria y dónde está Uber",
+     "head": [
+      "",
+      "Mobility",
+      "Delivery"
+     ],
+     "rows": [
+      [
+       "Puntuación (1-10)",
+       "**7**",
+       "**5**"
+      ],
+      [
+       "EBITDA / reservas estructuralmente sostenible",
+       "7-9% (Uber 8.0%, Grab 8.7%; Lyft 2.9% muestra la brecha de escala)",
+       "3-5% (Uber 3.7%, DoorDash 2.7-3.1%, Delivery Hero 1.8%, Grab 0.2%)"
+      ],
+      [
+       "Retorno estructural sobre el capital",
+       "Muy alto (sin activos, capital circulante negativo); cae si Uber es dueña de flotas AV",
+       "Alto pero dependiente de promociones; ROIC comprimido por el goodwill de M&A"
+      ],
+      [
+       "Por qué",
+       "Duopolios, precios racionales, traspaso probado; los AV son la única fuerza capaz de resetear la estructura",
+       "Poder del comprador y del comercio, topes a comisiones, entrantes con caja, márgenes finos"
+      ],
+      [
+       "Uber frente a la industria",
+       "Líder de precio en EE.UU.; convierte 4.5-5.0% de las reservas en EBITDA frente a 1.8-2.9% de los pares con escala; la mayor exposición al poder del proveedor AV del grupo",
+       "#1 o #2 fuera de EE.UU.; #2 lejano en EE.UU."
+      ]
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "Mobility es estructuralmente más atractiva que Delivery (7 frente a 5): duopolios disciplinados y traspaso íntegro de la inflación de seguros y pisos salariales subieron las tarifas de EE.UU. por encima del IPC tres años seguidos.",
+      "La fuerza decisiva para 2026-30 es el poder del proveedor y entrante AV: la salida de Waymo de Uber en Austin y Atlanta (ene-2028) y su app propia en 8 de 10 metrópolis muestran que el desarrollador prefiere ir directo; la defensa de Uber es financiar flota y agregar demanda, no la exclusividad.",
+      "La concentración en Delivery sube (Deliveroo, JET, Instacart, Delivery Hero) y los márgenes la siguen, pero los reguladores ya bloquean o condicionan operaciones y los entrantes chinos con caja reabren guerras de precio en Brasil y el Golfo.",
+      "La expansión de comisión en Mobility está casi completa (30.5% reportada, ~20-22% económica); la monetización futura viene de publicidad, membresía y mezcla.",
+      "La regulación converge en 'pisos de pago indexados + contratista', que sube costos pero atrinchera a los incumbentes con escala; la Directiva europea es el único evento de riesgo estructural."
+     ]
+    }
+   ],
+   "verdict": "nuances",
+   "so_what": "La estructura sostiene márgenes de 7-9% en Mobility y 3-5% en Delivery, y el caso base de la tesis (7.7% y 4.8% en 2030) cae dentro de esas bandas. El matiz es la columna central del mapa de Porter: si dos o tres desarrolladores controlan la oferta autónoma, el poder del proveedor pasa de 6 a 8 y Mobility empieza a parecerse a Delivery. Brechas: no hay serie auditada de cuotas; Uber no publica la comisión económica de Mobility ni la intensidad promocional de Delivery; los borradores de transposición de Alemania, Francia, Italia y Países Bajos no estaban disponibles.",
+   "sources": [
+    "análisis 05 (oct-2026): Gridwise 2024-26; BLS; NYC TLC y DCWP 2026; Seattle OLS; AG de Massachusetts 2024; Uber 10-K 2025 y calls 2T26-3T26; Lyft 10-Q; APTA 2025; TFTC, CCCS, CE 2024-26; Linklaters y Littler sobre la Directiva UE; CADE; DoorDash (29-oct-2026); Uber (27-nov-2026)"
+   ]
+  },
+  {
+   "id": "trends",
+   "kicker": "Structural trends",
+   "toc": "Tendencias estructurales",
+   "title": "Las tendencias que ya pesan en el resultado son favorables; la única que cambia el modelo, el robotaxi con app propia, pesa desde 2028 en diez metrópolis",
+   "lede": "Once tendencias con magnitud, calendario y confianza; ganadores y perdedores; escenarios de adopción autónoma a 2030; línea de tiempo y los indicadores que hay que seguir cada trimestre.",
+   "body": [
+    {
+     "type": "matrix",
+     "title": "Mapa de tendencias: certeza frente a impacto en el beneficio de Uber a 2030",
+     "height": 320,
+     "x_range": [
+      0,
+      10
+     ],
+     "y_range": [
+      0,
+      10
+     ],
+     "x_mid": 5,
+     "y_mid": 5,
+     "x_axis": {
+      "title": "Certeza (dirección y ritmo)",
+      "low": "Baja",
+      "high": "Alta"
+     },
+     "y_axis": {
+      "title": "Impacto en el EBITDA de Uber",
+      "high": "Alto",
+      "low": "Bajo"
+     },
+     "quadrants": {
+      "tl": "Vigilar: alto impacto, incierto",
+      "tr": "Ya en el precio: alto impacto, cierto",
+      "bl": "Ruido",
+      "br": "Viento de cola conocido"
+     },
+     "legend": [
+      [
+       "Favorable a Uber",
+       "focus"
+      ],
+      [
+       "Desfavorable",
+       "rival"
+      ],
+      [
+       "Neutral / depende",
+       "gray1"
+      ]
+     ],
+     "points": [
+      {
+       "label": "AV con app propia (Waymo, Tesla)",
+       "x": 4.2,
+       "y": 9.2,
+       "color": "rival",
+       "tip": "Impacto alto en 10 metrópolis; ritmo incierto"
+      },
+      {
+       "label": "AV vía agregador (Uber como demanda)",
+       "x": 4.6,
+       "y": 7.2,
+       "color": "focus",
+       "tip": ">20 socios, ~700 vehículos a fin de 2026",
+       "anchor": "start",
+       "dy": 14
+      },
+      {
+       "label": "Directiva europea (presunción de empleo)",
+       "x": 5.6,
+       "y": 6.4,
+       "color": "rival",
+       "tip": "Transposición 2-dic-2026; impacto 2027-28"
+      },
+      {
+       "label": "Publicidad >USD 2.5 mil M",
+       "x": 9.0,
+       "y": 7.0,
+       "color": "focus",
+       "tip": "+~50% a/a; ~20% del EBITDA 2026",
+       "anchor": "end"
+      },
+      {
+       "label": "Membresía (Uber One 50 M)",
+       "x": 8.8,
+       "y": 6.0,
+       "color": "focus",
+       "tip": "~50% de las reservas; >70% de Delivery",
+       "anchor": "end"
+      },
+      {
+       "label": "Supermercado y retail (USD 15 mil M, +40%)",
+       "x": 8.2,
+       "y": 4.8,
+       "color": "focus",
+       "tip": "Duplica el TAM de Delivery; diluye margen al inicio",
+       "anchor": "end"
+      },
+      {
+       "label": "Alivio del seguro (2026)",
+       "x": 7.4,
+       "y": 4.0,
+       "color": "focus",
+       "tip": "Costo por viaje -5%; se recicla en tarifas",
+       "anchor": "end"
+      },
+      {
+       "label": "Pisos de pago en ciudades de EE.UU.",
+       "x": 8.6,
+       "y": 3.2,
+       "color": "gray1",
+       "tip": "Traspasados íntegros a la tarifa",
+       "anchor": "end"
+      },
+      {
+       "label": "Guerras de subsidio (Brasil, Golfo)",
+       "x": 7.0,
+       "y": 2.6,
+       "color": "rival",
+       "tip": "LatAm es 4% de los ingresos"
+      },
+      {
+       "label": "Agentes de IA (ChatGPT, Gemini)",
+       "x": 2.4,
+       "y": 3.6,
+       "color": "gray1",
+       "tip": "Riesgo de desintermediación del descubrimiento"
+      },
+      {
+       "label": "Electrificación de flotas",
+       "x": 6.8,
+       "y": 1.2,
+       "color": "gray1",
+       "tip": "Bajo impacto directo; acceso a ciudades"
+      },
+      {
+       "label": "Aranceles a AV chinos",
+       "x": 4.0,
+       "y": 1.8,
+       "color": "gray1",
+       "tip": "Encarece el robotaxi en EE.UU.; favorece al agregador fuera",
+       "anchor": "start"
+      }
+     ],
+     "note": "Posiciones de juicio propio sobre la evidencia de la tabla siguiente. La esquina superior izquierda es la que decide la tesis."
+    },
+    {
+     "type": "table",
+     "title": "Inventario de tendencias (evidencia al 3T26)",
+     "head": [
+      "#",
+      "Tendencia",
+      "Evidencia",
+      "Magnitud para Uber",
+      "Cuándo",
+      "Confianza"
+     ],
+     "rows": [
+      [
+       "1",
+       "**Comercialización de robotaxis**",
+       "Waymo >500 mil viajes pagados/semana, ~3,500 vehículos, 14 ciudades, meta 1 M/semana a fin de 2026; Tesla 39 vehículos sin supervisión verificados, Cybercab en producción; Zoox en Las Vegas; Baidu 22 ciudades; Pony ~2,000 y WeRide ~1,800 robotaxis. Costo/milla Waymo ~USD 1.43 → 1.00-1.08 con la 6ª generación [est.]",
+       "La mayor variable estructural: 15-16% de las reservas de ride-hailing de SF, ~1% de los viajes de EE.UU.",
+       "Visible ya; impacto a escala 2028-31",
+       "Alta en dirección, media en ritmo"
+      ],
+      [
+       "2",
+       "**Clasificación y pisos de pago**",
+       "Directiva UE: plazo 2-dic-2026, ningún estado transpuesto en jul-2026, Italia la más avanzada; NYC +3.4% desde mar-2026; Seattle, Minnesota, Massachusetts USD 32.50/h",
+       "Comprime el margen local 50-150 pb pero se traspasa; la presunción europea es el riesgo de cola (Delivery)",
+       "Visible (EE.UU.); UE 1-3 años",
+       "Alta (EE.UU.), media (UE)"
+      ],
+      [
+       "3",
+       "**Inflación del seguro de auto comercial**",
+       "Reservas USD 12.5 mil M a dic-2025 (+27%), 13.3 mil M a jun-2026; gasto +851 M en 2025. Alivio 2026: SB 371 en California, costo por viaje -5% a/a [est.]",
+       "~10-12% de la tarifa de EE.UU.; cada 10% de costo/milla ≈ 1-2 puntos de comisión",
+       "Visible; moderándose",
+       "Alta"
+      ],
+      [
+       "4",
+       "**Publicidad y membresía**",
+       "Publicidad >USD 2.5 mil M anualizados (+~50%); Uber One 50 M de miembros (+50%), >70% de las reservas de Delivery",
+       "Publicidad con ~90% de margen incremental ≈ 20% del EBITDA 2026; la membresía sube frecuencia y baja margen bruto",
+       "Visible",
+       "Alta"
+      ],
+      [
+       "5",
+       "**Supermercado y retail**",
+       "Reservas anualizadas USD 15 mil M, +~40%; DoorDash crece fuerte en supermercado; Instacart y Amazon escalados",
+       "Duplica el TAM de Delivery; dilutivo al margen los primeros años",
+       "Visible; escala rentable 1-3 años",
+       "Alta / media"
+      ],
+      [
+       "6",
+       "**Electrificación**",
+       "15.3% de las millas eléctricas en Europa; 9.1% en EE.UU. y Canadá, cayendo en 2025-26 al perderse los créditos; metas 2030 fuera de alcance según Uber",
+       "Bajo impacto directo; importa para el acceso a ciudades (ULEZ)",
+       "3-5 años+",
+       "Alta"
+      ],
+      [
+       "7",
+       "**Demanda urbana: viajes, aeropuertos, empresas**",
+       "3.9 mil M de viajes en el 2T26 (+18%), 215 M de usuarios en el 3T26; Uber for Business ~USD 9 mil M; 1 de cada 4 tramos de aeropuerto",
+       "Motor del volumen; el crecimiento ya es penetración y frecuencia, no reapertura",
+       "Visible",
+       "Alta"
+      ],
+      [
+       "8",
+       "**Superapp y venta cruzada**",
+       "Uber One cubre Mobility y Delivery; DoorDash + Deliveroo; Grab y Meituan muestran que el paquete sube frecuencia",
+       "Baja el CAC, sube el LTV; consolida la ventaja de dos lados",
+       "Visible",
+       "Media"
+      ],
+      [
+       "9",
+       "**Agentes de IA y pedidos desde la búsqueda**",
+       "ChatGPT integrado con DoorDash, Uber Eats e Instacart (oct-2025); Gemini automatiza tareas con Uber (mar-2026)",
+       "Efecto medido bajo; riesgo de que la demanda nazca fuera de la app y caiga el rendimiento publicitario",
+       "1-3 años",
+       "Baja"
+      ],
+      [
+       "10",
+       "**Exportación de AV chinos y aranceles**",
+       "Waymo 6ª gen fabricada por Zeekr con >100% de arancel; Baidu, Pony y WeRide escalan en Golfo y Europa con Uber como socio de demanda",
+       "Encarece el capex del robotaxi en EE.UU.; favorece al agregador fuera de EE.UU.",
+       "1-3 años",
+       "Media"
+      ],
+      [
+       "11",
+       "**Habilitación regulatoria de los AV**",
+       "Exención NHTSA a Zoox; ~33 ciudades de EE.UU. con servicio AV en 2026 [est.]; TX, AZ, FL, GA, NV permisivos; CA y NY lentos",
+       "Marca el ritmo de la tendencia 1",
+       "Visible",
+       "Media"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "6.1 Lo que ya está en los números y lo que todavía no",
+     "paragraphs": [
+      "Cuatro tendencias explican la expansión de margen de 3.7% a 5.0% de las reservas en diez trimestres, y las cuatro son favorables y de alta confianza: la publicidad (>USD 2.5 mil M, casi toda margen), la membresía (la mitad de las reservas y más del 70% de Delivery vienen de miembros, que piden ~3x más), el supermercado (que añade frecuencia a la misma base de usuarios) y el giro del seguro de viento en contra a viento a favor en 2026. Ninguna de ellas es una apuesta: están en el 10-Q y la dirección las ha guiado. Lo que sí es nuevo en el 3T26 es que Uber está reciclando parte del alivio del seguro en tarifas más bajas (Mobility creció +17% cc, dos puntos menos que en el 2T26, con la dirección citando inversión en productos de bajo precio y en Brasil), lo que significa que el margen incremental de Mobility ya no sube por esta vía.",
+      "Las tendencias que **no** están en los números son dos, y van en direcciones opuestas. La primera es el robotaxi con app propia: hoy los AV son <0.5% de los viajes de Uber y ~1% de los viajes de ride-hailing de EE.UU., así que ni la amenaza ni la oportunidad aparecen aún en el resultado; aparecerán en 2028-30, y de forma concentrada en las diez metrópolis que Waymo y Tesla hayan mapeado. La segunda es la Directiva europea, cuya transposición nacional ninguna de las grandes economías había completado a mediados de 2026; su costo es 2027-28 y recae sobre Delivery más que sobre Mobility.",
+      "La lectura secular frente a cíclica importa para el múltiplo: son estructurales la curva de costo de los AV (sensores de USD 100 mil a <20 mil), el desplazamiento de la monetización de la comisión hacia publicidad y membresía, los pisos de pago (un trinquete que rara vez se revierte) y el supermercado como segunda pata de Delivery. Son cíclicos o transitorios el pico del seguro de 2022-25, la reapertura pospandemia (terminada: el crecimiento de 2026 es frecuencia y penetración, con usuarios +16%), la holgura actual del mercado laboral que mantiene bajos los incentivos a conductores, y el efecto cambiario."
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "table",
+       "title": "Desarrolladores de AV: quién depende de Uber",
+       "head": [
+        "Desarrollador",
+        "Escala (2026)",
+        "Canal",
+        "Lectura"
+       ],
+       "rows": [
+        [
+         "**Waymo**",
+         ">500 mil viajes/sem; ~3,500 veh.; 14 ciudades",
+         "App propia; Uber solo en Austin y Atlanta hasta ene-2028",
+         "**No necesita a Uber** donde mapea"
+        ],
+        [
+         "**Tesla**",
+         "39 veh. sin supervisión; Cybercab en producción",
+         "App propia",
+         "No necesita; escala aún por probar"
+        ],
+        [
+         "Zoox (Amazon)",
+         "~50 veh. Las Vegas y SF",
+         "App propia + Uber en Las Vegas",
+         "Mixto"
+        ],
+        [
+         "Baidu Apollo Go",
+         "22 ciudades; >23 M viajes acumulados",
+         "App propia en China y Dubái; Uber y Lyft en Europa",
+         "Depende fuera de China"
+        ],
+        [
+         "Pony.ai",
+         "~2,000 veh.; >2,000 contratados con Uber",
+         "Uber (Europa, Golfo)",
+         "**Depende**"
+        ],
+        [
+         "WeRide",
+         "~1,800 robotaxis",
+         "Uber (Abu Dabi, Dubái, Riad)",
+         "**Depende**"
+        ],
+        [
+         "Nuro + Lucid",
+         "≥20 mil veh. comprometidos",
+         "Uber financia e integra",
+         "**Depende**"
+        ],
+        [
+         "Rivian",
+         "10 mil R2 para 2028 (SF, Miami); opción a 40 mil",
+         "Uber, USD 1.25 mil M",
+         "**Depende**"
+        ],
+        [
+         "Momenta, Avride, May, Volkswagen",
+         "Pilotos",
+         "Uber (y Lyft)",
+         "Dependen"
+        ]
+       ]
+      },
+      {
+       "type": "hbar",
+       "title": "Cuota autónoma de los viajes de ride-hailing de EE.UU. en 2030 (escenarios)",
+       "unit": "% de los viajes",
+       "label_width": 150,
+       "fmt": {
+        "dec": 0,
+        "suffix": "%"
+       },
+       "value_name": "Cuota AV 2030",
+       "items": [
+        {
+         "label": "Bajo: solo Waymo",
+         "value": 5,
+         "note": "~25-35 mil vehículos; Tesla <1,000",
+         "color": "gray1"
+        },
+        {
+         "label": "Medio (caso base)",
+         "value": 10,
+         "note": "~55-80 mil veh.; Waymo 1 M/sem y 2-2.5x al año; Cybercab decenas de miles",
+         "color": "focus"
+        },
+        {
+         "label": "Alto",
+         "value": 22,
+         "note": "~120-170 mil veh.; Morgan Stanley 30% de millas en 2032; hardware chino pese a aranceles",
+         "color": "rival"
+        },
+        {
+         "label": "Hoy (2026)",
+         "value": 1,
+         "note": "Waymo ~500 mil viajes/sem frente a ~4 mil M viajes/trimestre de Uber",
+         "color": "gray2"
+        }
+       ],
+       "ref": {
+        "value": 15,
+        "label": "Umbral de 'obsolescencia' del agregador: ~15% de probabilidad en 5 años"
+       },
+       "note": "Base: ~4-4.5 mil M de viajes de ride-hailing en EE.UU. en 2030 [est.]; un robotaxi ≈ 140-150 viajes/semana a la utilización actual de Waymo."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "6.2 ¿Los desarrolladores necesitan a Uber? Depende de cuál",
+     "paragraphs": [
+      "La evidencia respalda una respuesta híbrida. Waymo demostradamente no necesita a Uber en las ciudades que mapea sola, y lo ha dicho con hechos: salió de Phoenix en junio de 2026 y avisó que operará su propia app en Austin y Atlanta desde enero de 2028. Tesla nunca ha considerado un agregador. Pero el nivel con restricción de capital (Pony, WeRide, Nuro, Momenta, Avride, Rivian) contrata a Uber para demanda, operación de flota y utilización, y Uber ha puesto >USD 10 mil M en compromisos de flota para que esa dependencia sea mutua. Uber termina 2026 con ~700 vehículos sin conductor en su red y guía >2,000 en 2027. La probabilidad de que los AV vuelvan obsoleto el modelo de agregador en EE.UU. en cinco años la estimamos en **~15%**; la de que recorten de forma material los pools de beneficio de Mobility en las diez mayores metrópolis, en **~60%**.",
+      "La cuestión económica de fondo es que la utilización de un robotaxi es el cuello de botella: una flota propia sirve bien la carga base pero mal los picos (un lunes en Austin tiene el 45% de la demanda de un sábado), y la demanda de Uber suaviza esa curva. Mientras los desarrolladores no tengan marca ni densidad, Uber vende utilización; cuando un desarrollador supera ~20% de cuota local, puede prescindir de ella. Por eso los dos datos decisivos de los próximos 24 meses son si Waymo llega a 1 M de viajes por semana a fin de 2026 y si la flota de Cybercab supera ~5 mil unidades en 2028."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ganadores y perdedores en las cinco tendencias que más pesan",
+     "head": [
+      "Tendencia",
+      "Gana",
+      "Pierde",
+      "Posición de Uber"
+     ],
+     "rows": [
+      [
+       "Comercialización AV",
+       "Waymo y Alphabet (demanda propia en SF, Phoenix, LA); desarrolladores sin capital que usan agregadores; operadores de flota",
+       "Economía del conductor humano en metrópolis densas; Lyft (ya por debajo de Waymo en SF); taxis",
+       "Dual: >20 socios, ~700 vehículos a fin de 2026, Lucid/Nuro y Rivian; la exclusividad con Waymo solo cubre Austin y Atlanta y vence en 2028"
+      ],
+      [
+       "Regulación laboral",
+       "Plataformas con escala para absorber el cumplimiento (Uber, DoorDash); conductores en ciudades reguladas",
+       "Sub-escala (Bolt, inDrive en la UE); Delivery Hero y JET en estados con presunción fuerte (Italia, España)",
+       "Traspasa el costo a tarifas (NYC); exposición europea mayor en Delivery; Reino Unido ya opera con 'workers' desde 2021"
+      ],
+      [
+       "Inflación del seguro",
+       "Quien puede autoasegurarse a escala (cautiva) y hacer lobby (SB 371)",
+       "Lyft (solo EE.UU., menos diversificado); operadores pequeños",
+       "Reservas USD 13.3 mil M; alivio visible en 2026; los AV trasladan la responsabilidad al desarrollador"
+      ],
+      [
+       "Publicidad y membresía",
+       "Uber, DoorDash, Instacart (publicidad 2-3% de las reservas)",
+       "Restaurantes y marcas que pagan por posición; Grubhub",
+       ">USD 2.5 mil M anualizados; 50 M de miembros; techo de los pares en 3-4%"
+      ],
+      [
+       "Supermercado y retail",
+       "DoorDash, Uber, socios de Instacart; minoristas que ganan un canal",
+       "Instacart independiente (ahora dentro de DoorDash); Delivery Hero donde entran Uber o DoorDash",
+       "USD 15 mil M anualizados, +40%; todavía detrás de DoorDash en cuota de supermercado en EE.UU. [est.]"
+      ]
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "table",
+       "title": "Línea de tiempo 2026-2030",
+       "head": [
+        "Año",
+        "Secuencia esperada y catalizadores"
+       ],
+       "rows": [
+        [
+         "**4T26**",
+         "Waymo prueba 1 M viajes/sem; Uber AV en hasta 15 ciudades; **2-dic plazo de la Directiva UE** (la mayoría tarde); Zoox en el aeropuerto de Las Vegas; guía 4T de reservas 63.25-65.25 mil M"
+        ],
+        [
+         "**2027**",
+         "Litigios por la Directiva; casos de presunción en España e Italia; Rivian Gen-3; flota Waymo 6ª gen; pilotos de Baidu y Pony en Europa con Uber (>2,000 Pony); cierre de Delivery Hero en el 2S; NYC sube pagos en marzo"
+        ],
+        [
+         "**2028**",
+         "Uber-Rivian 10 mil robotaxis en SF y Miami; **Waymo sola en Austin y Atlanta (enero)**; Waymo quizá >50 ciudades incl. NYC y Londres; cuota AV en SF y Phoenix >30% [est.]; estatus único de trabajador en Reino Unido"
+        ],
+        [
+         "**2029**",
+         "Tramos de Rivian; Cybercab a escala o no (la prueba decisiva de Tesla); robots de acera en Uber Eats"
+        ],
+        [
+         "**2030**",
+         "Rivian 50 mil acumulados; metas EV 2030 incumplidas según Uber; cuota AV de EE.UU. 4-25% según escenario"
+        ]
+       ]
+      },
+      {
+       "type": "table",
+       "title": "Consenso frente a visión propia",
+       "head": [
+        "Consenso",
+        "Visión propia (evidencia)"
+       ],
+       "rows": [
+        [
+         "Los AV son existenciales para Uber en 3-5 años",
+         "Bifurcación geográfica: fuera de ~10 metrópolis mapeadas la red humana es la única oferta líquida hasta 2030, y todos salvo Waymo y Tesla firman con Uber"
+        ],
+        [
+         "Tesla escala más rápido",
+         "39 vehículos sin supervisión frente a 3,500 de Waymo tras 15 meses; la prueba de 2029 sigue abierta"
+        ],
+        [
+         "La Directiva europea llega a tiempo",
+         "Cero estados transpuestos en jul-2026; impacto 2027-28 y sesgado a Delivery"
+        ],
+        [
+         "El seguro es un lastre permanente",
+         "El costo por viaje cae en 2026; es más cíclico de lo que el mercado descuenta"
+        ],
+        [
+         "Los márgenes de Delivery convergen a DoorDash",
+         "Publicidad y membresía ya rinden (beneficio operativo de Delivery +38%); la brecha es la cuota de supermercado en EE.UU., no la economía de restaurantes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "El desplazamiento por AV es real pero concentrado: Waymo tiene 15-16% de las reservas de SF frente a ~1% de los viajes de EE.UU.; el caso medio es 8-12% de los viajes autónomos en 2030, con Uber conservando la distribución para la mayoría de los desarrolladores.",
+      "Los dos datos decisivos son el millón de viajes semanales de Waymo (fin de 2026) y si la flota Cybercab supera ~5 mil unidades en 2028; el tercero es si Waymo re-pacta con Uber antes de enero de 2028.",
+      "La regulación es un trinquete de costos, no un precipicio: los pisos de pago de EE.UU. se traspasan; la Directiva europea es el único evento de riesgo estructural y va con retraso.",
+      "La monetización ya cambió de naturaleza: publicidad >USD 2.5 mil M y 50 M de miembros explican la expansión de margen más que la comisión.",
+      "El alivio del seguro de 2026 es un viento cíclico que el mercado sigue tratando como lastre secular, pero Uber lo está reinvirtiendo en precio, no en margen."
+     ]
+    }
+   ],
+   "verdict": "nuances",
+   "so_what": "La tesis descuenta correctamente las tendencias favorables y asume un caso medio de autonomía (8-12% de los viajes de EE.UU. en 2030) que la evidencia sostiene. El matiz es de calendario y concentración: nada de lo que puede romper la tesis se verá en el resultado antes de 2028, pero las señales que lo anticipan (viajes semanales de Waymo, flota de Cybercab, renovación de Austin y Atlanta) se publican cada trimestre y deben estar en el tablero. Brechas: Uber no publica viajes ni reservas AV ni comisión por geografía; la cuota de SF es de terceros; el costo por milla de todos los desarrolladores es estimación de analistas; los conteos de Apollo Go son inconsistentes entre fuentes.",
+   "sources": [
+    "análisis 06 (oct-2026): Waymo, Tesla 8-K 2T26, Zoox, Baidu, Pony.ai, WeRide (2T26); Morgan Stanley 2026; Comisión Europea; NYC TLC 26-03; Seattle OLS; Uber 10-K 2025, 10-Q 2T26 y 3T26, Electrification Update 2026; DoorDash 8-K 2T26; OpenAI y Google 2025-26; YipitData (jun-2026)"
+   ]
+  },
+  {
+   "id": "position",
+   "kicker": "Company positioning",
+   "toc": "Posicionamiento de Uber",
+   "title": "Uber cumplió 15 de 15 guías y supera las metas de 2024: Mobility es el motor de beneficio (8.0%) y Delivery el de crecimiento (+23%); el M&A es el punto débil",
+   "lede": "Economía por segmento FY2020-3T26, estrategia declarada frente a evidencia, posición competitiva, asignación de capital, FODA de inversor y gobierno corporativo.",
+   "body": [
+    {
+     "type": "table",
+     "title": "Economía por segmento: FY2020 → FY2025 → 3T26 (USD mil M)",
+     "head": [
+      "Métrica",
+      "FY2020",
+      "FY2025",
+      "3T26 (trimestre)",
+      "Lectura"
+     ],
+     "rows": [
+      [
+       "Reservas: Mobility / Delivery / Freight",
+       "26.2 / 30.2 / 1.1 (57.9)",
+       "97.5 / 90.9 / 5.1 (193.5)",
+       "~29.0 / ~29.5 / ~1.3 (59.8)",
+       "Mobility 3.7x, Delivery 3.0x en cinco años; Freight plano desde 2022"
+      ],
+      [
+       "Ingresos: Mobility / Delivery / Freight",
+       "6.09 / 3.90 / 1.01 (11.14)",
+       "29.67 / 17.25 / 5.10 (52.02)",
+       "~14.3 total (+~10% reportado)",
+       "Mobility cae en ingresos por el cambio a agente en Reino Unido (−~1.1 mil M/trim.), sin efecto en EBITDA"
+      ],
+      [
+       "EBITDA ajustado: Mobility / Delivery / Freight",
+       "1.17 / (0.87) / (0.23)",
+       "7.90 / 3.57 / (0.03)",
+       "Total 2.96 (récord)",
+       "Corporativo −2.2 → −2.7 mil M"
+      ],
+      [
+       "EBITDA ajustado total y % de reservas",
+       "(2.53) · n.a.",
+       "8.73 · 4.5%",
+       "2.96 · **5.0%**",
+       "De 3.7% hace diez trimestres a 5.0%"
+      ],
+      [
+       "Margen operativo no GAAP / reservas",
+       "n.a.",
+       "~3.4%",
+       "**3.9%** (+0.5 pp a/a)",
+       "La métrica que guía la dirección desde 2026"
+      ],
+      [
+       "Comisión (ingresos / reservas): Mobility / Delivery",
+       "23.2% / 12.9%",
+       "30.4% / 19.0%",
+       "~25.5% / ~19%",
+       "La de Mobility estaba inflada por la contabilidad británica hasta el 2T26"
+      ],
+      [
+       "EBITDA / reservas: Mobility / Delivery",
+       "4.5% / (2.9%)",
+       "8.1% / 3.9%",
+       "**8.0% / 3.7%** [cálc.]",
+       "Delivery sigue en la mitad de Mobility"
+      ],
+      [
+       "Usuarios mensuales / viajes anuales",
+       "93 M / 5.0 mil M",
+       "202 M / 13.6 mil M",
+       "215 M / ~4.0 mil M en el trimestre",
+       "Usuarios +16-17% a/a; viajes +18%"
+      ],
+      [
+       "FCF (12 meses)",
+       "(0.4) [est.]",
+       "9.76 (112% del EBITDA)",
+       "~10",
+       "Capex 0.6% de los ingresos"
+      ]
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "line",
+       "title": "EBITDA ajustado como % de las reservas, por trimestre",
+       "unit": "%",
+       "height": 230,
+       "x": [
+        "1T24",
+        "2T24",
+        "3T24",
+        "4T24",
+        "1T25",
+        "2T25",
+        "3T25",
+        "4T25",
+        "1T26",
+        "2T26",
+        "3T26"
+       ],
+       "fmt": {
+        "dec": 1,
+        "suffix": "%"
+       },
+       "y_min": 3,
+       "y_max": 5.5,
+       "series": [
+        {
+         "name": "Uber",
+         "color": "focus",
+         "values": [
+          3.7,
+          3.9,
+          4.1,
+          4.2,
+          4.4,
+          4.5,
+          4.6,
+          4.7,
+          4.8,
+          4.9,
+          5.0
+         ]
+        }
+       ],
+       "note": "Valores trimestrales redondeados a partir de los 8-K; la serie es monótona creciente desde el 1T24."
+      },
+      {
+       "type": "columns",
+       "title": "Crecimiento de las reservas a/a en moneda constante",
+       "unit": "%",
+       "height": 230,
+       "x": [
+        "3T25",
+        "4T25",
+        "1T26",
+        "2T26",
+        "3T26"
+       ],
+       "fmt": {
+        "dec": 0,
+        "suffix": "%"
+       },
+       "labels": "all",
+       "series": [
+        {
+         "name": "Mobility",
+         "color": "focus",
+         "values": [
+          20,
+          20,
+          19,
+          20,
+          17
+         ]
+        },
+        {
+         "name": "Delivery",
+         "color": "rival",
+         "values": [
+          25,
+          26,
+          26,
+          25,
+          23
+         ]
+        }
+       ],
+       "note": "El 3T26 marca la primera desaceleración simultánea; la dirección la atribuye a precio en productos de bajo costo y a Brasil."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "7.1 Qué dijo la dirección y qué entregó",
+     "paragraphs": [
+      "En febrero de 2024 Uber fijó tres metas a tres años: reservas creciendo a 'mid-to-high teens', EBITDA ajustado creciendo 'high-30s a 40%' y conversión a FCF de 90% o más. Entregó 18.4% de CAGR de reservas (2023-25), 47% de CAGR de EBITDA y 106-112% de conversión. En los 15 trimestres desde el 1T23 el EBITDA ajustado cayó dentro o por encima del rango guiado en todos, por encima del máximo en ~7; las reservas cayeron dentro del rango en todos y por encima en 6, incluidos el 4T25, 1T26 y 2T26. El 3T26 (reservas USD 59.8 mil M frente a una guía de 58.25-60.25; EBITDA 2.96 mil M) repite el patrón. Las únicas lecturas 'blandas' (1T24, 3T24, 2T26, 3T26) fueron frente al consenso, no frente a la guía: la guía es conservadora y creíble, y el riesgo de mercado es que el consenso corra por delante.",
+      "La estrategia declarada tiene cinco ejes y la evidencia los califica de forma desigual. **Membresía** (50 M de miembros, la mitad de las reservas): funciona, sin datos de retención. **Publicidad** (>USD 2.5 mil M sobre ~91 mil M de Delivery, ~2.7%, frente a 3-4% de DoorDash y Amazon [est.]): funciona, con recorrido. **AV como capa de distribución** ('convertirnos en la plataforma líder de comercialización de vehículos autónomos', USD 10 mil M en compromisos, 120 mil vehículos): no probado, y el socio más importante es el más independiente. **Escala internacional en Delivery** (Trendyol Go, Delivery Hero): coherente, con el riesgo de ejecución desplazado a 2027-29. **Retorno de capital** (USD 6.5 mil M recomprados en 2025, 3.5 mil M en el 1S26): cumplido hasta el 2T26, pero las recompras cayeron a USD 750 M en el 3T26 (frente a 1,463 M un año antes) y la deuda de largo plazo subió de 10.5 a 15.7 mil M en nueve meses para financiar la participación y el puente de Delivery Hero; la promesa de volver a '~50% del FCF en meses, no trimestres' sigue pendiente."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Estrategia frente a evidencia",
+     "head": [
+      "Prioridad declarada",
+      "Evidencia reportada",
+      "Veredicto"
+     ],
+     "rows": [
+      [
+       "Reservas 'mid-to-high teens' CAGR (2024-26)",
+       "18.4% CAGR 2023-25; cinco trimestres seguidos ≥20% hasta el 2T26; +20% cc en el 3T26",
+       "**Por delante**"
+      ],
+      [
+       "EBITDA 'high-30s a 40%' CAGR",
+       "4.05 → 8.73 mil M (2023-25) = 47%; +~30% a/a en el 3T26",
+       "**Por delante**"
+      ],
+      [
+       "Conversión a FCF ≥90%",
+       "106% (2024), 112% (2025); ~USD 10 mil M en 12 meses",
+       "**Por delante** (capex 0.6%, escudo fiscal)"
+      ],
+      [
+       "Uber One",
+       "46 M (dic-2025) → 50 M (1T26); ~50% de las reservas, >70% de Delivery",
+       "Funciona; retención no publicada"
+      ],
+      [
+       "Publicidad",
+       ">USD 2.5 mil M (~2.7% de Delivery) frente a 3-4% de pares [est.]",
+       "Funciona; queda recorrido"
+      ],
+      [
+       "AV como capa de distribución",
+       "<0.5% de los viajes; Waymo dejó Phoenix (jun-2026) y avisa salida de Austin y Atlanta (ene-2028); >20 socios, ~700 veh. a fin de 2026",
+       "**No probado**; el mayor socio es el más independiente"
+      ],
+      [
+       "Escala internacional en Delivery",
+       "Trendyol Go (2025); Delivery Hero 87.1% aceptado (nov-2026); Foodpanda Taiwán bloqueada (2024)",
+       "Coherente; ejecución en 2027-29"
+      ],
+      [
+       "Retorno de capital (~50% del FCF)",
+       "6.5 mil M (2025), 3.5 mil M (1S26), **0.75 mil M (3T26)**; acciones diluidas −3.8% a/a en el 2T26",
+       "Cumplido hasta el 2T26; **pausado** por Delivery Hero"
+      ]
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "dumbbell",
+       "title": "EBITDA ajustado / reservas por segmento: FY2020 → 3T26",
+       "unit": "%",
+       "label_width": 90,
+       "from_label": "FY2020",
+       "to_label": "3T26",
+       "fmt": {
+        "dec": 1,
+        "suffix": "%"
+       },
+       "min": -4,
+       "max": 10,
+       "delta_suffix": " pp",
+       "rows": [
+        {
+         "label": "Mobility",
+         "from": 4.5,
+         "to": 8.0,
+         "color": "focus"
+        },
+        {
+         "label": "Delivery",
+         "from": -2.9,
+         "to": 3.7,
+         "color": "rival"
+        },
+        {
+         "label": "Grupo",
+         "from": -4.4,
+         "to": 5.0,
+         "color": "gray1"
+        }
+       ],
+       "note": "Delivery pasó de destruir 2.9 centavos por dólar a ganar 3.7; el grupo absorbe ~USD 2.7 mil M de costo corporativo."
+      },
+      {
+       "type": "stacked100",
+       "title": "Ingresos por geografía: FY2020 frente a FY2025",
+       "unit": "% de los ingresos",
+       "label_width": 70,
+       "fmt": {
+        "dec": 0,
+        "suffix": "%"
+       },
+       "rows": [
+        {
+         "label": "FY2020",
+         "segments": [
+          {
+           "name": "EE.UU. y Canadá",
+           "short": "EE.UU.+CA",
+           "value": 59,
+           "color": "focus"
+          },
+          {
+           "name": "EMEA",
+           "value": 17,
+           "color": "rival"
+          },
+          {
+           "name": "APAC",
+           "value": 14,
+           "color": "third"
+          },
+          {
+           "name": "LatAm",
+           "value": 10,
+           "color": "gray1"
+          }
+         ]
+        },
+        {
+         "label": "FY2025",
+         "segments": [
+          {
+           "name": "EE.UU. y Canadá",
+           "short": "EE.UU.+CA",
+           "value": 58,
+           "color": "focus"
+          },
+          {
+           "name": "EMEA",
+           "value": 31,
+           "color": "rival"
+          },
+          {
+           "name": "APAC",
+           "value": 7,
+           "color": "third"
+          },
+          {
+           "name": "LatAm",
+           "value": 4,
+           "color": "gray1"
+          }
+         ]
+        }
+       ],
+       "note": "EMEA casi duplica su peso (contabilidad británica como principal, Careem, Trendyol Go); LatAm cae en la mezcla aunque Brasil es el mayor mercado de Mobility por viajes."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Posición competitiva por segmento",
+     "head": [
+      "Segmento",
+      "Rango y cuota (2025-26)",
+      "Tendencia de cuota",
+      "Base de la competencia"
+     ],
+     "rows": [
+      [
+       "**Mobility**",
+       "#1 global fuera de China; ~42% del SAM de ~230 mil M; ~61% de los viajes por app en sus mercados; EE.UU. ~75% frente a Lyft (reservas 18.5 mil M)",
+       "Gana frente a Lyft; presión de precio de Bolt e inDrive en Europa, LatAm y África; Waymo le quita 3-8 pp en SF",
+       "Tiempo de espera (liquidez), precio, amplitud (Reserve, UberX Share, Moto; aeropuertos = 15% de las reservas)"
+      ],
+      [
+       "**Delivery**",
+       "#2 en EE.UU. detrás de DoorDash (GOV 102 mil M frente a ~45-50 mil M de Uber [est.]); #1 o #2 en la mayoría de 30+ mercados; ~23% del SAM; ~34% pro forma con Delivery Hero (#1 fuera de China)",
+       "Estable a ligeramente al alza global; pierde en Brasil frente a 99Food y Keeta",
+       "Selección, economía cruzada de Uber One, publicidad, supermercado; costo de la oferta en moto"
+      ],
+      [
+       "Freight",
+       "Top-10 de brokers en EE.UU.; ~USD 5 mil M de ingresos, plano desde 2022",
+       "Pierde frente a C.H. Robinson y RXO",
+       "Precio y tecnología; sub-escala y cíclico"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "7.2 Asignación de capital: excelente en lo orgánico, débil en adquisiciones",
+     "paragraphs": [
+      "Los canjes de 2016-18 (China por una participación en DiDi, Sudeste Asiático por Grab, Rusia por Yandex, India por Zomato) fueron bien cronometrados: Uber salió de guerras perdidas a cambio de participaciones que valieron más que los negocios (Zomato vendida a 2.4x; Yandex USD 703 M). La ola de 2020-21 (Postmates, Drizly, Cornershop, Transplace, ~USD 7 mil M) creó poco valor medible: Drizly y Cornershop cerradas en 2024, Transplace con EBITDA negativo cuatro años y el goodwill de Freight como asunto crítico de auditoría. ATG se vendió a Aurora, cuya participación acumula USD 802 M de pérdida latente. Desde 2023 la disciplina mejoró: recompras al ~50% del FCF, capex de 0.6% y salidas de participaciones no estratégicas.",
+      "Las dos pruebas vivas son Delivery Hero (USD 14.8 mil M, 127% de prima, 87.1% aceptado, cierre 2S27) y los compromisos de flota AV (>USD 10 mil M; Lucid/Nuro ≥20 mil vehículos, Rivian hasta 1.25 mil M). Ambas son coherentes con la estrategia, pero Uber nunca ha integrado una adquisición grande a escala y el capital AV convierte un modelo sin activos en propietario parcial de flota. El 3T26 trae los primeros datos duros del giro: deuda de largo plazo +USD 5.1 mil M en nueve meses y recompras a la mitad del año anterior. **Veredicto:** creadora de valor en operaciones y retorno de capital; neutral a negativa en adquisiciones hasta la fecha."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Historial de asignación de capital",
+     "head": [
+      "Operación (año)",
+      "Importe",
+      "Resultado"
+     ],
+     "rows": [
+      [
+       "Salidas por participaciones: DiDi (2016), Grab (2018), Yandex (2018-23), Zomato (2020)",
+       "Participaciones recibidas",
+       "Zomato vendida 2022 a ~2.4x (USD 390 M); Yandex USD 703 M (2023); DiDi y Grab retenidas, volátiles"
+      ],
+      [
+       "Careem (2020)",
+       "USD 3.1 mil M (goodwill 2.5)",
+       "Mobility en MENA retenida; superapp vendida a e& por 400 M (2023); recompra del 12.5% por 100 M (2025)"
+      ],
+      [
+       "Postmates (2020)",
+       "USD 2.65 mil M en acciones",
+       "Absorbida; marca retirada"
+      ],
+      [
+       "Cornershop (2020-21), Drizly (2021)",
+       "~USD 1.4 mil M [est.]",
+       "**Ambas cerradas (1T24)**; valor amortizado en la práctica"
+      ],
+      [
+       "Transplace (2021)",
+       "USD 2.25 mil M",
+       "Freight con EBITDA negativo 2022-25; riesgo de deterioro de goodwill"
+      ],
+      [
+       "ATG → Aurora (2021)",
+       "Participación + USD 400 M",
+       "Pérdida latente de USD 802 M en 2025"
+      ],
+      [
+       "Foodpanda Taiwán (2023-24)",
+       "USD 950 M",
+       "**Bloqueada** (TFTC, dic-2024)"
+      ],
+      [
+       "Trendyol Go (2025), Blacklane (2026)",
+       "~USD 0.7 mil M [est.], 550 M",
+       "Demasiado pronto"
+      ],
+      [
+       "**Delivery Hero (2026-27)**",
+       "USD 14.8 mil M; EUR 14 mil M de puente",
+       "127% de prima; 87.1% aceptado (27-nov-2026); cierre 2S27; apalancamiento bruto <2x prometido"
+      ],
+      [
+       "Recompras",
+       "7 + 20 mil M autorizados; 1.25 (2024), 6.52 (2025), 3.53 (1S26), **0.75 (3T26)**",
+       "Acciones netas −1.6% a −3.8% a/a; SBC de 1.83 mil M más que compensada"
+      ],
+      [
+       "Compromisos de flota AV (2025-26)",
+       ">USD 10 mil M; 120 mil vehículos",
+       "Capex de 0.6% al alza; sin desglose en la cuenta de resultados"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "FODA de inversor",
+     "head": [
+      "",
+      "Evidencia",
+      "Implicancia"
+     ],
+     "rows": [
+      [
+       "**F · Única plataforma global multiproducto**",
+       "70+ países; Uber One 50 M; miembros ~50% de las reservas",
+       "Venta cruzada: CAC menor que DoorDash o Lyft"
+      ],
+      [
+       "**F · Economía unitaria superior en Mobility**",
+       "8.0% de las reservas frente a ~3% de Lyft",
+       "Puede invertir en precio sin perder margen"
+      ],
+      [
+       "**F · Generación de caja y credibilidad**",
+       "FCF ~10 mil M, 112% de conversión; 15/15 guías",
+       "Financia recompras y AV a la vez; menor riesgo de ejecución"
+      ],
+      [
+       "**D · #2 en Delivery en EE.UU.**",
+       "DoorDash GOV 102 mil M; Uber EE.UU. <50 mil M [est.]",
+       "DoorDash fija las normas de comisión y publicidad"
+      ],
+      [
+       "**D · Pasivo de seguros creciente y historial de M&A**",
+       "Reservas 13.3 mil M; Drizly y Cornershop cerradas; Transplace sin retorno",
+       "Calidad del beneficio ligada a las reservas; eleva el riesgo de Delivery Hero"
+      ],
+      [
+       "**D · Dependencia de socios en AV**",
+       "<0.5% de los viajes; sin pila autónoma propia; Waymo se va",
+       "Sin control de la tecnología que define el 2030"
+      ],
+      [
+       "**O · Agregar demanda para los AV sin marca**",
+       ">20 socios; 15 ciudades a fin de 2026",
+       "Extiende el foso si la utilización llega a 25-30 viajes/vehículo/día"
+      ],
+      [
+       "**O · Publicidad, supermercado, Delivery Hero**",
+       ">2.5 mil M; 15 mil M (+40%); pro forma 236 mil M de reservas",
+       "Ingresos de alto margen y escala donde DoorDash no está"
+      ],
+      [
+       "**A · AV verticales**",
+       "Waymo >500 mil viajes/sem, 15-16% de SF; Tesla",
+       "Erosiona la liquidez en metrópolis de EE.UU."
+      ],
+      [
+       "**A · Clasificación, subsidios, antimonopolio, consenso**",
+       "Directiva UE (2-dic-2026); Brasil; revisión de Delivery Hero; reacciones a 1T24, 3T24, 2T26, 3T26",
+       "Inflación de costos en Europa; presión en LatAm; riesgo de calendario; volatilidad pese a cumplir"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "info",
+     "title": "Gobierno corporativo y calidad del beneficio (DEF 14A 2026)",
+     "paragraphs": [
+      "Una sola clase de acciones desde la OPI de 2019, sin consejo escalonado ni supermayorías; 10 consejeros, 9 independientes, presidente independiente. Vanguard ~9.4% y BlackRock ~7.5%; ningún fundador ni estratégico sobre 5%. CEO desde 2017 con USD 35.6 M de retribución 2025 (96% variable, 55% en PRSU ligadas a EBITDA, reservas y margen con modificador de TSR relativo); apoyo al say-on-pay ~91%. Segundo cambio de CFO desde 2023 (feb-2026). SBC 3.5% de los ingresos frente a 7.7% de DoorDash y 5.1% de Lyft; acciones diluidas de 2.14 mil M (4T24) a 2.05 mil M (2T26).",
+      "**Cinco avisos para el minoritario:** (1) las reservas de seguro (USD 13.3 mil M) son el mayor pasivo de juicio y asunto crítico de auditoría; (2) el IVA británico: GBP 1.4 mil M pagados bajo protesta y el paso a agente en 2026 que recorta ~USD 1.1 mil M de ingresos por trimestre; (3) USD 564 M de reservas legales excluidas del EBITDA ajustado 2025 y la Directiva europea; (4) el beneficio GAAP incluye USD 5.0 mil M de liberación de activos fiscales (2025) y 1.6 mil M de ganancias en participadas (2T26): usar cifras no GAAP; (5) las participaciones (Aurora, DiDi, Grab, Lucid) mueven el resultado ~USD 1 mil M por trimestre."
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "Uber cumplió o superó las 15 guías trimestrales desde el 1T23 y va por delante de las tres metas plurianuales de 2024; el historial operativo es el más sólido del sector.",
+      "Mobility es el motor de beneficio (8.0% de las reservas, ~70% del EBITDA de segmento); Delivery es el motor de crecimiento pero gana la mitad y enfrenta guerras de subsidio en Brasil.",
+      "El 3T26 trae la primera desaceleración simultánea (Mobility +17%, Delivery +23%) por decisión de precio, y el primer giro en capital: deuda +5.1 mil M y recompras a la mitad.",
+      "La asignación de capital es fuerte en recompras y reinversión orgánica, débil en adquisiciones; Delivery Hero (14.8 mil M, 127% de prima) y los USD 10 mil M en flota son las dos pruebas decisivas de los próximos tres años.",
+      "El gobierno corporativo es limpio, pero reservas de seguro, IVA británico, clasificación y participadas hacen ruidoso el beneficio GAAP: la tesis debe medirse en EBITDA ajustado y FCF."
+     ]
+    }
+   ],
+   "verdict": "supports",
+   "so_what": "La tesis apoyaba el primer tramo en cuatro condiciones operativas y el 3T26 cumple tres (reservas, EPS, margen de Mobility) y falla una por poco (Mobility +17% frente a +18%); la condición de capital (recompras >USD 1,000 M) falla con claridad y es la que más se movió. El posicionamiento sostiene la tesis; el cambio en la mezcla de usos del FCF, de recompras a adquisición y flota, es lo que el comité debe decidir si acepta. Brechas: cuota de Delivery en EE.UU., EBITDA de Lyft por reserva y capex de pares son estimaciones; Uber no desglosa el AV ni la economía de Delivery Hero por mercado; retención de Uber One y publicidad por segmento no se publican.",
+   "sources": [
+    "análisis 07 (oct-2026): 10-K FY2025 y FY2020; DEF 14A 2026; comunicados y calls 4T25-2T26; 8-K de Delivery Hero (jul-2026); actualizado con 8-K y 10-Q del 3T26 (4-nov-2026) y resultado de la OPA (27-nov-2026)"
+   ]
+  },
+  {
+   "id": "economics",
+   "kicker": "Industry economics",
+   "toc": "Economía de la industria",
+   "title": "Uber es el único par sobre su costo de capital (ROIC ~15-19% frente a ~9-13% de DoorDash) porque no posee el auto; con flota, el capex pasa de 0.6% a 3-5%",
+   "lede": "Tabla de pares, estructura de márgenes, costos y apalancamiento operativo de Uber, intensidad de capital y retornos, economía unitaria por modelo de negocio, comportamiento en el ciclo y referencias de industria. Cifras reportadas; ratios de cálculo propio.",
+   "body": [
+    {
+     "type": "table",
+     "title": "Economía de los pares (FY2025; Deliveroo y JET a FY2024)",
+     "head": [
+      "Métrica",
+      "Uber",
+      "DoorDash",
+      "Lyft",
+      "Grab",
+      "DiDi",
+      "Delivery Hero",
+      "Instacart",
+      "Meituan"
+     ],
+     "rows": [
+      [
+       "Volumen (USD mil M)",
+       "Reservas 193.5",
+       "GOV 102.0",
+       "Reservas 18.5",
+       "GMV 22.1",
+       "GTV 64.5",
+       "GMV ~55.6",
+       "GTV 37.2",
+       "n.d."
+      ],
+      [
+       "Ingresos (USD mil M)",
+       "52.0",
+       "13.7",
+       "6.3",
+       "3.37",
+       "32.4",
+       "~16.7",
+       "3.74",
+       "~50.7"
+      ],
+      [
+       "CAGR de ingresos 3 años",
+       "17.7%",
+       "27.7%",
+       "15.4%",
+       "33.0%",
+       "17.1%",
+       "~15.5% [est.]",
+       "13.6%",
+       "18.4%"
+      ],
+      [
+       "Comisión reportada (ingresos / volumen)",
+       "26.9% (Mob. 30.5 / Del. 18.9)",
+       "13.4%",
+       "34.0%",
+       "15.2%",
+       "50.3% (principal)",
+       "30.1% (Dmarts bruto)",
+       "10.1%",
+       "n.d."
+      ],
+      [
+       "Margen bruto",
+       "39.8%",
+       "50.9%",
+       "~42% [est.]",
+       "n.d.",
+       "n.d.",
+       "n.d.",
+       "~75% [est.]",
+       "n.d."
+      ],
+      [
+       "EBITDA ajustado / ingresos",
+       "16.8%",
+       "20.3%",
+       "8.4%",
+       "14.8%",
+       "2.9%",
+       "6.1%",
+       "29.1%",
+       "−3.8%"
+      ],
+      [
+       "**EBITDA ajustado / volumen**",
+       "**4.5%** (5.0% en el 3T26)",
+       "2.7% (3.1% en el 3T26)",
+       "2.9%",
+       "2.3% (Mob. 8.7 / Del. 0.2)",
+       "1.4%",
+       "1.8%",
+       "2.9%",
+       "n.d."
+      ],
+      [
+       "EBIT GAAP / ingresos",
+       "10.7%",
+       "5.3%",
+       "−3.0%",
+       "1.9%",
+       "~0.4% (neto)",
+       "pérdida",
+       "12.0% (neto)",
+       "−4.7%"
+      ],
+      [
+       "SBC / ingresos",
+       "3.5%",
+       "7.7%",
+       "5.1%",
+       "7.2%",
+       "n.d.",
+       "n.d.",
+       "n.d.",
+       "n.d."
+      ],
+      [
+       "Capex / ingresos",
+       "**0.6%**",
+       "4.4% (incl. software)",
+       "0.8%",
+       "3.6%",
+       "n.d.",
+       "n.d.",
+       "n.d.",
+       "n.d."
+      ],
+      [
+       "FCF / ingresos",
+       "18.8%",
+       "13.1%",
+       "17.8%",
+       "8.6%",
+       "n.d.",
+       "1.7%",
+       "n.d.",
+       "n.d."
+      ],
+      [
+       "ROIC [est.]",
+       "**~15%** (FY25); ~19% [est. 12m 3T26]",
+       "~9%",
+       "negativo",
+       "~1%",
+       "n.d.",
+       "negativo",
+       "n.d.",
+       "negativo"
+      ],
+      [
+       "Caja neta (deuda) / EBITDA",
+       "(0.3x) a dic-2025; deuda LP 15.7 mil M a sep-2026",
+       "1.3x neta",
+       "1.6x [est.]",
+       "10.8x",
+       "n.d.",
+       "~neutral [est.]",
+       "sin deuda",
+       "RMB 171 mil M"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "8.1 Por qué la comparación de comisiones engaña y la de EBITDA por dólar movido no",
+     "paragraphs": [
+      "Las comisiones reportadas de 27-50% (Uber, Lyft, DiDi, Deliveroo) sobrestiman el corte económico de la plataforma en 5-25 puntos porque reconocen la paga del conductor dentro del ingreso (contabilidad como principal); DoorDash e Instacart reportan neto de la paga del repartidor (13.4% y 10.1%). El cambio británico de Uber (agente desde el 2 de enero de 2026) quitó ~USD 1.1 mil M de ingresos por trimestre con cero efecto en EBITDA y llevó la comisión de Mobility de 30.5% a ~25.5%: es la primera prueba visible de esa normalización. A eso se suman las verticales integradas (Dmarts de Delivery Hero, inventario propio de Grab, reconocidas en bruto) y definiciones de volumen distintas (las reservas de Uber incluyen impuestos, propinas y Freight). **El EBITDA ajustado sobre volumen es el único margen limpio entre pares**, y ahí Uber está en 5.0% frente a 1.4-3.1% del resto.",
+      "La estructura de márgenes tiene siete palancas, y Uber está bien situada en seis. **Mezcla**: Mobility gana 2-3x Delivery por dólar (8.0% frente a 3.7% en Uber; 8.7% frente a 0.2% en Grab). **Escala y densidad**: los gastos de operaciones, I+D y G&A de Uber cayeron de 26.2% a 18.2% de los ingresos entre FY22 y FY25; DoorDash con 61-67% de EE.UU. gana 2.7-3.1% mientras Deliveroo y JET, sub-escala, ganaban 1.7%. **Comisión y poder de precio**: las tarifas de Mobility superaron al IPC; las comisiones de Delivery se estancaron. **Seguro**: Uber y Lyft cargan la responsabilidad civil de EE.UU. (10-12% de la tarifa, ~33% en California y Nueva Jersey); los pares de Delivery y de Asia no. **Intensidad promocional**: Meituan pasó de RMB 52 mil M de beneficio a 7 mil M de pérdida en comercio local en un año; DiDi volvió a pérdidas por Brasil. **Publicidad y membresía**: Instacart gana 29% de sus ingresos con una comisión de 10% porque un cuarto es publicidad. **Geografía**: la densidad y las tarifas de los mercados desarrollados explican por qué Delivery Hero gana 1.8% y Grab 0.2% en delivery."
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "hbar",
+       "title": "ROIC estimado frente al costo de capital (FY2025)",
+       "unit": "%",
+       "label_width": 110,
+       "fmt": {
+        "dec": 0,
+        "suffix": "%"
+       },
+       "value_name": "ROIC",
+       "items": [
+        {
+         "label": "Uber",
+         "value": 15,
+         "color": "focus",
+         "note": "NOPAT 4.4 mil M / capital invertido ~29.9 mil M; ~19% en 12m al 3T26 [est.]"
+        },
+        {
+         "label": "DoorDash",
+         "value": 9,
+         "color": "rival",
+         "note": "NOPAT 571 M / 6.4 mil M"
+        },
+        {
+         "label": "Grab",
+         "value": 1,
+         "note": "EBIT IFRS 65 M"
+        },
+        {
+         "label": "Lyft",
+         "value": -3,
+         "note": "EBIT −188 M"
+        },
+        {
+         "label": "Delivery Hero",
+         "value": -4,
+         "color": "third",
+         "note": "Pérdida neta 1S25 EUR 396 M"
+        },
+        {
+         "label": "Meituan",
+         "value": -5,
+         "note": "Pérdida operativa RMB 17 mil M"
+        }
+       ],
+       "ref": {
+        "value": 10,
+        "label": "Costo de capital ~9-11%"
+       },
+       "note": "Fórmula: EBIT × (1 − 21%) ÷ (patrimonio + deuda − caja). Solo Uber lo supera, y solo desde FY2024."
+      },
+      {
+       "type": "dumbbell",
+       "title": "Estructura de costos de Uber: FY2022 → FY2025 (% de los ingresos)",
+       "unit": "%",
+       "label_width": 150,
+       "from_label": "FY2022",
+       "to_label": "FY2025",
+       "fmt": {
+        "dec": 1,
+        "suffix": "%"
+       },
+       "min": 0,
+       "max": 65,
+       "delta_suffix": " pp",
+       "rows": [
+        {
+         "label": "Costo de ingresos (incl. seguro)",
+         "from": 61.7,
+         "to": 60.2,
+         "color": "gray1"
+        },
+        {
+         "label": "Operaciones y soporte",
+         "from": 7.6,
+         "to": 5.5,
+         "color": "gray1"
+        },
+        {
+         "label": "Ventas y marketing",
+         "from": 14.9,
+         "to": 9.4,
+         "color": "focus"
+        },
+        {
+         "label": "I+D",
+         "from": 8.8,
+         "to": 6.5,
+         "color": "gray1"
+        },
+        {
+         "label": "G&A",
+         "from": 9.8,
+         "to": 6.2,
+         "color": "gray1"
+        },
+        {
+         "label": "D&A",
+         "from": 3.0,
+         "to": 1.4,
+         "color": "gray1"
+        }
+       ],
+       "note": "EBIT GAAP de −5.7% a +10.7% en tres años: 16.4 pp, de los cuales 5.5 vienen de marketing y 3.6 de G&A."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "8.2 Apalancamiento operativo real pero decreciente, y dos sensibilidades que mandan",
+     "paragraphs": [
+      "El EBITDA incremental sobre reservas incrementales fue de 9.0% en FY22-25 (de 1.71 a 8.73 mil M sobre 78 mil M de reservas adicionales) y de 7.3% en FY24-25: el margen marginal se acerca al techo de la banda de Mobility a medida que la mezcla gira hacia Delivery y productos de bajo precio. El EBIT incremental sobre ingresos incrementales fue 37% en FY22-25. La sensibilidad al volumen: un 10% de reservas (~USD 19-20 mil M) mueve ±1.4-1.7 mil M de EBITDA al margen incremental, ±25-31% del EBIT; en una caída pura con costos fijos intactos, ±0.9 mil M. La sensibilidad al seguro: sobre un gasto estimado de USD 6-8 mil M (Uber no lo publica; solo el aumento de 851 M en 2025 y las reservas), un 10% equivale a ±0.6-0.8 mil M, ±11-14% del EBIT. La dirección guió en 2026 'cientos de millones' de ahorro en seguro y los está pasando a tarifas más bajas, no a margen.",
+      "**Intensidad de capital.** Hoy el modelo es ligero: capex 0.6% de los ingresos, rotación de activos 0.84x, FCF 112% del EBITDA. El capital de trabajo es negativo (el pasajero paga al pedir, el conductor cobra semanal: USD 7.75 mil M de pasivos acumulados) y la mayor flotación es el seguro: USD 12.5 mil M de reservas devengadas en costo pero pagadas en años, con ~4.1 mil M liberados a caja en 2024-25. Ambas flotaciones se revierten si el volumen deja de crecer o los siniestros se desarrollan mal. **Los compromisos AV son la amenaza principal al perfil sin activos:** si USD 7.5 mil M de vehículos entran al balance en 3-5 años, el capex anual sería 1.5-2.5 mil M (3-5% de los ingresos), el inmovilizado bruto subiría ~4x desde ~2 mil M, la depreciación lineal a cinco años (~1.5 mil M) equivaldría a ~27% del EBIT 2025 antes de ningún ingreso de flota, y la rotación de activos bajaría a ~0.75x. Uber dice que financiará con socios y operadores de flota; al 3T26 no hay flota en balance, pero la deuda de largo plazo subió a 15.7 mil M por Delivery Hero."
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "columns",
+       "title": "Capex / ingresos y SBC / ingresos (FY2025)",
+       "unit": "%",
+       "height": 230,
+       "x": [
+        "Uber",
+        "DoorDash",
+        "Lyft",
+        "Grab"
+       ],
+       "fmt": {
+        "dec": 1,
+        "suffix": "%"
+       },
+       "labels": "all",
+       "series": [
+        {
+         "name": "Capex / ingresos",
+         "color": "focus",
+         "values": [
+          0.6,
+          4.4,
+          0.8,
+          3.6
+         ]
+        },
+        {
+         "name": "SBC / ingresos",
+         "color": "gray1",
+         "values": [
+          3.5,
+          7.7,
+          5.1,
+          7.2
+         ]
+        }
+       ],
+       "note": "DoorDash reinvierte ~12% de los ingresos entre SBC y software capitalizado; Uber ~4%. La brecha de margen se achica en base ajustada."
+      },
+      {
+       "type": "columns",
+       "title": "Escenario: USD 7.5 mil M de flota AV en el balance de Uber",
+       "unit": "% de los ingresos FY2025",
+       "height": 230,
+       "x": [
+        "Capex / ingresos",
+        "Depreciación / EBIT"
+       ],
+       "fmt": {
+        "dec": 0,
+        "suffix": "%"
+       },
+       "labels": "all",
+       "series": [
+        {
+         "name": "Hoy (FY2025)",
+         "color": "gray1",
+         "values": [
+          1,
+          13
+         ]
+        },
+        {
+         "name": "Con flota propia [est.]",
+         "color": "rival",
+         "values": [
+          4,
+          27
+         ]
+        }
+       ],
+       "note": "Capex 0.6% → 3-5% (punto medio 4%); D&A 0.75 mil M → ~2.25 mil M sobre EBIT 5.57 mil M, antes de ingreso alguno de la flota."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Economía unitaria por modelo de negocio",
+     "head": [
+      "Modelo",
+      "Ejemplo y economía por viaje o milla",
+      "Quién carga el capital y el riesgo"
+     ],
+     "rows": [
+      [
+       "**Agregador sin activos**",
+       "Uber: reservas/viaje ~USD 14.4, EBITDA/viaje ~0.65 [est.]; DoorDash: GOV/pedido 32.2, EBITDA/pedido 0.88. El conductor se queda con ~70-80% de la tarifa; el corte económico de la plataforma ~20-22% en Mobility, del que el seguro consume 10-12% de la tarifa en EE.UU.",
+       "El conductor pone el auto, el combustible y el tiempo; la plataforma el seguro y el marketing"
+      ],
+      [
+       "**Propietario-operador de AV**",
+       "Waymo (Other Bets): ingresos 1.57 mil M y pérdida operativa 7.52 mil M en 2025; costo operativo ~USD 1.43/milla hoy, 0.99-1.08 con la 6ª gen [est.]; precio al pasajero 1.00-1.80/milla, ~15-17 por viaje [est.]. Tesla: ~0.50/milla declarado en Model Y, meta 0.20-0.30 en Cybercab; Morgan Stanley 0.81 [est.]. Todo excluye I+D y corporativo",
+       "El operador posee el vehículo (~USD 100 mil+ con sensores), el depósito, la asistencia remota, el seguro y el riesgo de utilización"
+      ],
+      [
+       "**Híbrido**",
+       "Flotas financiadas por Uber o socios (Lucid-Nuro, Rivian; Waymo en Austin y Atlanta vía operadores). No publicado: Uber dice que el viaje AV se cobra a paridad con UberX; el reparto entre Uber, desarrollador y financiador no se conoce",
+       "Compartido: Uber o el socio financia; el desarrollador aporta el 'conductor'; Uber la demanda, el precio y el seguro"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "title": "La pregunta estructural del costo por milla",
+     "paragraphs": [
+      "El costo todo incluido de un conductor humano (~USD 1.5-2.0 por milla) es el techo bajo el cual el robotaxi debe cobrar. A USD 1.0-1.4 de costo operativo por milla Waymo está en o por debajo de ese techo en costos directos, pero no en costos totalmente cargados: por eso la propiedad de flotas se concentra en balances (Alphabet, Tesla) capaces de financiar pérdidas de miles de millones al año. Para Uber la consecuencia es doble: si el AV es más barato que el humano, Uber gana como agregador solo si el desarrollador necesita su demanda; si Uber financia la flota para asegurar esa oferta, hereda el riesgo de utilización que hoy no tiene. Ningún desarrollador publica su economía unitaria."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "A través del ciclo: quién siguió ganando en los mínimos",
+     "head": [
+      "Episodio",
+      "Uber",
+      "Lyft",
+      "DoorDash"
+     ],
+     "rows": [
+      [
+       "**2020 (COVID)**",
+       "Reservas −11%; Mobility −44% cc (2T −73%); Delivery +110%; EBITDA ajustado −2.5 mil M (−4.4% de las reservas); EBIT −4.9 mil M",
+       "Ingresos −35%; EBITDA ajustado −755 M (−31% de los ingresos)",
+       "EBITDA ajustado +189 M (frente a −475 M en 2019); beneficiaria del lado de la demanda"
+      ],
+      [
+       "**2022-23 (inflación, tasas, seguro)**",
+       "FY22 EBITDA +1.7 mil M (1.5%) pero EBIT −1.8 mil M; FY23 EBITDA 4.1 mil M (3.0%), EBIT +1.1 mil M; pérdida neta 9.1 mil M por participadas",
+       "FY22 EBITDA −416 M (−3.5% de las reservas); FY23 +222 M; EBIT GAAP negativo aún en FY25",
+       "FY22 EBITDA 361 M (0.7% del GOV); FY23 1.19 mil M (1.8%)"
+      ],
+      [
+       "**Pico (FY2025-3T26)**",
+       "4.5% → 5.0% de las reservas; EBIT 10.7%",
+       "2.9% de las reservas; EBIT −3.0%",
+       "2.7% → 3.1% del GOV; EBIT 5.3%"
+      ],
+      [
+       "Tiempo de recuperación",
+       "EBITDA positivo desde el 3T21 (~5 trimestres); EBIT GAAP positivo en FY23 (~3 años)",
+       "EBITDA positivo FY23; GAAP todavía no",
+       "EBITDA nunca negativo desde 2019; EBIT positivo FY24"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Referencias de industria: ¿plataforma de internet o logística?",
+     "head": [
+      "Rango del arquetipo",
+      "Uber",
+      "DoorDash",
+      "Lyft",
+      "Veredicto"
+     ],
+     "rows": [
+      [
+       "Margen bruto de plataforma 50-80%",
+       "40%",
+       "51%",
+       "~42%",
+       "Los que reconocen en bruto quedan bajo la banda; solo los de ingreso neto la alcanzan (Instacart ~75%)"
+      ],
+      [
+       "EBIT de plataforma 15-40%",
+       "10.7%",
+       "5.3%",
+       "−3.0%",
+       "Todos por debajo; Uber es la única sobre la banda de logística"
+      ],
+      [
+       "EBIT de logística sin activos 4-8%",
+       "10.7%",
+       "5.3%",
+       "−3.0%",
+       "DoorDash dentro; Uber por encima"
+      ],
+      [
+       "Capex / ventas 5-12%",
+       "0.6%",
+       "4.4%",
+       "0.8%",
+       "Todos por debajo: más ligeros que la plataforma típica"
+      ],
+      [
+       "ROIC de plataforma 15-50%; logística 15-30%",
+       "~15-19%",
+       "~9-13%",
+       "<0",
+       "Solo Uber alcanza el mínimo de cualquiera de las dos bandas"
+      ],
+      [
+       "SBC / ingresos",
+       "3.5%",
+       "7.7%",
+       "5.1%",
+       "DoorDash y Grab son atípicos en dilución"
+      ]
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "El EBITDA ajustado sobre volumen es el único margen comparable: Mobility 3-9% de las reservas, Delivery 1.5-4%. Uber está en el techo de ambos (8.0% y 3.7%), así que la expansión adicional viene de mezcla, publicidad y membresía y alivio del seguro, no de alcanzar a nadie.",
+      "El apalancamiento operativo es real pero decrece: el EBITDA incremental sobre reservas pasó de 9.0% (FY22-25) a 7.3% (FY25) y la dirección recicla el ahorro de seguro en tarifas.",
+      "Las comisiones reportadas sobrestiman el corte económico en 5-25 puntos por contabilidad bruta; el cambio británico (−1.1 mil M de ingresos por trimestre, cero EBITDA) es la primera normalización visible.",
+      "Solo Uber (~15-19%) gana por encima del costo de capital; DoorDash (~9-13%) es marginal; el resto está por debajo pese a EBITDA positivo por SBC, provisiones y delivery sub-escala.",
+      "Los >USD 10 mil M en compromisos AV son la mayor amenaza al perfil sin activos: USD 7.5 mil M de vehículos en balance llevarían el capex a 3-5% de los ingresos y la depreciación a ~27% del EBIT antes de ningún ingreso de flota."
+     ]
+    }
+   ],
+   "verdict": "nuances",
+   "so_what": "La economía respalda la mitad 'calidad' de la tesis: la mejor conversión de volumen en caja del sector, retornos sobre el costo de capital y un modelo sin capital de trabajo. El matiz es que esas tres propiedades dependen de no poseer el auto, y la estrategia AV de la propia dirección las pone en juego; el equipo de valoración debe decidir si modela la flota como capex, como arrendamiento de socios o como una comisión menor en viajes AV, y cuánto del margen FY25 es calendario del seguro (~4.1 mil M de liberaciones) frente a estructura. Brechas: Uber no publica el gasto total de seguro ni los viajes por geografía; Grab, DiDi, Delivery Hero y Meituan no reportan margen bruto comparable; el ROIC usa 21% de impuesto uniforme y saldos de cierre; el costo por milla de Waymo y Tesla es de terceros.",
+   "sources": [
+    "análisis 08 (oct-2026): 10-K FY2022-FY2025 de Uber, DoorDash, Lyft; 20-F de Grab y DiDi; resultados FY2025 de Delivery Hero, Instacart y Meituan (HKEX); RNS de Deliveroo FY2024; JET FY2024; 10-K de Alphabet FY2025; Morgan Stanley 2025-26; Consumer Watchdog 2026; actualizado con 10-Q 3T26 de Uber y 8-K 3T26 de DoorDash"
+   ]
+  },
+  {
+   "id": "risks",
+   "kicker": "Risks & scenarios",
+   "toc": "Riesgos y escenarios",
+   "title": "Tres riesgos deciden la tesis (AV con app propia, oferta autónoma concentrada, reservas de seguro) y uno subió: deuda +USD 5.1 mil M y recompras a la mitad",
+   "lede": "Registro de 15 riesgos con probabilidad, impacto y señal temprana; mapa de riesgos; tres escenarios con las probabilidades de la tesis (30 / 45 / 25); lo que rompería la tesis; riesgos correlacionados; prueba de estrés histórica y contradicciones entre secciones.",
+   "body": [
+    {
+     "type": "matrix",
+     "title": "Mapa de riesgos: probabilidad a 3-5 años frente a impacto en el EBITDA",
+     "height": 320,
+     "x_range": [
+      0,
+      10
+     ],
+     "y_range": [
+      0,
+      10
+     ],
+     "x_mid": 5,
+     "y_mid": 5,
+     "x_axis": {
+      "title": "Probabilidad (3-5 años)",
+      "low": "Baja",
+      "high": "Alta"
+     },
+     "y_axis": {
+      "title": "Impacto en margen y crecimiento",
+      "high": "Alto",
+      "low": "Bajo"
+     },
+     "quadrants": {
+      "tl": "Colas que vigilar",
+      "tr": "Críticos para la tesis",
+      "bl": "Ruido",
+      "br": "Techo de margen, no ruptura"
+     },
+     "legend": [
+      [
+       "Crítico para la tesis",
+       "rival"
+      ],
+      [
+       "Nuevo o agravado desde la tesis",
+       "focus"
+      ],
+      [
+       "Resto",
+       "gray1"
+      ]
+     ],
+     "points": [
+      {
+       "label": "1 · AV con app propia",
+       "x": 8.4,
+       "y": 8.6,
+       "color": "rival",
+       "r": 9,
+       "tip": "Waymo fuera de Phoenix; Austin y Atlanta en 2028"
+      },
+      {
+       "label": "2 · Oferta AV concentrada",
+       "x": 5.6,
+       "y": 8.2,
+       "color": "rival",
+       "r": 9,
+       "tip": "Comisión en viajes AV de ~30% a 10-15%"
+      },
+      {
+       "label": "12 · Reservas de seguro",
+       "x": 5.2,
+       "y": 7.0,
+       "color": "rival",
+       "r": 9,
+       "tip": "10% de refuerzo = ~14% del EBITDA",
+       "anchor": "end"
+      },
+      {
+       "label": "14 · Asignación de capital (DH + flota)",
+       "x": 7.4,
+       "y": 6.2,
+       "color": "focus",
+       "r": 9,
+       "tip": "Deuda LP 15.7 mil M; recompras 750 M",
+       "anchor": "start",
+       "dy": 14
+      },
+      {
+       "label": "6 · Directiva UE (amplia)",
+       "x": 4.6,
+       "y": 5.8,
+       "color": "gray1",
+       "tip": "3 mercados reclasificados = 1-2 pp de margen",
+       "anchor": "end"
+      },
+      {
+       "label": "4 · Subsidios Brasil y Golfo",
+       "x": 8.0,
+       "y": 4.4,
+       "color": "gray1",
+       "tip": "LatAm 4% de los ingresos"
+      },
+      {
+       "label": "8 · IVA británico",
+       "x": 8.6,
+       "y": 3.7,
+       "color": "gray1",
+       "tip": "GBP 1.4 mil M de cobro probable perdido",
+       "anchor": "start"
+      },
+      {
+       "label": "7 · Pisos de pago EE.UU.",
+       "x": 5.8,
+       "y": 4.2,
+       "color": "gray1",
+       "tip": "Costo +5-10%, viajes −5-15% por ciudad",
+       "anchor": "end"
+      },
+      {
+       "label": "3 · DoorDash",
+       "x": 9.0,
+       "y": 3.0,
+       "color": "gray1",
+       "tip": "Techo del margen de Delivery en EE.UU.",
+       "anchor": "end"
+      },
+      {
+       "label": "15 · Litigio de seguridad (MDL)",
+       "x": 8.2,
+       "y": 2.0,
+       "color": "gray1",
+       "tip": "Acuerdo global 1-3 mil M [est.]",
+       "anchor": "end"
+      },
+      {
+       "label": "9 · Remedios en Delivery Hero",
+       "x": 4.4,
+       "y": 3.3,
+       "color": "gray1",
+       "tip": "Fase II, desinversiones; bloqueo improbable"
+      },
+      {
+       "label": "10 · Accidente AV de un socio",
+       "x": 4.8,
+       "y": 2.5,
+       "color": "gray1",
+       "tip": "Precedente Cruise 2023"
+      },
+      {
+       "label": "11 · Caída o brecha",
+       "x": 4.2,
+       "y": 1.5,
+       "color": "gray1",
+       "tip": "~160 M/día de reservas",
+       "anchor": "end"
+      },
+      {
+       "label": "13 · Oferta de conductores y FX",
+       "x": 5.6,
+       "y": 0.9,
+       "color": "gray1",
+       "tip": "10% de dólar = ~4% de ingresos",
+       "anchor": "start"
+      }
+     ],
+     "note": "Los tres críticos deciden si se sostiene la comisión de Mobility; el 14 es el que más se movió desde la tesis del 1-nov."
+    },
+    {
+     "type": "table",
+     "title": "Registro de riesgos",
+     "head": [
+      "#",
+      "Riesgo (mecanismo y actor)",
+      "Prob.",
+      "Impacto en ingresos / margen",
+      "Horizonte",
+      "Señal temprana"
+     ],
+     "rows": [
+      [
+       "1",
+       "**Desintermediación AV**: Waymo (luego Tesla) opera su app donde tiene densidad de flota, saltándose la capa de demanda de Uber",
+       "Alta",
+       "SF, Phoenix, LA, Austin, Atlanta ~8-10% de las reservas de Mobility [est.]; perder la mitad = ~4-5% de Mobility y 1-2 pp de comisión",
+       "2027-30",
+       "Cadencia de lanzamientos de Waymo y Tesla frente a las '15 ciudades AV' de Uber; cuota de Waymo en los viajes de Uber en Austin"
+      ],
+      [
+       "2",
+       "**Concentración de la oferta AV**: si 2-3 desarrolladores tienen la mayoría de las flotas listas, el poder pasa a ellos; los '20-30 socios' son en su mayoría precomerciales",
+       "Media",
+       "Comisión en viajes AV de ~30% a 10-15% [est.]; 5-8 pp de mezcla AV en 2030 a media comisión = 1-2 pp de arrastre consolidado",
+       "2028-31",
+       "Socios con >500 vehículos pagados sin conductor; permisos CPUC/NHTSA por desarrollador"
+      ],
+      [
+       "3",
+       "**DoorDash en delivery de EE.UU.**: 23-26% frente a 61-67%; escala en supermercado, publicidad y DashPass; ahora con Instacart",
+       "Alta (persistente)",
+       "Techo del margen de Delivery; crecimiento en EE.UU. 2-4 pp bajo el mercado [est.]",
+       "Continuo",
+       "Brecha de crecimiento con el GOV de DoorDash >5 pp"
+      ],
+      [
+       "4",
+       "**Guerras de subsidio en LatAm y Golfo**: Keeta y 99Food gastando >R$1 mil M en Brasil; contagio a Mobility vía caza de conductores",
+       "Alta (corto plazo)",
+       "LatAm 4% de los ingresos: <1 pp de margen de grupo; viajes de Brasil ya desaceleran",
+       "2026-28",
+       "Incentivos en Brasil en el 10-Q; fallos del CADE sobre exclusividad"
+      ],
+      [
+       "5",
+       "**Bolt e inDrive en Europa y emergentes**: 8.8% (+5 pp) y 4% (+3 pp), con comisión baja",
+       "Media",
+       "Tope a la comisión de EMEA; erosión ~0.5 pp/año [est.]",
+       "Continuo",
+       "OPI de Bolt; crecimiento de EMEA < Bolt"
+      ],
+      [
+       "6",
+       "**Directiva europea**: presunción refutable de empleo con la carga sobre la plataforma; plazo 2-dic-2026",
+       "Alta (algún estado) / media (amplia)",
+       "Modelo de empleado +20-30% de costo por viaje [est.]; EMEA 31% de los ingresos; 3 mercados = 1-2 pp de margen de grupo",
+       "2027-29",
+       "Textos de Italia, España, Países Bajos y Alemania"
+      ],
+      [
+       "7",
+       "**Clasificación y pisos de pago en EE.UU.**: Prop 22 confirmada; NYC, Seattle, Massachusetts suben cada año",
+       "Media",
+       "Cada ciudad +5-10% de costo y −5-15% de viajes [est.]",
+       "Continuo",
+       "Nuevas iniciativas estatales; reglas de utilización de la TLC"
+      ],
+      [
+       "8",
+       "**IVA británico (HMRC)**: GBP 1.45 mil M pagados y contabilizados como cobro; el Tribunal de Apelación falló a favor de HMRC contra Bolt (jun-2026)",
+       "Alta (adversa)",
+       "Baja del cobro ~GBP 1.4 mil M [est.] más 20% de IVA sobre la tarifa completa; Reino Unido ~3-4% de Mobility",
+       "2026-27",
+       "Permiso de apelación al Supremo; nota de deterioro en el 10-Q"
+      ],
+      [
+       "9",
+       "**Antimonopolio en Delivery Hero**: UE, Corea, Arabia Saudita, Argentina; multa previa de EUR 329 M a DH y Glovo",
+       "Media (remedios) / baja (bloqueo)",
+       "Retraso al 2S27; desinversiones más allá de los 14 mercados prevendidos reducen la sinergia",
+       "2026-27",
+       "Apertura de Fase II por la CE; revisión en profundidad de la KFTC"
+      ],
+      [
+       "10",
+       "**Accidente AV de un socio** en la app (precedente Cruise 2023)",
+       "Media",
+       "Pérdida local de reservas; exposición del autoseguro a los AV sin probar",
+       "Cualquiera",
+       "Informes NHTSA por socio; suspensiones de permisos"
+      ],
+      [
+       "11",
+       "**Caída de la plataforma o brecha de datos** (2016, 2022)",
+       "Media",
+       "Días de reservas perdidas (~USD 160 M/día) y multas GDPR hasta 4% de los ingresos",
+       "Cualquiera",
+       "8-K; investigaciones"
+      ],
+      [
+       "12",
+       "**Inflación del seguro y suficiencia de reservas**: 6.7 mil M (2023) → 13.3 mil M (jun-2026); 95% autoasegurado vía la cautiva Aleka",
+       "Media (desarrollo adverso)",
+       "Un 10% de refuerzo = ~USD 1.2 mil M (~14% del EBITDA); SB 623 en California alivia en parte",
+       "2026-29",
+       "Línea de desarrollo de años anteriores en el 10-Q; deriva de la comisión en EE.UU."
+      ],
+      [
+       "13",
+       "**Oferta de conductores y FX**: 42% de los ingresos fuera de EE.UU.",
+       "Media",
+       "10% de dólar = ~4% de ingresos, ~2% de EBITDA [est.]; incentivos de 1.2 mil M+ en 2022",
+       "Cíclico",
+       "Ingreso por hora del conductor frente al salario local; incentivos en el 10-Q"
+      ],
+      [
+       "14",
+       "**Asignación de capital**: Delivery Hero (14.8 mil M, 127% de prima, 87.1% aceptado) más ~10 mil M de flota; Drizly y Cornershop amortizadas",
+       "Media → **alta**",
+       "Caja neta a deuda neta (LP 15.7 mil M); dilución del ROIC; márgenes de DH (~3%) bajo los de Uber Delivery; recompras 750 M frente a >1,000 M que pide la tesis",
+       "2027-30",
+       "Apalancamiento >2x; utilización de la flota AV; recompras por trimestre"
+      ],
+      [
+       "15",
+       "**Litigio de agresiones sexuales (MDL)**: 3,057 demandas; veredictos de 8.5 M y 5 mil; bellwether de Texas transado",
+       "Alta (acuerdo)",
+       "Acuerdo global 1-3 mil M [est.]; costos de cumplimiento; escrutinio de licencias (TfL)",
+       "2026-28",
+       "Negociaciones de acuerdo global; juicios en California"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "9.1 Lo que subió y lo que bajó desde la tesis del 1 de noviembre",
+     "paragraphs": [
+      "La tesis identificó los mismos tres riesgos críticos que este registro (AV con app propia, concentración de la oferta AV, reservas de seguro) y los sigue siendo. Lo que cambió en cinco semanas es el **riesgo 14**. El 3T26 muestra deuda de largo plazo de USD 15.7 mil M (10.5 mil M en diciembre), recompras de 750 M (1,463 M un año antes) y, el 27 de noviembre, 87.1% de aceptación de la OPA sobre Delivery Hero: la adquisición ya es un hecho y absorbe el colchón de caja neta justo cuando el capex AV y los acuerdos legales pueden coincidir. La tesis pedía recompras >1,000 M por trimestre como condición del primer tramo y no se cumple. No es un riesgo de modelo sino de retorno sobre el capital, y es el que el comité puede evaluar con más datos duros.",
+      "A la baja, el seguro pasó de viento en contra a favor en 2026 (costo por viaje −5%, SB 371 y SB 623 en California), aunque Uber lo recicla en precio; y la Directiva europea llegará tarde (ningún gran estado la había transpuesto al cierre de este informe), lo que mueve su impacto a 2027-28. Frente al 10-K, la dirección subestima tres cosas: trata la integración hacia adelante de Waymo como riesgo tecnológico genérico y no como el hecho concreto de Phoenix y 2028; presenta la suficiencia de reservas como una estimación contable cuando un décimo de ellas equivale a un séptimo del EBITDA; y mantiene el cobro de GBP 1.4 mil M de IVA como recuperable pese al fallo contra Bolt. Lo que la dirección enfatiza y nosotros no: ciberataques e IA, clima, volatilidad de la acción y 'masa crítica de usuarios' (remoto con 215 M)."
+     ]
+    },
+    {
+     "type": "scenarios",
+     "items": [
+      {
+       "name": "Alcista",
+       "kind": "bull",
+       "prob": "30%",
+       "story": "Los desarrolladores AV siguen multi-canal y con restricción de capital; Uber es la capa de demanda de las flotas híbridas; alivio del seguro; Delivery Hero cierra e integra; publicidad >USD 4 mil M y Uber One >80 M.",
+       "metrics": [
+        [
+         "Reservas",
+         "CAGR high-teens"
+        ],
+        [
+         "Margen",
+         "Mobility +100-150 pb; Delivery hacia 5%"
+        ],
+        [
+         "Cuota",
+         "Mobility estable ~60%"
+        ]
+       ],
+       "signposts": [
+        "Waymo re-pacta con Uber en Austin y Atlanta más allá de ene-2028",
+        "≥3 socios no Waymo con >1,000 vehículos sin conductor en Uber en 2028",
+        "Liberaciones de reservas y recuperación de la comisión en CA y NJ"
+       ]
+      },
+      {
+       "name": "Base",
+       "kind": "base",
+       "prob": "45%",
+       "story": "Los AV son 8-12% de los viajes de EE.UU. en 2030; Waymo directa en 5-6 metrópolis; Uber sirve ciudades de segundo nivel y picos; Directiva transpuesta con reclasificación parcial vía litigio; Delivery Hero cierra con remedios; seguro estable.",
+       "metrics": [
+        [
+         "Reservas",
+         "CAGR 13-15%"
+        ],
+        [
+         "Margen",
+         "EBITDA / reservas plano a +50 pb"
+        ],
+        [
+         "Cuota",
+         "55-58% en las grandes metrópolis de EE.UU.; plana en el resto"
+        ]
+       ],
+       "signposts": [
+        "Viajes AV de Uber crecen pero con comisión de 10-15%",
+        "Italia y España añaden criterios de presunción",
+        "DH supera la Fase I/II de la CE con remedios en el 2S27"
+       ]
+      },
+      {
+       "name": "Bajista",
+       "kind": "bear",
+       "prob": "25%",
+       "story": "Waymo y Tesla directas en las grandes metrópolis; la oferta AV se concentra; comisión AV <10%; reclasificación en 4+ estados europeos; guerras de Brasil y Golfo persisten; Delivery Hero diluye.",
+       "metrics": [
+        [
+         "Reservas",
+         "CAGR high-single-digit a ~10%"
+        ],
+        [
+         "Margen",
+         "Mobility −150-250 pb; Delivery plano; EBITDA se estanca"
+        ],
+        [
+         "Cuota",
+         "Mobility 40-45% en metrópolis de EE.UU. en 2030 [est.]"
+        ]
+       ],
+       "signposts": [
+        "Robotaxi de Tesla sin supervisión en 'una docena de estados' solo con app propia",
+        "Waymo >2 M viajes/semana sin inventario en Uber",
+        "Apalancamiento >2x o margen de Delivery <3% cuatro trimestres tras el cierre de DH"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "items": [
+      {
+       "type": "table",
+       "title": "Qué rompería la tesis (y cuándo se vería)",
+       "head": [
+        "#",
+        "Ruptura",
+        "Detectable"
+       ],
+       "rows": [
+        [
+         "1",
+         "**Waymo o Tesla anuncian app propia exclusiva en >5 de las 10 mayores metrópolis de Uber en EE.UU.**",
+         "12-18 meses antes, vía permisos y avisos como el de 2028"
+        ],
+        [
+         "2",
+         "**Comisión en viajes AV publicada o inferida <10%**: la agregación de demanda se vuelve commodity",
+         "Deriva de la comisión de Mobility cuando la mezcla AV supere 3% de los viajes de EE.UU."
+        ],
+        [
+         "3",
+         "**Refuerzo de reservas >USD 1 mil M en un año** o acción del regulador sobre la cautiva: los márgenes de Mobility estaban sobrestimados",
+         "Tabla de desarrollo de años anteriores del 10-Q"
+        ],
+        [
+         "4",
+         "**Reclasificación amplia en la UE** (Alemania, Francia, España, Italia con presunción casi irrefutable)",
+         "Borradores de transposición a fines de 2026-27"
+        ],
+        [
+         "5",
+         "**Delivery Hero cierra y el margen de Delivery cae bajo 3% durante 4+ trimestres**: el patrón Drizly a 20x la escala",
+         "Dos trimestres tras el cierre"
+        ]
+       ]
+      },
+      {
+       "type": "table",
+       "title": "Riesgos correlacionados y coberturas estructurales",
+       "head": [
+        "Cúmulo",
+        "Mecanismo"
+       ],
+       "rows": [
+        [
+         "**A · Apretón AV + recesión**",
+         "En una recesión la oferta humana sube (desempleo) y amortigua la comisión; si flotas AV con costos fijos bajan precios en las mismas metrópolis, Uber pierde el colchón y el poder de precio a la vez"
+        ],
+        [
+         "**B · Seguro + litigio + regulación**",
+         "El MDL, las campañas de responsabilidad civil (California 2026) y la suficiencia de reservas alimentan la misma línea; un veredicto grande eleva las hipótesis actuariales de todo el libro"
+        ],
+        [
+         "**C · Delivery Hero + FX + Directiva**",
+         "DH añade exposición a EUR, KRW y MENA justo cuando la Directiva sube el costo laboral europeo; choques de FX y laborales sobre un activo de menor margen financiado con deuda"
+        ],
+        [
+         "**Coberturas**",
+         "42% de ingresos fuera de EE.UU. y 70+ países diluyen la pérdida de cualquier metrópoli; multi-socio AV y flota propia reducen la dependencia de Waymo; Delivery compensa a Mobility (2020); FCF ~10 mil M absorbe un acuerdo de 1-3 mil M o la baja del IVA sin emitir acciones"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Prueba de estrés histórica",
+     "head": [
+      "Episodio",
+      "Qué pasó",
+      "Implicancia para la próxima caída"
+     ],
+     "rows": [
+      [
+       "**2020 (COVID)**",
+       "Reservas −11%; Mobility −44% cc (2T −73%); Delivery +110%; ingresos −14%; pérdida neta 6.8 mil M; participadas (DiDi, Grab) rebajadas después",
+       "Delivery es una cobertura real ante choques de movilidad; hoy es ~47% de las reservas y rentable, así que un choque de demanda es mucho menos existencial"
+      ],
+      [
+       "**2022-23 (inflación, tasas, conductores, seguro)**",
+       "Pérdida neta 9.1 mil M por 7.0 mil M de pérdidas latentes (Aurora −3.0, Grab −2.1, DiDi −1.0); EBITDA ajustado +1.7 mil M; incentivos a conductores dispararon y normalizaron; las reservas de seguro empezaron a subir desde 6.7 mil M",
+       "Las participadas dominan el GAAP en un choque de tasas (~5-7 mil M hoy [est.]); el operativo resistió; el seguro que empezó entonces sigue sin resolverse, así que el próximo choque llega sobre una base de costo mayor"
+      ],
+      [
+       "**Cuota**",
+       "Mobility 61% hoy frente a 62% en 2020; Lyft perdió 5 pp; Bolt e inDrive ganaron",
+       "Las recesiones no le han costado cuota a Uber; los AV son la primera clase de competidor con una curva de costo marginal más baja"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Contradicciones entre secciones y cómo se resuelven",
+     "head": [
+      "Conflicto",
+      "Resolución"
+     ],
+     "rows": [
+      [
+       "SAM de Mobility 230 mil M / 42% (sec. 1) frente a app 160 mil M / 61% (sec. 2)",
+       "Los 230 añaden ~70 mil M de taxi de calle a la base de 160 por app. Usar 61% para la dinámica competitiva y 42% para el recorrido; los 70 son el número más débil"
+      ],
+      [
+       "Denominador de Delivery 345 mil M (sec. 1) frente a 390 mil M (sec. 2)",
+       "La sección 1 excluye Sudeste Asiático, Corea y Rusia; la 3 es bottom-up fuera de China e incluye los mercados de DH. Usar 390 post-DH y 345 para la cuota de hoy: Uber 23-26% en ambos"
+      ],
+      [
+       "Waymo 15-20% en zona frente a 'cuota mayor que hace un año' (dirección)",
+       "La zona se amplió ~5x en 2025 y diluye a Waymo mientras sus viajes subieron ~50%; la cuota de Uber en toda la ciudad puede subir frente a Lyft mientras la toma absoluta de Waymo crece. Ambas ciertas"
+      ],
+      [
+       "Comisión 30.5% frente a económica ~20-22%",
+       "Traspaso del seguro y contabilidad como principal; el cambio británico (−1.1 mil M, cero EBITDA) lo prueba. Usar EBITDA / reservas"
+      ],
+      [
+       "Delivery 'sobre la banda' (sec. 8) frente a atractivo 5/10 (sec. 5)",
+       "No es conflicto: un operador de primera en una industria media con techo bajo (3-5%). La mejora viene de publicidad y membresía, no de la estructura"
+      ],
+      [
+       "Foso 4/5 (sec. 4, 7) frente a 'desintermediación AV: probabilidad alta' (sec. 9)",
+       "La 'alta' es la probabilidad de que Waymo vaya directa donde tiene densidad (ya ocurrió), dimensionada en ~4-5% de las reservas de Mobility en 2030: erosión del borde, no colapso. Resuelto como 4 con sesgo negativo"
+      ],
+      [
+       "Probabilidades 25/50/25 (notas de oct.) frente a 30/45/25 (tesis del 1-nov)",
+       "Este informe adopta las de la tesis; la diferencia (5 pp del base al alcista) refleja la mayor convicción del usuario en el alivio del seguro y en Delivery Hero, no evidencia nueva"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "info",
+     "title": "Confianza del informe: media",
+     "paragraphs": [
+      "Las cuentas de Uber y de los pares, el historial de guías y los datos regulatorios son de confianza alta. Las cuotas son estimaciones de paneles de tarjetas y zonas; ~USD 125 mil M del TAM bottom-up, toda la economía unitaria de los AV, la comisión en viajes AV, el reparto de reservas por metrópoli y el gasto total de seguro son estimaciones o no se publican. **La variable crítica para la tesis, la economía de los AV en la plataforma de Uber, es la menos evidenciada.**"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Preguntas abiertas para el equipo de valoración",
+     "head": [
+      "#",
+      "Pregunta",
+      "Secciones"
+     ],
+     "rows": [
+      [
+       "1",
+       "¿Qué EBITDA / reservas de estado estable aplica a Mobility (7-9%) y Delivery (3-5%) si Uber ya está en el techo de ambas bandas, y cuánto del margen FY25 es calendario del seguro (~4.1 mil M de liberaciones 2024-25)?",
+       "7, 8"
+      ],
+      [
+       "2",
+       "¿Cuál es la comisión y el margen de contribución de un viaje AV frente a uno humano, y a qué utilización los ~10 mil M comprometidos ganan su costo de capital? ¿Modelar como capex, arrendamiento de socios o menor comisión?",
+       "6, 8"
+      ],
+      [
+       "3",
+       "¿Qué parte de las reservas de Mobility en EE.UU. está en metrópolis donde Waymo o Tesla operan solas, y qué pérdida de cuota asume el caso base?",
+       "2, 9"
+      ],
+      [
+       "4",
+       "Sin el cambio británico, ¿la comisión de Mobility es estable o la 'inversión' de ~100 pb en productos de bajo precio y Brasil es un reajuste permanente? El 3T26 (+17% con precio) reabre la pregunta",
+       "7, 8"
+      ],
+      [
+       "5",
+       "Delivery Hero: sinergias cuantificadas, margen de los 50 mercados (~3%), ruta antimonopolio, apalancamiento (LP 15.7 mil M ya) y calendario de recompras",
+       "4, 7, 9"
+      ],
+      [
+       "6",
+       "¿Un ±10% en una base de seguro de 6-8 mil M (±11-14% del EBIT) es cola o variable del caso base, y cuánto del costo de la Directiva se traspasa?",
+       "5, 8"
+      ],
+      [
+       "7",
+       "¿Qué tratamiento de SBC pone a Uber (3.5%) y DoorDash (7.7%) en la misma base de EBIT ajustado?",
+       "8"
+      ],
+      [
+       "8",
+       "¿Cómo se tratan el cobro de IVA de GBP 1.4 mil M y un acuerdo del MDL de 1-3 mil M?",
+       "10"
+      ]
+     ]
+    },
+    {
+     "type": "takeaways",
+     "title": "Lo que importa para el inversor",
+     "items": [
+      "El riesgo decisivo no es la tecnología AV sino la integración hacia adelante de los socios: Waymo ya dejó Phoenix y avisó para Austin y Atlanta en 2028; las cinco metrópolis AV son ~8-10% de las reservas de Mobility.",
+      "Las reservas de seguro (13.3 mil M) son la variable oculta del margen: un refuerzo de 10% borra ~14% del EBITDA, mientras el alivio es la palanca principal del caso alcista.",
+      "El riesgo regulatorio es de alta probabilidad y impacto moderado (Directiva, pisos de pago, IVA británico probablemente perdido): limita márgenes, no rompe el modelo.",
+      "El riesgo que más subió desde la tesis es el de capital: Delivery Hero asegurada al 87%, deuda +5.1 mil M y recompras a la mitad justo cuando pueden coincidir capex AV y acuerdos legales.",
+      "Caso base (45%): Uber mantiene ~55-60% de cuota con márgenes planos a ligeramente al alza; las colas (30% alcista, 25% bajista) dependen casi por completo de la estructura de la oferta AV."
+     ]
+    }
+   ],
+   "verdict": "challenges",
+   "so_what": "El mapa de riesgos de la industria no desafía la tesis: sus tres riesgos críticos son los que la tesis ya ponderaba y las probabilidades 30/45/25 son defendibles. Lo que la desafía es el dato nuevo de la propia compañía: la condición de capital del primer tramo (recompras >USD 1,000 M) se incumplió, la deuda subió 5.1 mil M en nueve meses y Delivery Hero ya no es opcional. El comité debe decidir si acepta un Uber que durante 2027-29 financia adquisición y flota antes que recompras, o si exige la señal de 'recompras al 50% del FCF' antes del siguiente tramo. Brechas: reservas por metrópoli; comisión AV bajo los contratos; desarrollo de reservas por año de siniestro y capital de la cautiva; estado de la licencia de TfL; mezcla de financiación de DH y gasto de incentivos en Brasil y el Golfo.",
+   "sources": [
+    "análisis 09 y 10 (oct-2026): 10-K FY2025 y 10-Q 2T26 de Uber; TechCrunch y Bloomberg (Waymo 2026); Littler y MHC (Directiva); VATCalc (Bolt, jun-2026); MLex y GCR (Delivery Hero, sep-2026); Consumer Watchdog e Insurance Business (2026); Law360 y Bloomberg Law (MDL 2026); actualizado con 8-K y 10-Q 3T26 (4-nov-2026), resultado de la OPA (27-nov-2026) y la tesis del usuario (1-nov-2026)"
+   ]
+  }
+ ],
+ "footer": "Market & industry research: no incluye valoración, precio objetivo ni recomendación; los escenarios se expresan en métricas operativas. [est.] = estimación propia o de terceros sin cifra publicada; [cálc.] = cálculo propio sobre datos publicados. Las notas de evidencia completas, con todas las fuentes, están en artifacts/research/uber/01-…10-*.md (8-oct-2026). Actualizado con el 8-K del 3T26 (4-nov-2026), el 10-Q del 3T26 y el resultado final de la OPA sobre Delivery Hero (27-nov-2026). Preparado el 3-dic-2026."
+}

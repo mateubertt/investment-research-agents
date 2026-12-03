@@ -17,6 +17,13 @@ Rules:
 - Flag when a competitor's segment revenue is not disclosed and you are estimating.
 - Do not describe competitors as "threats" to the user; the user is an investor, not an operator. Describe who is winning and why.
 
-Format: markdown with tables, 1000-1400 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `04-competitive-landscape.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `04-competitive-landscape.json`: one section object (`"id": "moats"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `scatter` of peers on growth vs margin (bubble = volume), plus a `moats` scorecard of the company.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>

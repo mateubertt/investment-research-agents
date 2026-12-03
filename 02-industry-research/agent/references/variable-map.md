@@ -18,7 +18,8 @@
 | 9 | Prior research | No (paste text or give a file path) | "./research/copec-valuation.md" |
 | 10 | Mode | No (default: company) | "company" or "industry-only" |
 | 11 | Depth | No (default: standard) | "standard" or "deep" |
-| 12 | Report language | No (default: English) | "English" or "Spanish" |
+| 12 | Report language | No (default: the language the user writes in) | "English" or "Spanish" |
+| 13 | Investment thesis to test | No (look in the user's equity research output first) | "../equity-research-skill/output/Uber_UBER_Tesis_Inversion_2026-11-01.md" |
 
 Only 1, 3 and 4 are mandatory. In industry-only mode, field 1 may be empty and field 3 becomes the subject.
 
@@ -39,7 +40,8 @@ Only 1, 3 and 4 are mandatory. In industry-only mode, field 1 may be empty and f
 | {FULL_CONTEXT} | Inputs 1-9 combined | Capped at 4000 characters |
 | {BATCH1_SUMMARY} | Coordinator, after Batch 1 | At most 400 words. Must include: competitor list with tickers, TAM/SAM figures with year, value chain steps and margin ranges, top trends. Wrapped in `<prior_analysis>` |
 | {BATCH2_SUMMARY} | Coordinator, after Batch 2 | At most 400 words. Must include: share table top 5 with deltas, CR4/HHI, Porter ratings and attractiveness score, company moat rating and segment mix. Wrapped in `<prior_analysis>` |
-| {ALL_ANALYSES} | Coordinator, before Batch 4 | Full text of analyses 01-09 concatenated, each under a `### NN - name` heading. Wrapped in `<prior_analysis>` |
+| {THESIS_CLAIMS} | Input 13, coordinator | At most 300 words: one-line thesis, 3-5 load-bearing claims, scenarios and probabilities, explicit conditions/thresholds/signposts with numbers. "none" if no thesis. Wrapped in `<prior_analysis source="thesis">` |
+| {ALL_ANALYSES} | Coordinator, before Batch 4 | The nine section objects (JSON) plus the evidence notes 01-09, each under a `### NN - name` heading. Wrapped in `<prior_analysis>` |
 
 ## Slug
 

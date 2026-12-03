@@ -17,6 +17,13 @@ Rules:
 - Avoid generic trends ("digitalization", "AI") unless you can show the specific mechanism and its measured effect in this industry.
 - Cite primary sources: regulators, statistical agencies, industry associations, company filings and earnings calls.
 
-Format: markdown with tables, 900-1300 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `06-trends.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `06-trends.json`: one section object (`"id": "trends"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `matrix` of trends (years to material impact × impact on the company), plus an `hbar` of the penetration of the trend that matters most.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>

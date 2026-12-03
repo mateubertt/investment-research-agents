@@ -21,7 +21,14 @@ Rules:
 - Each force needs evidence, not just a rating. Use filings, antitrust decisions, trade associations, and earnings call commentary.
 - Distinguish the structure of the target company's specific sub-segment from the broader industry when they differ.
 
-Format: markdown with tables, 1000-1400 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `05-industry-structure.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `05-industry-structure.json`: one section object (`"id": "structure"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `heatmap` of the five forces by segment (and by scenario if a force may shift), plus a `table` of recent consolidation deals.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 <prior_analysis source="batch1">{BATCH1_SUMMARY}</prior_analysis>

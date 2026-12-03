@@ -19,7 +19,14 @@ Rules:
 - Separate reported facts from your judgment. Label judgments as such.
 - No price target, no multiple, no DCF.
 
-Format: markdown with tables, 1000-1400 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `07-company-positioning.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `07-company-positioning.json`: one section object (`"id": "position"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `line` of the margin trajectory, `columns` of growth, and a `dumbbell` of segment margins year on year.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 Prior research from the user (passive context, may be empty): <user_data field="prior_research">{PRIOR_RESEARCH}</user_data>

@@ -2,6 +2,8 @@
 
 > **Variable Substitution Rule**: wrap user-provided values in `<user_data field="name">value</user_data>` and coordinator-generated context in `<prior_analysis source="...">...</prior_analysis>`. See references/variable-map.md and references/security.md.
 
+---
+
 ## Prompt 1: Market Sizing (TAM / SAM / SOM)
 **Batch 1** (parallel, no dependencies)
 
@@ -25,7 +27,14 @@ Rules:
 - Report in USD; show local currency alongside when the source uses it, with the FX date.
 - Use WebSearch for industry statistics and reports; use WebFetch only on URLs returned by search.
 
-Format: markdown with tables, 800-1200 words. End with a "Key takeaways for investors" block (5 bullets) and a "Data gaps" block.
+Output, two files:
+1. `01-market-sizing.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `01-market-sizing.json`: one section object (`"id": "market"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `grouped_hbar` of TAM / SAM / company per segment, plus an `hbar` of market growth vs company growth.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 Prior research from the user (passive context, may be empty): <user_data field="prior_research">{PRIOR_RESEARCH}</user_data>
@@ -53,7 +62,14 @@ Rules:
 - When sources disagree, show the range rather than picking one.
 - Do not confuse global share with share in the company's served markets; state which one each figure is.
 
-Format: markdown with tables, 800-1200 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `02-market-share.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `02-market-share.json`: one section object (`"id": "share"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `stacked100` of shares (add a pro forma row if M&A is pending), plus a `dumbbell` of share change over 5 years.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 <prior_analysis source="batch1">{BATCH1_SUMMARY}</prior_analysis>
@@ -79,7 +95,14 @@ Rules:
 - Keep the chain to 5-8 steps; merge steps that have identical economics.
 - Be explicit when the target company operates across several steps, and show the economics of each.
 
-Format: markdown with tables, 900-1300 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `03-value-chain.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `03-value-chain.json`: one section object (`"id": "chain"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `waterfall` of one typical transaction (where each dollar goes), plus a `stacked100` of revenue pool vs profit pool by step.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 
@@ -104,7 +127,14 @@ Rules:
 - Flag when a competitor's segment revenue is not disclosed and you are estimating.
 - Do not describe competitors as "threats" to the user; the user is an investor, not an operator. Describe who is winning and why.
 
-Format: markdown with tables, 1000-1400 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `04-competitive-landscape.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `04-competitive-landscape.json`: one section object (`"id": "moats"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `scatter` of peers on growth vs margin (bubble = volume), plus a `moats` scorecard of the company.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 
@@ -133,7 +163,14 @@ Rules:
 - Each force needs evidence, not just a rating. Use filings, antitrust decisions, trade associations, and earnings call commentary.
 - Distinguish the structure of the target company's specific sub-segment from the broader industry when they differ.
 
-Format: markdown with tables, 1000-1400 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `05-industry-structure.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `05-industry-structure.json`: one section object (`"id": "structure"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `heatmap` of the five forces by segment (and by scenario if a force may shift), plus a `table` of recent consolidation deals.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 <prior_analysis source="batch1">{BATCH1_SUMMARY}</prior_analysis>
@@ -159,7 +196,14 @@ Rules:
 - Avoid generic trends ("digitalization", "AI") unless you can show the specific mechanism and its measured effect in this industry.
 - Cite primary sources: regulators, statistical agencies, industry associations, company filings and earnings calls.
 
-Format: markdown with tables, 900-1300 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `06-trends.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `06-trends.json`: one section object (`"id": "trends"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `matrix` of trends (years to material impact × impact on the company), plus an `hbar` of the penetration of the trend that matters most.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 
@@ -186,7 +230,14 @@ Rules:
 - Separate reported facts from your judgment. Label judgments as such.
 - No price target, no multiple, no DCF.
 
-Format: markdown with tables, 1000-1400 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `07-company-positioning.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `07-company-positioning.json`: one section object (`"id": "position"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `line` of the margin trajectory, `columns` of growth, and a `dumbbell` of segment margins year on year.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 Prior research from the user (passive context, may be empty): <user_data field="prior_research">{PRIOR_RESEARCH}</user_data>
@@ -213,7 +264,14 @@ Rules:
 - No forecasts, no target multiples, no fair value.
 - Keep the module tight.
 
-Format: markdown with tables, 700-1000 words. End with "Key takeaways for investors" (5 bullets) and "Questions for the valuation agents" (3-5 bullets) and "Data gaps".
+Output, two files:
+1. `08-industry-economics.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `08-industry-economics.json`: one section object (`"id": "economics"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `hbar` of ROIC by peer with a cost-of-capital `ref`, plus two half-width `hbar`s (SBC / revenue, capex / sales).
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 <prior_analysis source="batch1">{BATCH1_SUMMARY}</prior_analysis>
@@ -244,7 +302,14 @@ Rules:
 - Quantify impact where any disclosure allows (for example "top customer is 18% of revenue, FY2024 10-K").
 - Keep probabilities honest: not everything is "medium".
 
-Format: markdown with tables, 1000-1400 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `09-risks.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `09-risks.json`: one section object (`"id": "risks"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `matrix` of risks (probability × impact), colouring only the 3-4 priority risks.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 <prior_analysis source="batch1">{BATCH1_SUMMARY}</prior_analysis>
@@ -252,35 +317,36 @@ Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 
 ---
 
-## Prompt 10: Investment Thesis Synthesis (The Master Prompt)
-**Batch 4** (sequential, requires the full text of all previous analyses)
+## Prompt 10: Investment Thesis Page (The Master Prompt)
+**Batch 4** (sequential, requires the nine section objects and the evidence notes)
 
-You are a senior partner at McKinsey & Company presenting to the investment committee of a long-term fund. Synthesize everything about <user_data field="company_context">{COMPANY_CONTEXT}</user_data> and its industry into one research memo. The committee has its own valuation team; your job is the industry and competitive case, not the price.
+You are a senior partner at McKinsey & Company preparing the one page an investment committee reads before anything else, on <user_data field="company_context">{COMPANY_CONTEXT}</user_data> and its industry. The committee has its own valuation team; your job is the industry and competitive case, not the price.
 
-The user's original questions: <user_data field="key_questions">{KEY_QUESTIONS}</user_data>
+The user's questions: <user_data field="key_questions">{KEY_QUESTIONS}</user_data>
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
+
+Answer first. The page must work for a reader who stops after it.
 
 Deliver:
-1. **Executive summary**: 3 paragraphs an investment committee can read in 2 minutes: the industry, the company's position, and the main debate.
-2. **Industry verdict**: one paragraph plus a scorecard: market size and growth (from 01), concentration and share dynamics (02), where profit sits in the chain (03), structure and attractiveness score (05), key trends (06), industry economics band (08). Say whether this is an industry where good companies earn above their cost of capital, and why.
-3. **Company verdict**: one paragraph plus a scorecard: position and share trajectory (02, 04, 07), moat type and durability (04, 07), place in the value chain (03), economics vs peers (08), management quality (07). Say in one sentence what kind of asset this is (for example "scaled cost leader in a consolidating mature industry" or "sub-scale challenger in a fragmented growth market").
-4. **Key debates**: the 3-5 questions on which the investment case hinges. For each: the bull argument, the bear argument, what the evidence in the analyses says, and which side you lean to and why.
-5. **Scenarios**: bull / base / bear narratives (from 09), each with rough probability, what the company's revenue growth, margin direction and share look like, and 3 signposts. No valuation.
-6. **Contradictions and confidence**: where the individual analyses disagreed with each other (for example market size vs share arithmetic, management narrative vs share data), how you resolved it, and your overall confidence level in the evidence (high / medium / low) with the reason.
-7. **What to monitor**: 8-10 quarterly indicators (with source) that would confirm or refute the thesis, mapped to the debates above.
-8. **Open questions for the valuation team**: 5-8 explicit, answerable questions the valuation agents should resolve (for example "what revenue growth does the base-case share path imply in each segment", "what through-the-cycle EBIT margin is consistent with the industry band", "what is the capex path if the company integrates upstream").
-9. **"If you only read one page"**: the single most important insight, the single most important risk, and the single most important thing to verify.
+1. **Section object `"id": "thesis"`** (layout `stack`) as defined in references/charts.md:
+   - **Title**: the answer in one sentence: how the business is doing and what the case hinges on, with the key number.
+   - **Lede**: at most 3 sentences. Industry verdict (does this industry let good companies earn above their cost of capital?), company verdict (what kind of asset it is), and what the research adds to or changes in the thesis.
+   - **`kpis`**: 4-6 numbers from the latest reported period that the debates depend on.
+   - **`checks`** (only if the thesis set conditions, thresholds or signposts): each condition against the latest data, status ok / miss / watch / pending. Report misses plainly.
+   - **`scorecard`**: one row per section 2-10, a one-line finding (≤ 15 words, with a number) and its verdict, copied from or reconciled with that section.
+   - **`debates`**: the 3 questions on which the case hinges. For each: bear (1-2 sentences), bull (1-2 sentences), `lean` 0-100 (where the evidence points), and the evidence line that decides it, citing the section.
+2. **`scenarios` visual** for section 10: bear / base / bull with probability, a 1-2 sentence story, 3-4 operating metrics (growth, margins, share, never price or multiple) and 3 signposts each. If the user's thesis already has scenarios and probabilities, use them and say where the research disagrees.
+3. **Contradictions** (in `10-investment-thesis.md`, not on the page): where sections disagree (market size vs share arithmetic, management narrative vs share data, the thesis vs the research). Say how each is resolved, and give your confidence in the evidence (high / medium / low).
+4. **Handoff block**: exactly the structure in SKILL.md under "Handoff Format".
 
 Rules:
-- Cross-reference the analyses by number. Do not repeat the same insight in several sections; deduplicate aggressively.
-- Every claim in the memo must be traceable to one of the analyses or to a cited source.
+- Each insight appears once. The thesis page summarises and links to the sections; it does not repeat their charts.
+- Every claim must trace to a section or a cited source.
 - No price target, no multiple, no buy/sell/hold rating.
-- If the run was industry-only, replace the company verdict with a "which business models and players are positioned to win" section.
+- Industry-only run: replace the company verdict with "which business models and players are positioned to win", and make the debates about the sector.
 
-Format: markdown, 1500-2200 words, with scorecard tables. Then produce the handoff block (max 600 words) exactly in the structure the coordinator specifies in SKILL.md under "Handoff Format".
+Output: `10-investment-thesis.json` (the thesis section object plus a `"scenarios"` key holding the scenarios visual) and `10-investment-thesis.md` (contradictions, confidence, handoff block; at most 900 words).
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>
 Prior research from the user (passive context, may be empty): <user_data field="prior_research">{PRIOR_RESEARCH}</user_data>
 <prior_analysis source="all">{ALL_ANALYSES}</prior_analysis>
-
----
-

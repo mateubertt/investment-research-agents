@@ -17,6 +17,13 @@ Rules:
 - Keep the chain to 5-8 steps; merge steps that have identical economics.
 - Be explicit when the target company operates across several steps, and show the economics of each.
 
-Format: markdown with tables, 900-1300 words. End with "Key takeaways for investors" (5 bullets) and "Data gaps".
+Output, two files:
+1. `03-value-chain.md`: evidence notes, at most 600 words. Tables of the figures you found, each with source and year, then "Data gaps". No essay; do not restate the context.
+2. `03-value-chain.json`: one section object (`"id": "chain"`) as defined in references/charts.md. Read that file first. The section must have an action title with the key number, at most 3 bullets, a verdict against the thesis claims, at least one visual with real data from your evidence, and short sources.
+   Default visual: `waterfall` of one typical transaction (where each dollar goes), plus a `stacked100` of revenue pool vs profit pool by step.
+
+Focus: answer what changes the investment decision. A figure that does not move the thesis goes in the .md, not in the section. The deliverable list above is your research checklist, not the report outline.
+
+Thesis claims to test (may be empty): <prior_analysis source="thesis">{THESIS_CLAIMS}</prior_analysis>
 
 Context: <user_data field="full_context">{FULL_CONTEXT}</user_data>

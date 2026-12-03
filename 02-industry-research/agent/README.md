@@ -6,7 +6,9 @@ Adapted from the founder-oriented original by [@Abdullah4AI](https://x.com/Abdul
 
 ## What It Produces
 
-Ten analyses, run as parallel sub-agents and synthesized into one report:
+A McKinsey-depth research report with chart-first evidence, 20-30 A4 pages: section 1 is the answer (executive summary, KPIs, the thesis conditions against the latest data, the five debates and where the evidence leans); each of the other nine sections is a 2-3 page argument with an action title, narrative subsections, tables, 2-4 charts, closing takeaways and a verdict on what it means for the thesis (supports / nuances / challenges). If the user already has an investment thesis, the report tests it.
+
+Ten analyses, run as parallel sub-agents:
 
 1. **Market Sizing** - TAM / SAM / SOM with top-down and bottom-up reconciliation, growth, sensitivity, management's TAM claim vs evidence
 2. **Market Share & Concentration** - top 10 shares now vs 5 years ago, CR4 / HHI, who is gaining and why, antitrust-decision data
@@ -20,9 +22,9 @@ Ten analyses, run as parallel sub-agents and synthesized into one report:
 10. **Investment Thesis** - industry and company verdicts, key debates, contradictions, what to monitor, open questions for valuation
 
 Outputs:
-- `artifacts/research/{date}-{slug}.html` - self-contained report
+- `artifacts/research/{date}-{slug}.html` and `.pdf` - self-contained report (inline SVG charts with hover and data tables), built by `scripts/build_report.py` from `artifacts/research/{slug}/report.json`
 - `artifacts/research/{slug}/handoff.md` - compact structured summary for downstream valuation agents
-- `artifacts/research/{slug}/NN-*.md` - each individual analysis
+- `artifacts/research/{slug}/NN-*.md` - evidence notes behind each section
 
 ## What It Does Not Do
 
@@ -30,10 +32,10 @@ No price targets, no DCF, no multiples, no buy / sell ratings. That is the job o
 
 ## How It Works
 
-1. One structured intake: company, ticker, industry, geography; optional segments, peers, horizon, key questions, prior research
+1. One structured intake: company, ticker, industry, geography; optional thesis to test, segments, peers, horizon, key questions, prior research
 2. Scope confirmation (industry definition is the input that matters most)
 3. Four batches of sub-agents, each later batch receiving a tight summary of the previous one
-4. Synthesis into the thesis, the HTML report and the handoff file
+4. Each sub-agent returns evidence notes plus one section object (see `references/charts.md`); the coordinator writes the thesis page, validates the contract with `build_report.py --check`, builds the HTML and PDF, and checks the rendered charts by eye
 
 Modes: `company` (default) or `industry-only` (skips the company module and produces a sector thesis). Depth: `standard` or `deep`.
 
@@ -67,10 +69,13 @@ mckinsey-research/
 |   |-- security.md                # Sanitization, sub-agent preamble, tool constraints
 |   |-- data-sources.md            # Primary sources by region and type, reliability tiers
 |   |-- benchmarks.md              # Sector economics ranges, HHI thresholds, moat and Porter guides
+|   |-- charts.md                  # Section contract, chart catalogue, default chart per section
 |   |-- gotchas.md                 # Pitfalls
 |   `-- _legacy-founder-version/   # Original prompts (not loaded)
+|-- scripts/
+|   `-- build_report.py            # report.json -> HTML with inline SVG charts (stdlib only)
 |-- templates/
-|   `-- report.html                # Self-contained report template
+|   `-- _legacy-report-v1.html     # Earlier text-only template (not used)
 `-- data/
     |-- reports.jsonl              # Execution log
     `-- feedback.json              # Feedback tracking

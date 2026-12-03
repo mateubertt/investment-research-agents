@@ -4,7 +4,7 @@ Every weekday morning, a scheduled Claude Code routine collects news on each por
 
 **Example output:** [Daily news 2026-11-30](example/Daily%20news%202026-11-30.pdf) (14 pages)
 
-[![Preview](../docs/img/07-daily-portfolio-news.png)](example/Daily%20news%202026-11-30.pdf)
+[![Preview](../docs/img/06-daily-portfolio-news.png)](example/Daily%20news%202026-11-30.pdf)
 
 ## How it works
 
